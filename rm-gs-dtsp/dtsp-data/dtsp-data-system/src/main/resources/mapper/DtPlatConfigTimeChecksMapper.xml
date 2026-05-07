@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dtsp.monitor.data.system.pub.mapper.DtPlatConfigTimeChecksMapper">
+
+    <resultMap type="DtPlatConfigTimeChecks" id="DtPlatConfigTimeChecksResult">
+        <result property="id" column="id"/>
+        <result property="configName" column="config_name"/>
+        <result property="configCode" column="config_code"/>
+        <result property="configValue" column="config_value"/>
+        <result property="configUnit" column="config_unit"/>
+        <result property="remark" column="remark"/>
+        <result property="description" column="description"/>
+        <result property="checkType" column="check_type"/>
+        <result property="sort" column="sort"/>
+        <result property="createTime" column="create_time"/>
+        <result property="createBy" column="create_by"/>
+        <result property="updateTime" column="update_time"/>
+        <result property="updateBy" column="update_by"/>
+        <result property="deleteTime" column="delete_time"/>
+        <result property="status" column="status"/>
+    </resultMap>
+
+    <sql id="selectDtPlatConfigTimeChecksVo">
+        select id, config_name, config_code, config_value, config_unit, remark, description, check_type, sort, create_time, create_by, update_time, update_by, delete_time, status from dt_plat_config_time_checks
+    </sql>
+
+    <select id="selectDtPlatConfigTimeChecksList" parameterType="DtPlatConfigTimeChecks"
+            resultMap="DtPlatConfigTimeChecksResult">
+        <include refid="selectDtPlatConfigTimeChecksVo"/>
+        <where>
+            <if test="configName != null  and configName != ''">and config_name like concat(concat('%', #{configName}),
+                '%')
+            </if>
+            <if test="configCode != null  and configCode != ''">and config_code = #{configCode}</if>
+            <if test="configValue != null  and configValue != ''">and config_value = #{configValue}</if>
+            <if test="configUnit != null  and configUnit != ''">and config_unit = #{configUnit}</if>
+            <if test="description != null  and description != ''">and description like concat(concat('%',
+                #{description}), '%')
+            </if>
+            <if test="checkType != null ">and check_type = #{checkType}</if>
+            <if test="status != null ">and status = #{status}</if>
+            <if test="sort != null ">and sort = #{sort}</if>
+            <if test="deleteTime != null ">and delete_time = #{deleteTime}</if>
+        </where>
+    </select>
+
+    <select id="selectDtPlatConfigTimeChecksById" parameterType="Long" resultMap="DtPlatConfigTimeChecksResult">
+    </select>
+
+    <insert id="insertDtPlatConfigTimeChecks" parameterType="DtPlatConfigTimeChecks">
+        insert into dt_plat_config_time_checks
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="configName != null and configName != ''">config_name,</if>
+            <if test="configCode != null">config_code,</if>
+            <if test="configValue != null">config_value,</if>
+            <if test="configUnit != null">config_unit,</if>
+            <if test="remark != null">remark,</if>
+            <if test="description != null">description,</if>
+            <if test="checkType != null">check_type,</if>
+            <if test="sort != null">sort,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="deleteTime != null">delete_time,</if>
+            <if test="status != null">status,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="configName != null and configName != ''">#{configName},</if>
+            <if test="configCode != null">#{configCode},</if>
+            <if test="configValue != null">#{configValue},</if>
+            <if test="configUnit != null">#{configUnit},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="description != null">#{description},</if>
+            <if test="checkType != null">#{checkType},</if>
+            <if test="sort != null">#{sort},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="deleteTime != null">#{deleteTime},</if>
+            <if test="status != null">#{status},</if>
+        </trim>
+    </insert>
+
+    <update id="updateDtPlatConfigTimeChecks" parameterType="DtPlatConfigTimeChecks">
+        update dt_plat_config_time_checks
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="configName != null and configName != ''">config_name = #{configName},</if>
+            <if test="configCode != null">config_code = #{configCode},</if>
+            <if test="configValue != null">config_value = #{configValue},</if>
+            <if test="configUnit != null">config_unit = #{configUnit},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="description != null">description = #{description},</if>
+            <if test="checkType != null">check_type = #{checkType},</if>
+            <if test="sort != null">sort = #{sort},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="deleteTime != null">delete_time = #{deleteTime},</if>
+            <if test="status != null">status = #{status},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteDtPlatConfigTimeChecksById" parameterType="Long">
+        delete from dt_plat_config_time_checks where id = #{id}
+    </delete>
+
+    <delete id="deleteDtPlatConfigTimeChecksByIds" parameterType="String">
+        delete from dt_plat_config_time_checks where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <update id="changeStatus" parameterType="DtPlatConfigTimeChecks">
+        update dt_plat_config_time_checks
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="status != null">status = #{status},</if>
+        </trim>
+        where id = #{id}
+    </update>
+</mapper>

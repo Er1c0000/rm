@@ -1,0 +1,5 @@
+top.rangming.dt.framework.security.config.RangmingSecurityRpcAutoConfiguration
+top.rangming.dt.framework.security.config.RangmingSecurityAutoConfiguration
+top.rangming.dt.framework.security.config.RangmingWebSecurityConfigurerAdapter
+top.rangming.dt.framework.operatelog.config.RangmingOperateLogConfiguration
+top.rangming.dt.framework.operatelog.config.RangmingOperateLogRpcAutoConfiguration

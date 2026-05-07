@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dtsp.monitor.data.system.pub.mapper.SmsVerificationCodeMapper">
+    
+    <resultMap type="SmsVerificationCode" id="SmsVerificationCodeResult">
+        <result property="id"    column="id"    />
+        <result property="phoneNumber"    column="phone_number"    />
+        <result property="verificationCode"    column="verification_code"    />
+        <result property="sendTime"    column="send_time"    />
+        <result property="expireTime"    column="expire_time"    />
+        <result property="status"    column="status"    />
+    </resultMap>
+
+    <sql id="selectSmsVerificationCodeVo">
+        select id, phone_number, verification_code, send_time, expire_time, status from sms_verification_code
+    </sql>
+
+    <select id="selectSmsVerificationCodeList" parameterType="SmsVerificationCode" resultMap="SmsVerificationCodeResult">
+        <include refid="selectSmsVerificationCodeVo"/>
+        <where>  
+            <if test="phoneNumber != null  and phoneNumber != ''"> and phone_number = #{phoneNumber}</if>
+            <if test="verificationCode != null  and verificationCode != ''"> and verification_code = #{verificationCode}</if>
+            <if test="sendTime != null "> and send_time = #{sendTime}</if>
+            <if test="expireTime != null "> and expire_time = #{expireTime}</if>
+            <if test="status != null "> and status = #{status}</if>
+        </where>
+    </select>
+    
+    <select id="selectSmsVerificationCodeById" parameterType="Long" resultMap="SmsVerificationCodeResult">
+    </select>
+        
+    <insert id="insertSmsVerificationCode" parameterType="SmsVerificationCode">
+        insert into sms_verification_code
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="phoneNumber != null and phoneNumber != ''">phone_number,</if>
+            <if test="verificationCode != null and verificationCode != ''">verification_code,</if>
+            <if test="sendTime != null">send_time,</if>
+            <if test="expireTime != null">expire_time,</if>
+            <if test="status != null">status,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="phoneNumber != null and phoneNumber != ''">#{phoneNumber},</if>
+            <if test="verificationCode != null and verificationCode != ''">#{verificationCode},</if>
+            <if test="sendTime != null">#{sendTime},</if>
+            <if test="expireTime != null">#{expireTime},</if>
+            <if test="status != null">#{status},</if>
+         </trim>
+    </insert>
+
+    <update id="updateSmsVerificationCode" parameterType="SmsVerificationCode">
+        update sms_verification_code
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="phoneNumber != null and phoneNumber != ''">phone_number = #{phoneNumber},</if>
+            <if test="verificationCode != null and verificationCode != ''">verification_code = #{verificationCode},</if>
+            <if test="sendTime != null">send_time = #{sendTime},</if>
+            <if test="expireTime != null">expire_time = #{expireTime},</if>
+            <if test="status != null">status = #{status},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteSmsVerificationCodeById" parameterType="Long">
+        delete from sms_verification_code where id = #{id}
+    </delete>
+
+    <delete id="deleteSmsVerificationCodeByIds" parameterType="String">
+        delete from sms_verification_code where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

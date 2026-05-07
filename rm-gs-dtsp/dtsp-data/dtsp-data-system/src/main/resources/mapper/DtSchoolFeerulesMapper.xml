@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dtsp.monitor.data.system.pub.mapper.DtSchoolFeerulesMapper">
+    <resultMap type="DtSchoolFeerules" id="DtSchoolFeerulesResult">
+        <result property="id"    column="id"    />
+        <result property="inscode"    column="inscode"    />
+        <result property="schoolName"    column="school_name"    />
+        <result property="seq"    column="seq"    />
+        <result property="vehicletype"    column="vehicletype"    />
+        <result property="trainningmode"    column="trainningmode"    />
+        <result property="subject"    column="subject"    />
+        <result property="trainningtime"    column="trainningtime"    />
+        <result property="chargemode"    column="chargemode"    />
+        <result property="paymode"    column="paymode"    />
+        <result property="service"    column="service"    />
+        <result property="price"    column="price"    />
+        <result property="studyFee"    column="study_fee"    />
+        <result property="examFee"    column="exam_fee"    />
+        <result property="materialFee"    column="material_fee"    />
+        <result property="serviceFee"    column="service_fee"    />
+        <result property="classcurr"    column="classcurr"    />
+        <result property="sort"    column="sort"    />
+        <result property="syncStatus"    column="sync_status"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="deletedAt"    column="deleted_at"    />
+        <result property="delstatus"    column="delstatus"    />
+    </resultMap>
+
+    <sql id="selectDtSchoolFeerulesVo">
+        select id, inscode, school_name, seq, vehicletype, trainningmode, subject, trainningtime, chargemode, paymode, service, price, study_fee, exam_fee, material_fee, service_fee, classcurr, sort, sync_status, create_time, create_by, update_time, update_by, deleted_at, delstatus from dt_school_feerules
+    </sql>
+
+    <select id="selectDtSchoolFeerulesList" parameterType="DtSchoolFeerules" resultMap="DtSchoolFeerulesResult">
+        <include refid="selectDtSchoolFeerulesVo"/>
+        <where>
+            <if test="inscode != null  and inscode != ''"> and inscode = #{inscode}</if>
+            <if test="schoolName != null  and schoolName != ''"> and school_name like concat(concat('%', #{schoolName}), '%')</if>
+            <if test="seq != null  and seq != ''"> and seq = #{seq}</if>
+            <if test="vehicletype != null  and vehicletype != ''"> and vehicletype = #{vehicletype}</if>
+            <if test="trainningmode != null "> and trainningmode = #{trainningmode}</if>
+            <if test="subject != null "> and subject = #{subject}</if>
+            <if test="trainningtime != null "> and trainningtime = #{trainningtime}</if>
+            <if test="chargemode != null "> and chargemode = #{chargemode}</if>
+            <if test="paymode != null "> and paymode = #{paymode}</if>
+            <if test="service != null  and service != ''"> and service = #{service}</if>
+            <if test="price != null  and price != ''"> and price = #{price}</if>
+            <if test="studyFee != null  and studyFee != ''"> and study_fee = #{studyFee}</if>
+            <if test="examFee != null  and examFee != ''"> and exam_fee = #{examFee}</if>
+            <if test="materialFee != null  and materialFee != ''"> and material_fee = #{materialFee}</if>
+            <if test="serviceFee != null  and serviceFee != ''"> and service_fee = #{serviceFee}</if>
+            <if test="classcurr != null  and classcurr != ''"> and classcurr = #{classcurr}</if>
+            <if test="sort != null "> and sort = #{sort}</if>
+            <if test="syncStatus != null "> and sync_status = #{syncStatus}</if>
+            <if test="deletedAt != null "> and deleted_at = #{deletedAt}</if>
+            <if test="delstatus != null "> and delstatus = #{delstatus}</if>
+        </where>
+    </select>
+
+    <select id="selectDtSchoolFeerulesById" parameterType="Long" resultMap="DtSchoolFeerulesResult">
+        <include refid="selectDtSchoolFeerulesVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertDtSchoolFeerules" parameterType="DtSchoolFeerules">
+        insert into dt_school_feerules
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="inscode != null and inscode != ''">inscode,</if>
+            <if test="schoolName != null">school_name,</if>
+            <if test="seq != null and seq != ''">seq,</if>
+            <if test="vehicletype != null and vehicletype != ''">vehicletype,</if>
+            <if test="trainningmode != null">trainningmode,</if>
+            <if test="subject != null">subject,</if>
+            <if test="trainningtime != null">trainningtime,</if>
+            <if test="chargemode != null">chargemode,</if>
+            <if test="paymode != null">paymode,</if>
+            <if test="service != null">service,</if>
+            <if test="price != null and price != ''">price,</if>
+            <if test="studyFee != null">study_fee,</if>
+            <if test="examFee != null">exam_fee,</if>
+            <if test="materialFee != null">material_fee,</if>
+            <if test="serviceFee != null">service_fee,</if>
+            <if test="classcurr != null and classcurr != ''">classcurr,</if>
+            <if test="sort != null">sort,</if>
+            <if test="syncStatus != null">sync_status,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="deletedAt != null">deleted_at,</if>
+            <if test="delstatus != null">delstatus,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="inscode != null and inscode != ''">#{inscode},</if>
+            <if test="schoolName != null">#{schoolName},</if>
+            <if test="seq != null and seq != ''">#{seq},</if>
+            <if test="vehicletype != null and vehicletype != ''">#{vehicletype},</if>
+            <if test="trainningmode != null">#{trainningmode},</if>
+            <if test="subject != null">#{subject},</if>
+            <if test="trainningtime != null">#{trainningtime},</if>
+            <if test="chargemode != null">#{chargemode},</if>
+            <if test="paymode != null">#{paymode},</if>
+            <if test="service != null">#{service},</if>
+            <if test="price != null and price != ''">#{price},</if>
+            <if test="studyFee != null">#{studyFee},</if>
+            <if test="examFee != null">#{examFee},</if>
+            <if test="materialFee != null">#{materialFee},</if>
+            <if test="serviceFee != null">#{serviceFee},</if>
+            <if test="classcurr != null and classcurr != ''">#{classcurr},</if>
+            <if test="sort != null">#{sort},</if>
+            <if test="syncStatus != null">#{syncStatus},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="deletedAt != null">#{deletedAt},</if>
+            <if test="delstatus != null">#{delstatus},</if>
+        </trim>
+    </insert>
+
+    <update id="updateDtSchoolFeerules" parameterType="DtSchoolFeerules">
+        update dt_school_feerules
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="inscode != null and inscode != ''">inscode = #{inscode},</if>
+            <if test="schoolName != null">school_name = #{schoolName},</if>
+            <if test="seq != null and seq != ''">seq = #{seq},</if>
+            <if test="vehicletype != null and vehicletype != ''">vehicletype = #{vehicletype},</if>
+            <if test="trainningmode != null">trainningmode = #{trainningmode},</if>
+            <if test="subject != null">subject = #{subject},</if>
+            <if test="trainningtime != null">trainningtime = #{trainningtime},</if>
+            <if test="chargemode != null">chargemode = #{chargemode},</if>
+            <if test="paymode != null">paymode = #{paymode},</if>
+            <if test="service != null">service = #{service},</if>
+            <if test="price != null and price != ''">price = #{price},</if>
+            <if test="studyFee != null">study_fee = #{studyFee},</if>
+            <if test="examFee != null">exam_fee = #{examFee},</if>
+            <if test="materialFee != null">material_fee = #{materialFee},</if>
+            <if test="serviceFee != null">service_fee = #{serviceFee},</if>
+            <if test="classcurr != null and classcurr != ''">classcurr = #{classcurr},</if>
+            <if test="sort != null">sort = #{sort},</if>
+            <if test="syncStatus != null">sync_status = #{syncStatus},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="deletedAt != null">deleted_at = #{deletedAt},</if>
+            <if test="delstatus != null">delstatus = #{delstatus},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteDtSchoolFeerulesById" parameterType="Long">
+        delete from dt_school_feerules where id = #{id}
+    </delete>
+
+    <delete id="deleteDtSchoolFeerulesByIds" parameterType="String">
+        delete from dt_school_feerules where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <select id="queryBySeq" resultMap="DtSchoolFeerulesResult" parameterType="java.lang.String">
+        <include refid="selectDtSchoolFeerulesVo"/>
+        where inscode = #{inscode} and seq = #{seq} and delstatus=0
+    </select>
+</mapper>

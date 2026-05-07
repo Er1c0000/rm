@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org" >
+<head>
+    <th:block th:include="include :: header('修改计时终端')" />
+    <th:block th:include="include :: datetimepicker-css" />
+    <th:block th:include="include :: select2-css" />
+</head>
+<body class="white-bg">
+    <div class="wrapper wrapper-content animated fadeInRight ibox-content">
+        <form class="form-horizontal m" id="form-device-edit" th:object="${dtDevice}">
+            <input name="id" th:field="*{id}" type="hidden">
+            <div class="form-group">    
+                <label class="col-sm-3 control-label">终端编号：</label>
+                <div class="col-sm-8">
+                    <input name="devnum" th:field="*{devnum}" class="form-control" readonly type="text">
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-sm-3 control-label is-required">机构：</label>
+                <div class="col-sm-8">
+                    <!--<input name="schoolName" class="form-control" type="text" required>-->
+                    <select id="inscode" name="inscode" th:field="*{inscode}" class="form-control m-b">
+                        <option value="">-请选择-</option>
+                        <option th:each="school:${schools}" th:value="${school.inscode}" th:text="${school.schoolname}"></option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label is-required">终端类型：</label>
+                <div class="col-sm-8">
+                    <select name="termtype" th:field="*{termtype}" class="form-control m-b" th:with="type=${@dict.getType('dt_device_termtype')}">
+                        <option th:each="dict : ${type}" th:text="${dict.dictLabel}" th:value="${dict.dictValue}"></option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label">生产厂家：</label>
+                <div class="col-sm-8">
+                    <input name="vender" th:field="*{vender}" class="form-control" type="text">
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label">终端型号：</label>
+                <div class="col-sm-8">
+                    <input name="model" th:field="*{model}" class="form-control" type="text">
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label is-required">终端IMEI号或设备MAC地址：</label>
+                <div class="col-sm-8">
+                    <input name="imei" th:field="*{imei}" class="form-control" type="text" required>
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label">终端出厂序列号：</label>
+                <div class="col-sm-8">
+                    <input name="sn" th:field="*{sn}" class="form-control" type="text">
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-sm-3 control-label">终端证书：</label>
+                <div class="col-sm-8">
+                    <textarea name="cert" class="form-control">[[*{cert}]]</textarea>
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label">终端证书口令：</label>
+                <div class="col-sm-8">
+                    <input name="passwd" th:field="*{passwd}" class="form-control" type="text">
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label">终端绑定的车辆编号：</label>
+                <div class="col-sm-8">
+                    <input name="bindCarnum" th:field="*{bindCarnum}" class="form-control" type="text">
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label">终端绑定的终端SIM卡号：</label>
+                <div class="col-sm-8">
+                    <input name="bindSim" th:field="*{bindSim}" class="form-control" type="text">
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label">绑定状态：</label>
+                <div class="col-sm-8">
+                    <select name="status" th:field="*{bindStatus}" class="form-control m-b" th:with="type=${@dict.getType('dt_device_bindstatus')}">
+                        <option th:each="dict : ${type}" th:text="${dict.dictLabel}" th:value="${dict.dictValue}"></option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-sm-3 control-label">备案状态</label>
+                <div class="col-sm-8">
+                    <select name="syncStatus" th:field="*{syncStatus}" class="form-control m-b" th:with="type=${@dict.getType('dt_common_syncstatus')}">
+                        <option th:each="dict : ${type}" th:text="${dict.dictLabel}" th:value="${dict.dictValue}"></option>
+                    </select>
+                </div>
+            </div>
+          <!--  <div class="form-group">
+                <label class="col-sm-3 control-label is-required">审核状态：0-等待审核，1-审核通过， 2-审核不通过，3-修改待审核：</label>
+                <div class="col-sm-8">
+                    <div class="radio-box">
+                        <input type="radio" name="checkStatus" value="" required>
+                        <label th:for="checkStatus" th:text="未知"></label>
+                    </div>
+                    <span class="help-block m-b-none"><i class="fa fa-info-circle"></i> 代码生成请选择字典属性</span>
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label is-required">信息来源 1:驾校,2:计时首次提交,3:计时：</label>
+                <div class="col-sm-8">
+                    <select name="sourceType" class="form-control m-b" required>
+                        <option value="">所有</option>
+                    </select>
+                    <span class="help-block m-b-none"><i class="fa fa-info-circle"></i> 代码生成请选择字典属性</span>
+                </div>
+            </div>-->
+            <div class="form-group">
+                <label class="col-sm-3 control-label is-required">状态：</label>
+                <div class="col-sm-8">
+                    <select name="status" th:field="*{status}" class="form-control m-b" th:with="type=${@dict.getType('dt_device_status')}">
+                        <option th:each="dict : ${type}" th:text="${dict.dictLabel}" th:value="${dict.dictValue}"></option>
+                    </select>
+                </div>
+            </div>
+            <!--<div class="form-group">
+                <label class="col-sm-3 control-label">删除时间：</label>
+                <div class="col-sm-8">
+                    <div class="input-group date">
+                        <input name="deletedAt" th:value="${#dates.format(dtDevice.deletedAt, 'yyyy-MM-dd')}" class="form-control" placeholder="yyyy-MM-dd" type="text">
+                        <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label">拉黑状态：dict_black_status 0未拉黑  1已拉黑：</label>
+                <div class="col-sm-8">
+                    <div class="radio-box">
+                        <input type="radio" name="blackStatus" value="">
+                        <label th:for="blackStatus" th:text="未知"></label>
+                    </div>
+                    <span class="help-block m-b-none"><i class="fa fa-info-circle"></i> 代码生成请选择字典属性</span>
+                </div>
+            </div>-->
+        </form>
+    </div>
+    <th:block th:include="include :: footer" />
+    <th:block th:include="include :: datetimepicker-js" />
+    <th:block th:include="include :: select2-js" />
+    <script th:inline="javascript">
+        var prefix = ctx + "core/device";
+        $("#form-device-edit").validate({
+            focusCleanup: true
+        });
+
+        function submitHandler() {
+            if ($.validate.form()) {
+                $.operate.save(prefix + "/edit", $('#form-device-edit').serialize());
+            }
+        }
+
+    </script>
+</body>
+</html>

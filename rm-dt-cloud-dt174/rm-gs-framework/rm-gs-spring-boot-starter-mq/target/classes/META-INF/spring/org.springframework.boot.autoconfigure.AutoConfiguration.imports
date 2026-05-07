@@ -1,0 +1,3 @@
+top.rangming.dt.framework.mq.redis.config.RangmingRedisMQProducerAutoConfiguration
+top.rangming.dt.framework.mq.redis.config.RangmingRedisMQConsumerAutoConfiguration
+top.rangming.dt.framework.mq.rabbitmq.config.RangmingRabbitMQAutoConfiguration

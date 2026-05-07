@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dtsp.monitor.data.system.pub.mapper.DtBasedataCheckMapper">
+    
+    <resultMap type="DtBasedataCheck" id="DtBasedataCheckResult">
+        <result property="id"    column="id"    />
+        <result property="inscode"    column="inscode"    />
+        <result property="objId"    column="obj_id"    />
+        <result property="checkResult"    column="check_result"    />
+        <result property="checkType"    column="check_type"    />
+        <result property="remark"    column="remark"    />
+        <result property="createdAt"    column="created_at"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="updatedAt"    column="updated_at"    />
+        <result property="deletedAt"    column="deleted_at"    />
+        <result property="objnum"    column="objnum"    />
+        <result property="objname"    column="objname"    />
+    </resultMap>
+
+    <sql id="selectDtBasedataCheckVo">
+        select id, inscode, obj_id, objnum, objname, check_result, check_type, remark, created_at, create_by, updated_at, deleted_at from dt_basedata_check
+    </sql>
+
+    <select id="selectDtBasedataCheckList" parameterType="DtBasedataCheck" resultMap="DtBasedataCheckResult">
+        <include refid="selectDtBasedataCheckVo"/>
+        <where>
+            <if test="inscode != null  and inscode != ''"> and inscode = #{inscode}</if>
+            <if test="objId != null "> and obj_id = #{objId}</if>
+            <if test="objnum != null  and objnum != ''"> and objnum like concat(concat('%', #{objnum}), '%')</if>
+            <if test="objname != null  and objname != ''"> and objname like concat(concat('%', #{objname}), '%')</if>
+            <if test="checkResult != null "> and check_result = #{checkResult}</if>
+            <if test="checkType != null "> and check_type = #{checkType}</if>
+            <if test="createdAt != null "> and created_at = #{createdAt}</if>
+            <if test="updatedAt != null "> and updated_at = #{updatedAt}</if>
+            <if test="deletedAt != null "> and deleted_at = #{deletedAt}</if>
+        </where>
+        order by id desc
+    </select>
+    
+    <select id="selectDtBasedataCheckById" parameterType="Long" resultMap="DtBasedataCheckResult">
+        <include refid="selectDtBasedataCheckVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertDtBasedataCheck" parameterType="DtBasedataCheck">
+        insert into dt_basedata_check
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="inscode != null and inscode != ''">inscode,</if>
+            <if test="objId != null">obj_id,</if>
+            <if test="objnum != null">objnum,</if>
+            <if test="objname != null">objname,</if>
+            <if test="checkResult != null">check_result,</if>
+            <if test="checkType != null">check_type,</if>
+            <if test="remark != null">remark,</if>
+            created_at,
+            <if test="createBy != null">create_by,</if>
+            <if test="updatedAt != null">updated_at,</if>
+            <if test="deletedAt != null">deleted_at,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="inscode != null and inscode != ''">#{inscode},</if>
+            <if test="objId != null">#{objId},</if>
+            <if test="objnum != null">#{objnum},</if>
+            <if test="objname != null">#{objname},</if>
+            <if test="checkResult != null">#{checkResult},</if>
+            <if test="checkType != null">#{checkType},</if>
+            <if test="remark != null">#{remark},</if>
+            now(),
+            <if test="createBy != null">#{createBy},</if>
+            <if test="updatedAt != null">#{updatedAt},</if>
+            <if test="deletedAt != null">#{deletedAt},</if>
+         </trim>
+    </insert>
+
+    <update id="updateDtBasedataCheck" parameterType="DtBasedataCheck">
+        update dt_basedata_check
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="inscode != null and inscode != ''">inscode = #{inscode},</if>
+            <if test="objId != null">obj_id = #{objId},</if>
+            <if test="objnum != null">objnum = #{objnum},</if>
+            <if test="objname != null">objname = #{objname},</if>
+            <if test="checkResult != null">check_result = #{checkResult},</if>
+            <if test="checkType != null">check_type = #{checkType},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="createdAt != null">created_at = #{createdAt},</if>
+            <if test="updatedAt != null">updated_at = #{updatedAt},</if>
+            <if test="deletedAt != null">deleted_at = #{deletedAt},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteDtBasedataCheckById" parameterType="Long">
+        delete from dt_basedata_check where id = #{id}
+    </delete>
+
+    <delete id="deleteDtBasedataCheckByIds" parameterType="String">
+        delete from dt_basedata_check where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

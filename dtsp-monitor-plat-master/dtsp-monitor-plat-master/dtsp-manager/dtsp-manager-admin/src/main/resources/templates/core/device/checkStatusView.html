@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org" xmlns:shiro="http://www.pollix.at/thymeleaf/shiro">
+<head>
+    <th:block th:include="include :: header('计时终端列表')" />
+</head>
+<body class="gray-bg">
+<div class="container-div">
+    <div class="row">
+        <div class="col-sm-12 search-collapse">
+            <form id="formId">
+                <div class="select-list">
+                    <ul>
+                        <!--<li>
+                            <label>终端编号：</label>
+                            <input type="text" name="devnum"/>
+                        </li>
+                        <li>
+                            <label>机构编号：</label>
+                            <input type="text" name="inscode"/>
+                        </li>-->
+                        <li>
+                            <label>管辖机构：</label>
+                            <input id="treeId" name="jurid" type="hidden"/>
+                            <input class="form-control" type="text" onclick="selectJurisdictionTree()" id="treeName" readonly="true">
+                        </li>
+                        <li>
+                            <label>机构名称：</label>
+                            <input type="text" name="schoolName"/>
+                        </li>
+                        <li>
+                            <label>终端类型：</label>
+                            <select name="termtype" th:with="type=${@dict.getType('dt_device_termtype')}">
+                                <option value="">所有</option>
+                                <option th:each="dict : ${type}" th:text="${dict.dictLabel}" th:value="${dict.dictValue}"></option>
+                            </select>
+                        </li>
+                        <li>
+                            <label>IMEI号：</label>
+                            <input type="text" name="imei" placeholder="IMEI号或MAC"/>
+                        </li>
+                        <!--<li>
+                            <label>出厂序列：</label>
+                            <input type="text" name="sn"/>
+                        </li>
+
+                        <li>
+                            <label>车辆编号：</label>
+                            <input type="text" name="bindCarnum"/>
+                        </li>
+                        <li>
+                            <label>SIM卡号：</label>
+                            <input type="text" name="bindSim"/>
+                        </li>-->
+                        <!--<li>
+                            <label>绑定状态：</label>
+                            <select name="bindStatus" th:with="type=${@dict.getType('dt_device_bindstatus')}">
+                                <option value="">所有</option>
+                                <option th:each="dict : ${type}" th:text="${dict.dictLabel}" th:value="${dict.dictValue}"></option>
+                            </select>
+                        </li>
+                        <li>
+                            <label>备案状态：</label>
+                            <select name="syncStatus" th:with="type=${@dict.getType('dt_common_syncstatus')}">
+                                <option value="">所有</option>
+                                <option th:each="dict : ${type}" th:text="${dict.dictLabel}" th:value="${dict.dictValue}"></option>
+                            </select>
+                        </li>
+                        <li>
+                            <label>审核状态：</label>
+                            <select name="checkStatus" th:with="type=${@dict.getType('dt_common_checkstatus')}">
+                                <option value="">所有</option>
+                                <option th:each="dict : ${type}" th:text="${dict.dictLabel}" th:value="${dict.dictValue}"></option>
+                            </select>
+                        </li>
+                        <li>
+                            <label>信息来源：</label>
+                            <select name="sourceType" th:with="type=${@dict.getType('dt_common_sourcetype')}">
+                                <option value="">所有</option>
+                                <option th:each="dict : ${type}" th:text="${dict.dictLabel}" th:value="${dict.dictValue}"></option>
+                            </select>
+                        </li>
+                        <li>
+                            <label>拉黑状态：</label>
+                            <select name="blackStatus" th:with="type=${@dict.getType('dt_common_blackstatus')}">
+                                <option value="">所有</option>
+                                <option th:each="dict : ${type}" th:text="${dict.dictLabel}" th:value="${dict.dictValue}"></option>
+                            </select>
+                        </li>
+                        <li>
+                            <label>状态：</label>
+                            <select name="status" th:with="type=${@dict.getType('dt_device_status')}">
+                                <option value="">所有</option>
+                                <option th:each="dict : ${type}" th:text="${dict.dictLabel}" th:value="${dict.dictValue}"></option>
+                            </select>
+                        </li>-->
+
+                        <li>
+                            <a class="btn btn-primary btn-rounded btn-sm" onclick="$.table.search()"><i class="fa fa-search"></i>&nbsp;搜索</a>
+                            <a class="btn btn-warning btn-rounded btn-sm" onclick="$.form.reset()"><i class="fa fa-refresh"></i>&nbsp;重置</a>
+                        </li>
+                    </ul>
+                </div>
+            </form>
+        </div>
+
+        <div class="btn-group-sm" id="toolbar" role="group">
+            <!--<a class="btn btn-success" onclick="$.operate.add()" shiro:hasPermission="core:device:add">
+                <i class="fa fa-plus"></i> 添加
+            </a>
+            <a class="btn btn-primary single disabled" onclick="$.operate.edit()" shiro:hasPermission="core:device:edit">
+                <i class="fa fa-edit"></i> 修改
+            </a>
+            <a class="btn btn-danger multiple disabled" onclick="$.operate.removeAll()" shiro:hasPermission="core:device:remove">
+                <i class="fa fa-remove"></i> 删除
+            </a>-->
+            <a class="btn btn-primary multiple disabled" onclick="passAll()" shiro:hasPermission="core:device:changeCheckStatus">
+                <i class="fa fa-edit"></i> 批量审核通过
+            </a>
+            <a class="btn btn-danger multiple disabled" onclick="turnDownAll()" shiro:hasPermission="core:device:changeCheckStatus">
+                <i class="fa fa-remove"></i> 批量审核不通过
+            </a>
+            <!--<a class="btn btn-warning" onclick="$.table.exportExcel()" shiro:hasPermission="core:device:export">
+                <i class="fa fa-download"></i> 导出
+            </a>-->
+        </div>
+        <div class="col-sm-12 select-table table-striped text-nowrap">
+            <table id="bootstrap-table"></table>
+        </div>
+    </div>
+</div>
+<th:block th:include="include :: footer" />
+<script th:inline="javascript">
+    var editFlag = [[${@permission.hasPermi('core:device:edit')}]];
+    var removeFlag = [[${@permission.hasPermi('core:device:remove')}]];
+    var bindFlag = [[${@permission.hasPermi('core:device:bind')}]];
+    var syncFlag = [[${@permission.hasPermi('core:device:sync')}]];
+    var dtlFlag = [[${@permission.hasPermi('core:device:dtl')}]];
+    var checkFlag = [[${@permission.hasPermi('core:device:check')}]];
+
+
+    var termtypes = [[${@dict.getType('dt_device_termtype')}]];
+    var bindstatuss = [[${@dict.getType('dt_device_bindstatus')}]];
+    var statuss = [[${@dict.getType('dt_device_status')}]];
+    var syncstatuss = [[${@dict.getType('dt_common_syncstatus')}]];
+    var checkstatuss = [[${@dict.getType('dt_common_checkstatus')}]];
+    var sourcestypes = [[${@dict.getType('dt_common_sourcetype')}]];
+    var blackstatuss = [[${@dict.getType('dt_common_blackstatus')}]];
+
+    var prefix = ctx + "core/device";
+
+    $(function() {
+        var options = {
+            url: prefix + "/list",
+            createUrl: prefix + "/add",
+            updateUrl: prefix + "/edit/{id}",
+            removeUrl: prefix + "/remove",
+            exportUrl: prefix + "/export",
+            modalName: "计时终端",
+            columns: [{
+                checkbox: true
+            },
+                {
+                    field: 'id',
+                    title: '自增id',
+                    visible: false
+                },
+                {
+                    title: '序号',
+                    formatter: function (value, row, index) {
+                        return $.table.serialNumber(index);
+                    }
+                },
+                {
+                    field: 'jurname',
+                    title: '管辖机构名称'
+                },
+                {
+                    field: 'schoolName',
+                    title: '机构名称'
+                },
+                {
+                    field: 'devnum',
+                    title: '终端编号'
+                },
+                {
+                    field: 'inscode',
+                    title: '机构编号',
+                    visible: false
+                },
+                {
+                    field: 'termtype',
+                    title: '计时终端类型',
+                    formatter: function(value, row, index) {
+                        return $.table.selectDictLabel(termtypes, value);
+                    }
+                },
+                {
+                    field: 'model',
+                    title: '终端型号'
+                },
+                {
+                    field: 'sn',
+                    title: '终端序列号'
+                },
+                {
+                    field: 'imei',
+                    title: 'IMEI号或MAC'
+                },
+                {
+                    field: 'bindSim',
+                    title: '终端SIM卡号'
+                },
+                {
+                    field: 'checkStatus',
+                    title: '审核状态',
+                    formatter: function(value, row, index) {
+                        return $.table.selectDictLabel(checkstatuss, value);
+                    }
+                },
+                {
+                    field: 'cert',
+                    title: '终端证书',
+                    visible: false
+                },
+                {
+                    field: 'passwd',
+                    title: '终端证书口令',
+                    visible: false
+                },
+                {
+                    field: 'bindStatus',
+                    title: '绑定状态',
+                    formatter: function(value, row, index) {
+                        return $.table.selectDictLabel(bindstatuss, value);
+                    }
+                },
+                {
+                    field: 'bindCarnum',
+                    title: '车辆编号'
+                },
+
+                {
+                    field: 'vender',
+                    title: '生产厂家'
+                },
+
+                {
+                    field: 'syncStatus',
+                    title: '备案状态',
+                    formatter: function(value, row, index) {
+                        return $.table.selectDictLabel(syncstatuss, value);
+                    },
+                    visible: false
+                },
+
+                {
+                    field: 'sourceType',
+                    title: '信息来源',
+                    formatter: function(value, row, index) {
+                        return $.table.selectDictLabel(sourcestypes, value);
+                    },
+                    visible: false
+                },
+                {
+                    field: 'registerTime',
+                    title: '注册时间',
+                    visible: false
+                },
+                {
+                    field: 'status',
+                    title: '状态',
+                    formatter: function(value, row, index) {
+                        return $.table.selectDictLabel(statuss, value);
+                    }
+                },
+                {
+                    field: 'deletedAt',
+                    title: '删除时间',
+                    visible: false
+                },
+                {
+                    field: 'blackStatus',
+                    title: '拉黑状态',
+                    formatter: function(value, row, index) {
+                        return $.table.selectDictLabel(blackstatuss, value);
+                    },
+                    visible: false
+                },
+                {
+                    title: '操作',
+                    align: 'center',
+                    formatter: function(value, row, index) {
+                        var actions = [];
+                        /*actions.push('<a class="btn btn-success btn-xs ' + editFlag + '" href="javascript:void(0)" onclick="$.operate.edit(\'' + row.id + '\')"><i class="fa fa-edit"></i>编辑</a> ');
+                        actions.push('<a class="btn btn-danger btn-xs ' + removeFlag + '" href="javascript:void(0)" onclick="$.operate.remove(\'' + row.id + '\')"><i class="fa fa-remove"></i>删除</a>');
+*/
+                        actions.push('<a class="btn btn-primary btn-xs ' + dtlFlag + '" href="javascript:void(0)" onclick="dtl(\'' + row.id + '\')">详情</a> ');
+
+                        var more = [];
+                        /*if(row.bindStatus == '0' || row.bindStatus == '1' || row.bindStatus == '3'){
+                            more.push("<a class='btn btn-default btn-xs " + bindFlag + "' href='javascript:void(0)' onclick='changeBindStatus(" + row.id + ",2)'>解除绑定</a> <div style='height: 3px'></div>");
+                        }else if(row.bindStatus == '2') {
+                            more.push("<a class='btn btn-default btn-xs " + bindFlag + "' href='javascript:void(0)' (" + row.id + ",2)'>已解绑</a> <div style='height: 3px'></div>");
+                        }
+
+                        if(row.syncStatus == '1' || row.syncStatus == '0' || row.syncStatus == '3' || row.syncStatus == '4' ){
+                            more.push("<a class='btn btn-default btn-xs " + syncFlag + "' href='javascript:void(0)' onclick='changeSyncStatuss(" + row.id + ",2)'>解除备案</a> <div style='height: 3px'></div>");
+                        }else if(row.syncStatus == '2') {
+                            more.push("<a class='btn btn-default btn-xs " + bindFlag + "' href='javascript:void(0)' (" + row.id + ",2)'>已备案</a> <div style='height: 3px'></div>");
+                        }*/
+                        if(row.checkStatus == '0' || row.checkStatus == '3'){
+                            more.push("<a class='btn btn-default btn-xs " + checkFlag + "' href='javascript:void(0)' onclick='changeCheckStatus(" + row.id + ",1)'>审核通过</a> <div style='height: 3px'></div>");
+                            more.push("<a class='btn btn-default btn-xs " + checkFlag + "' href='javascript:void(0)' onclick='changeCheckStatus(" + row.id + ",2)'>审核不通过</a> <div style='height: 3px'></div>");
+                        }
+                        actions.push('<a tabindex="0" class="btn btn-info btn-xs" role="button" data-container="body" data-placement="auto" data-toggle="popover" data-html="true" data-trigger="hover" data-content="' + more.join('') + '"><i class="fa fa-chevron-circle-right"></i>更多操作</a>');
+                        return actions.join('');
+                    }
+                }]
+        };
+        $.table.init(options);
+    });
+    //点击之后放大图片
+    window.operateEvents = {
+        'click .view': function (e, value, row, index) {
+            var url = value;
+            layer.open({
+                type: 1,
+                title: false,
+                closeBtn: 0,
+                area: ['300px', '450px'],
+                skin: 'layui-layer-nobg', //没有背景色
+                shadeClose: true,
+                content: '<img style="width: 100%;height: auto" src="'+url+'"/>'
+            });
+        },
+    };
+
+    //解除绑定 - 解除
+    function changeBindStatus(id,bindFlag) {
+        var str = "";
+        if(bindFlag === "2"){
+            str = "解除";
+        }
+        var options = {
+            title: str+'绑定',
+            width: "800",
+            height:"400",
+            url: ctx + "/common/reason/" + id + "/"+bindFlag,
+            callBack: doSubmitBind
+        };
+        $.modal.openOptions(options);
+    }
+
+    function doSubmitBind(index, layero){
+        var body = $.modal.getChildFrame(index);
+        var ids = body.find('#ids').val();
+        var status = body.find('#status').val();
+        var reason = body.find('#reason').val();
+        var str = "";
+        if(status == "2"){
+            str = "解除";
+        }
+        $.modal.confirm("确认要"+str+"绑定?", function() {
+            var url = prefix+"/changeBindStatus";
+            var data = {
+                "id" : ids,
+                "bindstatus" : status,
+                "reason" : reason
+            };
+            $.operate.submit(url, "post", "json", data);
+            $.modal.close(index);
+        });
+    }
+
+
+    //解除备案 - 解除
+    function changeSyncStatuss(id,syncFlag) {
+        var str = "";
+        if(syncFlag === "2"){
+            str = "解除";
+        }
+        var options = {
+            title: str+'备案',
+            width: "800",
+            height:"400",
+            url: ctx + "/common/reason/" + id + "/"+syncFlag,
+            callBack: doSyncstatuss
+        };
+        $.modal.openOptions(options);
+    }
+
+    function doSyncstatuss(index, layero){
+        var body = $.modal.getChildFrame(index);
+        var ids = body.find('#ids').val();
+        var status = body.find('#status').val();
+        var reason = body.find('#reason').val();
+        var str = "";
+        if(status == "2"){
+            str = "解除";
+        }
+        $.modal.confirm("确认要"+str+"备案?", function() {
+            var url = prefix+"/changeSyncStatuss";
+            var data = {
+                "id" : ids,
+                "syncstatus" : status,
+                "reason" : reason
+            };
+            $.operate.submit(url, "post", "json", data);
+            $.modal.close(index);
+        });
+    }
+    /*管辖机构*/
+    function selectJurisdictionTree() {
+        var options = {
+            title: '管辖机构',
+            width: "380",
+            url: ctx + "core/jurisdiction/selectJurisdictionTree/" + $("#treeId").val(),
+            callBack: doSubmitTree
+        };
+        $.modal.openOptions(options);
+    }
+
+    function doSubmitTree(index, layero){
+        var body = $.modal.getChildFrame(index);
+        $("#treeId").val(body.find('#treeId').val());
+        $("#treeName").val(body.find('#treeName').val());
+        $.modal.close(index);
+    }
+
+    function dtl(id) {
+        var url = prefix + '/dtl/' + id;
+        $.modal.openTab("设备详情", url);
+    }
+
+    function passAll() {
+        var rows = $.common.isEmpty(table.options.uniqueId) ? $.table
+            .selectFirstColumns() : $.table
+            .selectColumns(table.options.uniqueId);
+        if (rows.length == 0) {
+            $.modal.alertWarning("请至少选择一条记录");
+            return;
+        }
+        /*var options = {
+            title: '审核通过',
+            width: "800",
+            height:"400",
+            url: ctx + "/common/reason/" + rows.join() + "/1",
+            callBack: doSubmit
+        };
+        $.modal.openOptions(options);*/
+        $.modal.confirm("确认要审核通过吗?", function() {
+            var url = prefix+"/changeCheckStatus";
+            var data = {
+                "ids" : rows.join(),
+                "checkStatus" : "1",
+                "reason" : ""
+            };
+            $.operate.submit(url, "post", "json", data);
+        });
+    }
+    function turnDownAll() {
+        var rows = $.common.isEmpty(table.options.uniqueId) ? $.table
+            .selectFirstColumns() : $.table
+            .selectColumns(table.options.uniqueId);
+        if (rows.length == 0) {
+            $.modal.alertWarning("请至少选择一条记录");
+            return;
+        }
+        var options = {
+            title: '审核不通过',
+            width: "800",
+            height:"400",
+            url: ctx + "/common/reason/" + rows.join() + "/2",
+            callBack: doSubmit
+        };
+        $.modal.openOptions(options);
+
+    }
+    function doSubmit(index, layero){
+        var body = $.modal.getChildFrame(index);
+        var ids = body.find('#ids').val();
+        var status = body.find('#status').val();
+        var reason = body.find('#reason').val();
+        var str = "";
+        if(status == "1"){
+            str = "审核通过";
+        }else{
+            str = "审核不通过";
+        }
+        $.modal.confirm("确认要"+str+"吗?", function() {
+            var url = prefix+"/changeCheckStatus";
+            var data = {
+                "ids" : ids,
+                "checkStatus" : status,
+                "reason" : reason
+            };
+            $.operate.submit(url, "post", "json", data);
+            $.modal.close(index);
+        });
+    }
+    function changeCheckStatus(id,checkStatus) {
+        var str = "";
+        if(checkStatus == "1"){
+            str = "审核通过";
+            $.modal.confirm("确认要"+str+"吗?", function() {
+                var url = prefix+"/changeCheckStatus";
+                var data = {
+                    "ids" : id,
+                    "checkStatus" : checkStatus,
+                    "reason" : ''
+                };
+                $.operate.submit(url, "post", "json", data);
+            });
+        }else{
+            str = "审核不通过";
+            var options = {
+                title: str,
+                width: "800",
+                height:"400",
+                url: ctx + "/common/reason/" + id + "/"+checkStatus,
+                callBack: doSubmitCheck
+            };
+            $.modal.openOptions(options);
+        }
+
+    }
+    function doSubmitCheck(index, layero){
+        var body = $.modal.getChildFrame(index);
+        var ids = body.find('#ids').val();
+        var status = body.find('#status').val();
+        var reason = body.find('#reason').val();
+        var str = "";
+        if(status == "1"){
+            str = "审核通过";
+        }else{
+            str = "审核不通过";
+        }
+        $.modal.confirm("确认要"+str+"吗?", function() {
+            var url = prefix+"/changeCheckStatus";
+            var data = {
+                "ids" : ids,
+                "checkStatus" : status,
+                "reason" : reason
+            };
+            $.operate.submit(url, "post", "json", data);
+            $.modal.close(index);
+        });
+    }
+</script>
+</body>
+</html>

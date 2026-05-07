@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html  lang="zh" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!--360浏览器优先以webkit内核解析-->
+    <title>介绍</title>
+    <link rel="shortcut icon" href="favicon.ico">
+    <link href="../static/css/bootstrap.min.css" th:href="@{/css/bootstrap.min.css}" rel="stylesheet"/>
+    <link href="../static/css/font-awesome.min.css" th:href="@{/css/font-awesome.min.css}" rel="stylesheet"/>
+    <link href="../static/css/style.min.css" th:href="@{/css/style.min.css}" rel="stylesheet"/>
+</head>
+<style>
+
+    body{
+        font-family: '微软雅黑';
+    }
+    .main-head{
+        padding: 15px 20px;
+        background-color: #fff;
+        font-weight: bold;
+        font-size: 1.5rem;
+
+    }
+    .main-head span{
+        position: relative;
+        padding-left: 20px;
+    }
+    .main-head span:before{
+        content:" ";
+        position: absolute;
+        top: 10%;
+        left: 0;
+        width: 8px;
+        height: 80%;
+        background-color: #409EFF;
+        border-radius: 20px;
+    }
+    .time_menu{
+        background-color: #F4F7FD;
+        padding: 0 20px;
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+    }
+    .time_menu .time_menu-item{
+        padding: 10px 0;
+        text-align: center;
+        font-size: 1.3rem;
+        width: 8%;
+        position: relative;
+    }
+    .time_menu .time_menu-item div{
+
+    }
+    .time_menu .active{
+        color: #409EFF;
+        font-weight: 500;
+    }
+    .time_menu .active div::after{
+        content: " ";
+        position: absolute;
+        left: 30%;
+        bottom: 0;
+        width: 40%;
+        height: 2px;
+        background-color: #409EFF;
+    }
+
+    .num-ibox-content{
+        height: 45vh;
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    .num-ibox-content .title{
+        position: absolute;
+        bottom: 10%;
+        color: #939393;
+        font-size: 1rem;
+    }
+    .num-ibox-content .num{
+        font-size: 3rem;
+        font-weight: bold;
+        margin-bottom: 5%;
+        color: #3D3D3D;
+    }
+    .num-ibox-content .num span{
+        font-size: 1.5rem;
+        margin-right: 5px;
+    }
+
+    .ibox-content-column{
+        flex-direction: column;
+        background-color: #f6f6f6;
+        padding: 0;
+    }
+    .ibox-content-column .panel-content{
+        position: relative;
+        flex: 1;
+        width: 100%;
+        text-align: center;
+        background-color: #fff;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    .ibox-content-column .panel-content:first-child{
+        margin-bottom: 20px;
+
+    }
+
+    .wrapper-content{
+        padding-bottom: 0;
+    }
+    .menu-ibox-content{
+        text-align: center;
+        height: 20vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        position: relative;
+    }
+    .menu-ibox-content .ibox-num{
+        background-color: #409EFF;
+        padding: 0 20px;
+        color: #fff;
+        position: absolute;
+        left: 0;
+        top: 0;
+        border-bottom-right-radius: 5px;
+    }
+    .menu-ibox-content .ibox-logo{
+        width: 2rem;
+        height: 2rem;
+        margin-bottom: 8%;
+    }
+    .menu-ibox-content .title{
+        font-weight: bold;
+        font-size: 1rem;
+    }
+
+    .ibox .right-icon{
+        width: 3rem;
+        height: auto;
+    }
+
+    .ibox-menu{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+    }
+    .ibox-menu .ibox{
+        width: 25%;
+    }
+    .ibox-right{
+        text-align: center;
+        width: 10% !important;
+        flex: auto;
+    }
+</style>
+<body class="gray-bg">
+
+<div class="main-head">
+    <span>数据看板</span>
+</div>
+<div class=" time_menu">
+    <div id="day" class=" time_menu-item active">
+        <a><div>今日</div></a>
+    </div>
+    <div id="month" class=" time_menu-item">
+        <a><div>本月</div></a>
+    </div>
+    <div id="year" class=" time_menu-item">
+        <a><div>本年</div></a>
+    </div>
+</div>
+<div class="wrapper wrapper-content">
+    <div class="row">
+        <div class="col-sm-3">
+            <div class="ibox ">
+                <div class="ibox-content num-ibox-content">
+                    <div class="num" id="freezeamt"></div>
+                    <div class="title">当前总冻结金额</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-3">
+            <div class="ibox ">
+                <div class="ibox-content num-ibox-content">
+                    <div class="num" id="stunum"></div>
+                    <div class="title">报名学员数</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-3">
+            <div class="ibox ">
+                <div class="ibox-content ibox-content-column num-ibox-content">
+
+                    <div class="panel-content">
+                        <div class="num" id="paynum"></div>
+                        <div class="title">支付笔数</div>
+                    </div>
+                    <div class="panel-content">
+                        <div class="num" id="settlenum"></div>
+                        <div class="title">结算笔数</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div class="col-sm-3">
+            <div class="ibox ">
+                <div class="ibox-content ibox-content-column num-ibox-content">
+
+                    <div class="panel-content">
+                        <div class="num" id="payamt"></div>
+                        <div class="title">支付金额</div>
+                    </div>
+                    <div class="panel-content">
+                        <div class="num" id="settleamt"></div>
+                        <div class="title">结算金额</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+<!--    <div class="row border-bottom white-bg dashboard-header maindiv">-->
+
+
+
+<!--    </div>-->
+
+</div>
+
+
+<div class="main-head">
+    <span>工作台指引</span>
+</div>
+<div class="wrapper wrapper-content ibox-menu">
+    <div class="ibox " >
+        <div class="ibox-content menu-ibox-content" onclick="enroll()">
+            <div class="ibox-num">1</div>
+            <img class="ibox-logo" th:src="@{/img/main/bm.png}" />
+            <div class="title"><a><span style="text-decoration:underline;">学员报名记录</span></a></div>
+        </div>
+
+    </div>
+    <div class="ibox ibox-right">
+        <img class="right-icon" th:src="@{/img/main/jiantou.png}" />
+    </div>
+    <div class="ibox ">
+        <div class="ibox-content menu-ibox-content" onclick="order()">
+            <div class="ibox-num">2</div>
+            <img class="ibox-logo" th:src="@{/img/main/order.png}" />
+            <div class="title"><a><span style="text-decoration:underline;">订单支付流水</span></a></div>
+        </div>
+    </div>
+    <div class="ibox ibox-right">
+        <img class="right-icon" th:src="@{/img/main/jiantou.png}" />
+    </div>
+    <div class="ibox ">
+        <div class="ibox-content menu-ibox-content" onclick="settle()">
+            <div class="ibox-num">3</div>
+            <img class="ibox-logo"  th:src="@{/img/main/jiesuan.png}" />
+            <div class="title"><a><span style="text-decoration:underline;">资金结算流水</span></a></div>
+        </div>
+    </div>
+    <div class="ibox ibox-right">
+        <img class="right-icon" th:src="@{/img/main/jiantou.png}" />
+    </div>
+    <div class="ibox ">
+
+        <div class="ibox-content menu-ibox-content" onclick="rpt()">
+            <div class="ibox-num">4</div>
+            <img class="ibox-logo" th:src="@{/img/main/tongji.png}" />
+            <div class="title"><a><span style="text-decoration:underline;">统计报表查看</span></a></div>
+        </div>
+    </div>
+</div>
+
+</div>
+
+
+    <script th:src="@{/js/jquery.min.js}"></script>
+    <script th:src="@{/js/bootstrap.min.js}"></script>
+    <script th:src="@{/ajax/libs/layer/layer.min.js}"></script>
+<script src="../static/ateam/js/ateam-ui.js" th:src="@{/ateam/js/ateam-ui.js?v=4.7.5}"></script>
+<script src="../static/ateam/js/common.js" th:src="@{/ateam/js/common.js?v=4.7.5}"></script>
+<script th:inline="javascript">
+    var flag = "day";
+    $(function() {
+        initData(flag);
+    });
+    $("body").on("click",".time_menu-item",function (e){//active
+        e.stopPropagation();
+        var item = document.getElementsByClassName('time_menu-item');
+        for (let i = 0; i < item.length; i++) {
+            item[i].classList.remove("active");
+        }
+        if($(this).hasClass("active")){
+            $(this).removeClass("active");
+        }else {
+            $(this).addClass("active");
+        }
+        initData($(this)[0].id);
+    })
+    function enroll() {
+        $.modal.openTab("学员报名记录", "/manager/core/customerEnroll");
+    }
+    function order() {
+        $.modal.openTab("订单支付流水", "/manager/core/custPayrec");
+    }
+    function settle() {
+        $.modal.openTab("资金结算流水", "/manager/core/custSettle");
+    }
+    function rpt() {
+        $.modal.openTab("平台汇总报表", "/manager/core/rptSysstat");
+    }
+    function initData(key) {
+        if(flag !== key){
+            flag = key;
+        }
+        $("#freezeamt").empty();
+        $("#payamt").empty();
+        $("#settleamt").empty();
+
+        $.ajax({
+            url: "/manager/core/rptSysstat/info",
+            data:{'flag':flag},
+            type: 'POST',
+            success: function (result) {
+                if (result.code == 0) {
+                    var data = result.data;
+                    if(data === undefined){
+                        var freezeamt = '<span >¥</span>'+0;
+                        $("#freezeamt").append(freezeamt);//冻结总金额
+                        $("#stunum").text(0);//学员数
+                        $("#paynum").text(0);//支付笔数
+                        $("#settlenum").text(0);//结算笔数
+                        var payamt = '<span >¥</span>'+0;
+                        var settleamt = '<span >¥</span>'+0;
+                        $("#payamt").append(payamt);//支付金额
+                        $("#settleamt").append(settleamt);//结算金额
+                    }else{
+                        var freezeamt = '<span >¥</span>'+data.amt;
+                        $("#freezeamt").append(freezeamt);//冻结总金额
+                        $("#stunum").text(data.enrollCnt);//学员数
+                        $("#paynum").text(data.payCnt);//支付笔数
+                        $("#settlenum").text(data.settleCnt);//结算笔数
+                        var payamt = '<span >¥</span>'+data.payAmt;
+                        var settleamt = '<span >¥</span>'+data.settleAmt;
+                        $("#payamt").append(payamt);//支付金额
+                        $("#settleamt").append(settleamt);//结算金额
+                    }
+
+                }
+            }
+        });
+        /*if(key === 'day'){
+            var freezeamt = '<span >¥</span>1,000';
+            $("#freezeamt").append(freezeamt);//冻结总金额
+            $("#stunum").text("25");//学员数
+            $("#paynum").text("25");//支付笔数
+            $("#settlenum").text("25");//结算笔数
+            var payamt = '<span >¥</span>1,000';
+            var settleamt = '<span >¥</span>1,000';
+            $("#payamt").append(payamt);//支付金额
+            $("#settleamt").append(settleamt);//结算金额
+        }else{
+            var freezeamt = '<span >¥</span>11,000';
+            $("#freezeamt").append(freezeamt);//冻结总金额
+            $("#stunum").text("215");//学员数
+            $("#paynum").text("125");//支付笔数
+            $("#settlenum").text("251");//结算笔数
+            var payamt = '<span >¥</span>21,000';
+            var settleamt = '<span >¥</span>31,000';
+            $("#payamt").append(payamt);//支付金额
+            $("#settleamt").append(settleamt);//结算金额
+        }*/
+
+    }
+</script>
+</body>
+</html>

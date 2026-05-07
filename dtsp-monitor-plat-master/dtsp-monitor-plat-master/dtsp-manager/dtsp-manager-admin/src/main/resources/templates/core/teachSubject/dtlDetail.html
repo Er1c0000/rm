@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <th:block th:include="include :: header('详情')"/>
+</head>
+<body class="gray-bg">
+<div class="wrapper wrapper-content animated fadeIn">
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="tabs-container">
+                <ul class="nav nav-tabs">
+                    <li class="active"><a data-toggle="tab" href="#tab-1" aria-expanded="true">阶段学时审核管理详情</a>
+                    </li>
+                    <li class=""><a data-toggle="tab" href="#tab-2" aria-expanded="false">本次学时审核明细</a>
+                    </li>
+                </ul>
+                <div class="tab-content">
+                    <div id="tab-1" class="tab-pane active">
+                        <div class="panel-body">
+                            <form class="form-horizontal m" id="form-student-edit" th:object="${dtStudent}">
+                                <blockquote class="layui-elem-quote">基本信息</blockquote>
+                                <div class="wrapper wrapper-content animated fadeInRight ibox-content">
+                                    <table class="table table-bordered">
+                                        <tr class="row">
+                                            <td class="col-md-3 td-bg">学员姓名</td>
+                                            <td class="col-md-3">[[${dtStudent.studentName}]]</td>
+                                            <td class="col-md-3 td-bg">学员编号</td>
+                                            <td class="col-md-3">[[${dtStudent.stunum}]]</td>
+                                            <td rowspan="6"><img class="img-lg"
+                                                                 th:src="(${#strings.isEmpty(dtStudent.avatar)}) ? @{/img/profile.jpg} : @{${dtStudent.avatar}}">
+                                            </td>
+                                        </tr>
+                                        <tr class="row">
+                                            <td class="col-md-3 td-bg">性别</td>
+                                            <td class="col-md-3"><div
+                                                     th:text="${@dict.getLabel('dt_common_sex', dtStudent.sex)}">
+                                                </div>
+                                            </td>
+                                            <td class="col-md-3 td-bg">证件号码</td>
+                                            <td class="col-md-3">[[${dtStudent.idcard}]]</td>
+                                        </tr>
+                                        <tr class="row">
+                                            <td class="col-md-3 td-bg">培训车型</td>
+                                            <td class="col-md-3">[[${dtStudent.traintype}]]</td>
+                                            <td class="col-md-3 td-bg">所需学时</td>
+                                            <td class="col-md-3"></td>
+                                        </tr>
+                                        <tr class="row">
+                                            <td class="col-md-3 td-bg">驾培机构名称</td>
+                                            <td class="col-md-3" colspan="3">[[${dtStudent.schoolName}]]</td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </form>
+                        </div>
+                        <form class="form-horizontal m" id="form-subject-edit" th:object="${subject}">
+                            <input name="id" th:field="*{id}" type="hidden">
+                            <div class="panel-body">
+                                <blockquote class="layui-elem-quote">送审及审核信息</blockquote>
+                                <div class="wrapper wrapper-content animated fadeInRight ibox-content ">
+                                    <table class="table table-bordered">
+                                        <tr class="row">
+                                            <td class="col-md-3 td-bg">学时组成</td>
+                                            <td class="col-md-3"></td>
+                                        </tr>
+                                        <tr class="row">
+                                            <td class="col-md-3 td-bg">创建时间</td>
+                                            <td class="col-md-3">
+                                            </td>
+                                            <td class="col-md-3 td-bg">系统初审结果</td>
+                                            <td class="col-md-3"></td>
+                                        </tr>
+                                        <tr class="row">
+                                            <td class="col-md-3 td-bg">复核时间</td>
+                                            <td class="col-md-3"></td>
+                                            <td class="col-md-3 td-bg">复核结果</td>
+                                            <td class="col-md-3"></td>
+                                        </tr>
+                                        <tr class="row">
+                                            <td class="col-md-3 td-bg">复核人</td>
+                                            <td class="col-md-3"></td>
+                                            <td class="col-md-3 td-bg">备注</td>
+                                            <td class="col-md-3"></td>
+                                        </tr>
+                                        <tr class="row">
+                                            <td class="col-md-3 td-bg">报审标志</td>
+                                            <td class="col-md-3"></td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="panel-body">
+                                <blockquote class="layui-elem-quote">本部分初培计时培训学时总览</blockquote>
+                                <div class="wrapper wrapper-content animated fadeInRight ibox-content">
+                                    <table class="table table-bordered">
+                                        <tr class="row">
+                                            <td class="col-md-1 td-bg"></td>
+                                            <td class="col-md-2 td-bg">总学时</td>
+                                            <td class="col-md-2 td-bg">实操学时</td>
+                                            <td class="col-md-2 td-bg">课堂学时</td>
+                                            <td class="col-md-2 td-bg">模拟学时</td>
+                                            <td class="col-md-2 td-bg">远程学时</td>
+                                            <td class="col-md-1 td-bg">培训里程</td>
+                                        </tr>
+                                        <tr class="row">
+                                            <td class="col-md-1 td-bg">培训学时</td>
+                                            <td class="col-md-2"></td>
+                                            <td class="col-md-2"></td>
+                                            <td class="col-md-2"></td>
+                                            <td class="col-md-2"></td>
+                                            <td class="col-md-2"></td>
+                                            <td class="col-md-1"></td>
+                                        </tr>
+                                        <tr class="row">
+                                            <td class="col-md-1 td-bg">有效学时</td>
+                                            <td class="col-md-2"></td>
+                                            <td class="col-md-2"></td>
+                                            <td class="col-md-2"></td>
+                                            <td class="col-md-2"></td>
+                                            <td class="col-md-2"></td>
+                                            <td class="col-md-1"></td>
+                                        </tr>
+                                        <tr class="row">
+                                            <td class="col-md-1 td-bg">无效学时</td>
+                                            <td class="col-md-2"></td>
+                                            <td class="col-md-2"></td>
+                                            <td class="col-md-2"></td>
+                                            <td class="col-md-2"></td>
+                                            <td class="col-md-2"></td>
+                                            <td class="col-md-1"></td>
+                                        </tr>
+                                        <tr class="row">
+                                            <<td class="col-md-1 td-bg">需补学学时</td>
+                                            <td class="col-md-2"></td>
+                                            <td class="col-md-2"></td>
+                                            <td class="col-md-2"></td>
+                                            <td class="col-md-2"></td>
+                                            <td class="col-md-2"></td>
+                                            <td class="col-md-1"></td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="panel-body">
+                                <strong>电子培训部分记录表</strong>
+                                <div class="wrapper wrapper-content animated fadeInRight ibox-content">
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                    <div id="tab-2" class="tab-pane">
+                        <div class="col-xs-12 select-table table-striped">
+                            <table id="bootstrap-table1"></table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<th:block th:include="include :: footer"/>
+<div th:include="include :: footer"></div>
+<script th:inline="javascript">
+    var editFlag = [[${@permission.hasPermi('core:student:edit')}]];
+    var removeFlag = [[${@permission.hasPermi('core:student:remove')}]];
+    var cardtypes = [[${@dict.getType('dt_student_cardtype')}]];
+    var sexs = [[${@dict.getType('dt_common_sex')}]];
+    var busitypes = [[${@dict.getType('dt_student_busitype')}]];
+    var types = [[${@dict.getType('dt_student_type')}]];
+    var statuss = [[${@dict.getType('dt_student_status')}]];
+    var syncstatuss = [[${@dict.getType('dt_common_syncstatus')}]];
+    var sourcestypes = [[${@dict.getType('dt_student_sourcestype')}]];
+    var prefix = ctx + "core/teachSubject";
+    var id = document.getElementById("id").value;
+    $(function () {
+        var options = {
+            id: "bootstrap-table1",
+            formId: "form1",
+            toolbar: "toolbar1",
+            search: false,                         // 是否显示搜索框功能
+            showSearch: false,
+            showRefresh: false,
+            showColumns: false,
+            showToggle: false,
+            url: prefix + "/queryTeachRecorddtlList/" + id,
+            modalName: "电子教学日志审核",
+            columns: [
+                {
+                    field: 'id',
+                    title: '自增id',
+                    visible: false
+                },
+                {
+                    title: '序号',
+                    formatter: function (value, row, index) {
+                        return $.table.serialNumber(index, 'bootstrap-table1');
+                    }
+                },
+                {
+                    field: 'schoolname',
+                    title: '教练车牌号'
+                },
+                {
+                    field: 'coachnum',
+                    title: '教练员姓名',
+                },
+                {
+                    field: 'studentName',
+                    title: '学员姓名',
+                },
+                {
+                    field: 'starttime',
+                    title: '开始时间',
+                },
+                {
+                    field: 'endtime',
+                    title: '结束时间',
+                },
+                {
+                    field: 'sDuration',
+                    title: '培训时长',
+                },
+                {
+                    field: 'reexamValidtime',
+                    title: '初审有效时长',
+                },
+                {
+                    field: 'reexamValidtime',
+                    title: '复审有效时长',
+                },
+                {
+                    field: 'lastexamValidtime',
+                    title: '终审有效时长',
+                },
+                {
+                    field: 'busiType',
+                    title: '业务类型',
+                },
+                {
+                    field: 'reasonid',
+                    title: '日志原因',
+                },
+                {
+                    title: '操作',
+                    align: 'center',
+                    formatter: function (value, row, index) {
+                        var actions = [];
+                        /*actions.push('<a class="btn btn-success btn-xs ' + editFlag + '" href="javascript:void(0)" onclick="$.operate.edit(\'' + row.id + '\')"><i class="fa fa-edit"></i>编辑</a> ');
+                        actions.push('<a class="btn btn-danger btn-xs ' + removeFlag + '" href="javascript:void(0)" onclick="$.operate.remove(\'' + row.id + '\')"><i class="fa fa-remove"></i>删除</a>');
+                        */
+                        actions.push('<a class="btn btn-primary btn-xs ' + editFlag + '" href="javascript:void(0)" onclick="dtl(\'' + row.id + '\')">详情</a> ');
+                        return actions.join('');
+                    }
+                }]
+        };
+        $.table.init(options);
+    });
+</script>
+<style>
+    .bordered-div {
+        border: 1px solid #000; /* 黑色边框 */
+        padding: 10px; /* 内边距 */
+        margin: 10px; /* 外边距 */
+    }
+
+    .ibox-content {
+        padding: 7px 0px 0px 0px;
+    }
+
+    .td-bg {
+        background-color: #ebf6fe;
+    }
+
+    .layui-elem-quote {
+        margin-bottom: -5px;
+        padding: 5px;
+        line-height: 30px;
+        border-left: 5px solid #33A4F3;
+        border-radius: 0 2px 2px 0;
+        background-color: #f2f2f2;
+        font-size: 15px;
+        margin-top: 15px;
+    }
+
+    .tab-pane {
+        margin-left: -13px;
+    }
+
+    .img-title {
+        margin: 10px 0 0 20px;
+        line-height: 30px;
+        border-bottom: 1px solid #33a4f0;
+    }
+
+    .img-title span {
+        display: inline-block;
+        width: 24%;
+        text-align: center;
+        line-height: 30px;
+    }
+
+    .show-img-list {
+        width: 100%;
+        margin-left: 0;
+        margin-right: 0;
+        margin-bottom: 5px;
+        float: none;
+    }
+
+    .show-img-list img {
+        width: 20%;
+        margin-top: 1.5%;
+        margin-left: 2.5%;
+        margin-right: 2%;
+    }
+</style>
+</body>
+</html>

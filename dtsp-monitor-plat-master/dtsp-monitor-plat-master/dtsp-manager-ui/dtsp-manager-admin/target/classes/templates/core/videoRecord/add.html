@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org" >
+<head>
+    <th:block th:include="include :: header('新增培训过程视频资料')" />
+</head>
+<body class="white-bg">
+    <div class="wrapper wrapper-content animated fadeInRight ibox-content">
+        <form class="form-horizontal m" id="form-videoRecord-add">
+            <div class="form-group">    
+                <label class="col-sm-3 control-label">计时终端编号：</label>
+                <div class="col-sm-8">
+                    <input name="devnum" class="form-control" type="text">
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label is-required">培训机构编号：</label>
+                <div class="col-sm-8">
+                    <input name="inscode" class="form-control" type="text" required>
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label is-required">学员编号：</label>
+                <div class="col-sm-8">
+                    <input name="stunum" class="form-control" type="text" required>
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label">教练编号：</label>
+                <div class="col-sm-8">
+                    <input name="coachnum" class="form-control" type="text">
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label is-required">课程：</label>
+                <div class="col-sm-8">
+                    <input name="subjcode" class="form-control" type="text" required>
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label is-required">来源计时终端编号：</label>
+                <div class="col-sm-8">
+                    <input name="platnum" class="form-control" type="text" required>
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label is-required">电子教学日志编号：</label>
+                <div class="col-sm-8">
+                    <input name="recnum" class="form-control" type="text" required>
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label is-required">开始时间：</label>
+                <div class="col-sm-8">
+                    <input name="starttime" class="form-control" type="text" required>
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label is-required">结束时间：</label>
+                <div class="col-sm-8">
+                    <input name="endtime" class="form-control" type="text" required>
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label is-required">触发事件：</label>
+                <div class="col-sm-8">
+                    <div class="radio-box" th:each="dict : ${@dict.getType('dt_video_record_event')}">
+                        <input type="radio" th:id="${'event_' + dict.dictCode}" name="event" th:value="${dict.dictValue}" th:checked="${dict.default}" required>
+                        <label th:for="${'event_' + dict.dictCode}" th:text="${dict.dictLabel}"></label>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label is-required">成功上传的图片文件ID：</label>
+                <div class="col-sm-8">
+                    <input name="fileid" class="form-control" type="text" required>
+                </div>
+            </div>
+        </form>
+    </div>
+    <th:block th:include="include :: footer" />
+    <script th:inline="javascript">
+        var prefix = ctx + "core/videoRecord"
+        $("#form-videoRecord-add").validate({
+            focusCleanup: true
+        });
+
+        function submitHandler() {
+            if ($.validate.form()) {
+                $.operate.save(prefix + "/add", $('#form-videoRecord-add').serialize());
+            }
+        }
+    </script>
+</body>
+</html>

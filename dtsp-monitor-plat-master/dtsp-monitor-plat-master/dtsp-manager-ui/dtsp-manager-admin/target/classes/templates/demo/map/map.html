@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+	<th:block th:include="include :: header('弹层表格')" />
+	<link th:href="@{/ajax/libs/leaflet-1.9.4/leaflet.css}" rel="stylesheet"/>
+	<link th:href="@{/ajax/libs/Leaflet-draw/leaflet.draw-src.css}" rel="stylesheet"/>
+</head>
+<body class="gray-bg">
+<div class="wrapper wrapper-content fadeInRight">
+	<div class="row">
+		<div style="position: absolute;top: 15px;right: 15px;z-index: 401;">
+			<button type="button" onclick="start();">电子轨迹</button>
+			<button type="button" onclick="starting();">电子轨迹回放</button>
+		</div>
+		<div id="map"></div>
+	</div>
+</div>
+<th:block th:include="include :: footer" />
+<th:block th:include="include :: leaflet-js" />
+
+<script type="text/javascript">
+	let map;
+
+
+	var polygonOptions = {
+		//color: 'red', // 边框颜色
+		weight: 1,    // 边框宽度
+		opacity: 0.8  // 边框透明度
+	};
+
+
+    $(function() {
+    /**
+    var Gaode = L.tileLayer.chinaProvider('GaoDe.Normal.Map', {
+        maxZoom: 18,
+        minZoom: 5
+    });
+     var Gaodimgem = L.tileLayer.chinaProvider('GaoDe.Satellite.Map', {
+        maxZoom: 18,
+        minZoom: 5
+    });
+     var Gaodimga = L.tileLayer.chinaProvider('GaoDe.Satellite.Annotion', {
+        maxZoom: 18,
+        minZoom: 5
+    });
+    var Gaodimage = L.layerGroup([Gaodimgem, Gaodimga]);
+	var baseLayers = {
+		"高德地图": Gaode
+	}
+    var map = L.map("map", {
+		center: [28.228191, 112.938753],
+		zoom: 16,
+        minZoom: 12,
+        maxZoom: 18,
+		layers: [Gaode],
+		zoomControl: false
+	});
+	L.control.layers(baseLayers, null).addTo(map);
+	L.control.zoom({
+        zoomInTitle: '放大',
+        zoomOutTitle: '缩小'
+    }).addTo(map);
+	**/
+
+  		map = L.map("map", {
+            zoom: 16,
+            minZoom: 12,
+            maxZoom: 18,
+            //默认中心
+            center: [28.228191, 112.938753],
+            attributionControl: false, // 移除右下角leaflet标识
+            crs: L.CRS.EPSG3857
+        });
+
+        L.tileLayer.arcServerTileLoad(mapUrl+'/map/{z}/{y}/{x}.png', {
+            attribution: 'Ateam'
+        }).addTo(map);
+
+        drawFuc();
+
+      });
+
+
+      function start(){
+          //创建播放器对象并添加至地图
+          let track = new L.TrackPlayer(path, {}).addTo(map);
+            //地图设置到合适的缩放级别
+          //map.setZoom(17,{animate: false});
+          //开始播放
+          //track.start();
+      }
+		function starting(){
+			let track = new L.TrackPlayer(path, {markerIcon}).addTo(map);
+            //地图设置到合适的缩放级别
+          	map.setZoom(17,{animate: false});
+          	//开始播放
+          	track.start();
+		}
+
+      function drawFuc(){
+        let drawnItems = new L.FeatureGroup();
+   		//添加初始围栏
+        map.addLayer(drawnItems);
+
+        /********初始化电子围栏start**********/
+        var initialPolygon = [
+            [
+                {
+                    "lat": 28.229050511244278,
+                    "lng": 112.93754231036566
+                },
+                {
+                    "lat": 28.227500926910412,
+                    "lng": 112.93758521104122
+                },
+                {
+                    "lat": 28.22753872191796,
+                    "lng": 112.94018070191203
+                },
+                {
+                    "lat": 28.22901271677208,
+                    "lng": 112.94016997674314
+                }
+            ]
+        ];
+
+		var polygonOptions = {
+		  //color: 'red', // 边框颜色
+		  weight: 1,    // 边框宽度
+		  opacity: 0.8  // 边框透明度
+		};
+
+		L.polygon(initialPolygon, polygonOptions).bindPopup('电子围栏').addTo(drawnItems).openPopup();
+
+        /********初始化电子围栏end**********/
+
+		/**
+		 		 polyline: true, //绘制线
+                 polygon: true,  //绘制多边形
+                 rectangle: true, //绘制矩形
+                 circle: true,//绘制圆
+                 marker: true,   //绘制标注
+                 circlemarker: true, //绘制圆形标注
+		**/
+
+         //添加绘制控件
+         let drawControl = new L.Control.Draw({
+            draw: {
+                 polyline: false, //绘制线
+                 polygon: true,
+                 /**
+                 polygon: {
+					shapeOptions: {
+						color: 'red',
+						weight: 1
+					}
+				 },
+				 **/
+                 rectangle: false, //绘制矩形
+                 circle: false,//绘制圆
+                 marker: true,   //绘制标注
+                 circlemarker: false, //绘制圆形标注
+            },
+            edit: {
+                 featureGroup: drawnItems, //绘制图层
+                 edit: true,   //图形编辑控件
+                 remove: true, //图形删除控件
+            },
+
+        });
+
+        //添加绘制控件
+        map.addControl(drawControl);
+
+        //绘制事件
+        map.on(L.Draw.Event.CREATED, function (e) {
+            console.log('ejs', e);
+            let type = e.layerType;
+            //获取绘制图层
+            let drawlayer = e.layer;
+            console.log('type', type, 'drawlayer', drawlayer);
+            console.log('坐标：', drawlayer.editing.latlngs)
+            $.each(drawlayer.editing.latlngs, function(i, item){
+                console.log('item', item)
+            })
+
+            if (type === 'marker') {
+                  console.log('坐标：', drawlayer.editing._marker._latlng)
+            }
+            drawnItems.addLayer(drawlayer);
+        });
+
+
+
+        // 线段提示
+        L.drawLocal.draw = {
+            toolbar: {
+                actions: {
+                    // title: '取消绘图',
+                    text: '取消绘图'
+                },
+                finish: {
+                    // title: '完成绘图',
+                    text: '完成绘图'
+                },
+                undo: {
+                    // title: '删除最后绘制的点',//'Delete last point drawn',
+                    text: '删除最后绘制的点',//'Delete last point'
+                },
+                buttons: {
+                    polyline: '绘制一个多段线',//'Draw a polyline',
+                    polygon: '绘制一个多边形',//'Draw a polygon',
+                    rectangle: '绘制一个矩形',//'Draw a rectangle',
+                    circle: '绘制一个圆',//'Draw a circle',
+                    marker: '绘制一个标记',//'Draw a marker',
+                    circlemarker: '绘制一个圆形标记',//'Draw a circlemarker'
+                }
+            },
+            handlers: {
+                circle: {
+                    tooltip: {
+                        start: '单击并拖动以绘制圆',//'Click and drag to draw circle.'
+                    },
+                },
+                simpleshape: {
+                    tooltip: {
+                        end: '释放鼠标完成绘图',//'Release mouse to finish drawing.'
+                    }
+                },
+                rectangle: {
+                    tooltip: {
+                        start: '单击并拖动以绘制矩形',//'Click and drag to draw rectangle.'
+                    }
+                },
+                polyline: {
+                    tooltip: {
+                        start: '单击开始绘制线',//'Click to start drawing line.',
+                        cont: '单击以继续绘制线',//'Click to continue drawing line.',
+                        end: '单击“最后一点”以结束线',//'Click last point to finish line.'
+                    }
+                },
+                polygon: {
+                    tooltip: {
+                        start: '单击开始绘制形状',//'Click to start drawing shape.',
+                        cont: '单击继续绘制形状',//'Click to continue drawing shape.',
+                        end: '单击第一个点关闭此形状',//'Click first point to close this shape.'
+                    }
+                },
+                marker: {
+                    tooltip: {
+                        start: '单击“地图”以放置标记',//'Click and drag to draw circle.'
+                    },
+                },
+                circlemarker: {
+                    tooltip: {
+                        start: '单击“地图”以放置圆标记',//'Click map to place circle marker.'
+                    }
+                },
+            },
+        }
+        L.drawLocal.edit = {
+            toolbar: {
+                actions: {
+                    save: {
+                        // title: '保存更改',//'Save changes',
+                        text: '保存',//'Save'
+                    },
+                    cancel: {
+                        // title: '取消编辑，放弃所有更改',//'Cancel editing, discards all changes',
+                        text: '取消',//'Cancel'
+                    },
+                    clearAll: {
+                        // title: '清除所有图层',//'Clear all layers',
+                        text: '清除所有',//'Clear All'
+                    }
+                },
+                buttons: {
+                    edit: '编辑图层',//'Edit layers',
+                    editDisabled: '无可编辑的图层',//'No layers to edit',
+                    remove: '删除图层',//'Delete layers',
+                    removeDisabled: '无可删除的图层',//'No layers to delete'
+                }
+            },
+            handlers: {
+                edit: {
+                    tooltip: {
+                        text: '拖动控制柄或标记以编辑要素',//'Drag handles or markers to edit features.',
+                        subtext: '单击“取消”撤消更改',//'Click cancel to undo changes.'
+                    }
+                },
+                remove: {
+                    tooltip: {
+                        text: '单击要删除的要素',//'Click on a feature to remove.'
+                    }
+                }
+            }
+        }
+		getMapList(drawnItems);
+		getCarList();
+      }
+
+	function getMapList(drawnItems){
+		$.ajax({
+        	type: "post",
+         	url: ctx + "/demo/map/getMapList",
+            cache: false,
+            contentType: false,
+            processData: false,
+            dataType: 'json',
+            success: function(result) {
+				if (result.code == web_status.SUCCESS) {
+					//console.log(result.data)
+
+					$.each(result.data, function(i, item){
+						var point = [];
+						item.polygon.split(";").map(function(v, index){
+						    var points = coordtransform.wgs84togcj02(v.split(",")[0], v.split(",")[1]);
+							point.push({
+								"lng": points[0],
+								"lat": points[1]
+							})
+						})
+						//console.log('v->',point)
+						L.polygon(point, polygonOptions).bindPopup(item.regionsName).addTo(drawnItems);
+					})
+
+				} else {
+					$.modal.alertError(result.msg);
+				}
+    		},
+          	error: function(error) {
+            	$.modal.alertWarning("获取数据失败。");
+          	}
+      	});
+	}
+	setInterval(getCarList, 60000);
+	function getCarList(){
+		$.ajax({
+        	type: "post",
+         	url: ctx + "/demo/map/getCarList",
+            cache: false,
+            contentType: false,
+            processData: false,
+            dataType: 'json',
+            success: function(result) {
+				if (result.code == web_status.SUCCESS) {
+					//console.log(result.data)
+					$.each(result.data, function(i, item){
+						//console.log('v->',item.location)
+						var v = item.location;
+						if(v.split(",")[0] != 0 && v.split(",")[1] != 0){
+							var point = [];
+							var lng = v.split(",")[0]/1000000;
+							var lat = v.split(",")[1]/1000000;
+							var points = coordtransform.wgs84togcj02(lat, lng);
+							point.push({
+								lng: points[0],
+								lat: points[1]
+							})
+							//console.log('point->',point)
+							L.marker([points[0], points[1]], {icon: markerIcon}).addTo(map).bindPopup(item.licnum);
+						}
+					})
+
+
+				} else {
+					$.modal.alertError(result.msg);
+				}
+    		},
+          	error: function(error) {
+            	$.modal.alertWarning("获取数据失败。");
+          	}
+      	});
+	}
+
+    let path = [
+        {
+          lat: 28.22561,
+          lng: 112.935148,
+        },
+        {
+          lat: 28.225572,
+          lng: 112.934333,
+        },
+        {
+          lat: 28.225563,
+          lng: 112.933324,
+        },
+        {
+          lat: 28.225534,
+          lng: 112.932005,
+        },
+        {
+            lat: 28.225449,
+              lng: 112.928861,
+        },
+
+        {
+            lat: 28.225402,
+              lng: 112.927424,
+        },
+
+
+        {
+            lat: 28.225407,
+              lng: 112.926292,
+        },
+        {
+            lat: 28.225397,
+              lng: 112.925959,
+        },
+        {
+            lat: 28.225392,
+              lng: 112.925745,
+        },
+
+        {
+            lat: 28.225392,
+              lng: 112.92553,
+        },
+        {
+            lat: 28.225383,
+              lng: 112.925181,
+        },
+
+        {
+            lat: 28.225374,
+              lng: 112.924688,
+        },
+        {
+            lat: 28.225326,
+              lng: 112.92421,
+        },
+        {
+            lat: 28.225298,
+              lng: 112.923663,
+        },
+        {
+            lat: 28.225298,
+              lng: 112.92325,
+        },
+        {
+            lat: 28.22527,
+              lng: 112.922832,
+        },
+        {
+            lat: 28.22526,
+              lng: 112.922429,
+        },
+
+        {
+            lat: 28.225265,
+              lng: 112.922032,
+        },
+        {
+            lat: 28.225241,
+              lng: 112.921662,
+        },
+        {
+            lat: 28.225227,
+              lng: 112.921179,
+        },
+        {
+            lat: 28.225222,
+              lng: 112.920627,
+        },
+        {
+            lat: 28.225199,
+              lng: 112.92008,
+        },
+        {
+            lat: 28.225218,
+              lng: 112.919693,
+        },
+
+        {
+            lat: 28.225359,
+              lng: 112.919329,
+        },
+
+        {
+            lat: 28.22552,
+              lng: 112.919001,
+        },
+
+        {
+            lat: 28.225709,
+              lng: 112.918792,
+        },
+
+        {
+            lat: 28.225997,
+              lng: 112.918556,
+        },
+    ]
+    //定义沿着轨迹移动的Icon
+    let markerIcon = L.icon({
+      	iconSize: [14, 27],
+      	iconUrl: ctx + "img/car.png",
+      	iconAnchor: [13.5, 27],
+   	});
+
+</script>
+<style>
+	html,body{
+        margin:0;
+        padding: 0;
+    }
+    #map{
+        height:calc(100% - 50px) ;
+        width: 100%;
+        background: white;
+        position: absolute;
+    }
+</style>
+</body>
+</html>

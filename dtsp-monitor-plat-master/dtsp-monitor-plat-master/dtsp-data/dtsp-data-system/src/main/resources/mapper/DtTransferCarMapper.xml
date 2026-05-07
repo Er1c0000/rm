@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dtsp.monitor.data.system.pub.mapper.DtTransferCarMapper">
+
+    <resultMap type="DtTransferCar" id="DtTransferCarResult">
+        <result property="id"    column="id"    />
+        <result property="transfernum"    column="transfernum"    />
+        <result property="inscode"    column="inscode"    />
+        <result property="schoolName"    column="school_name"    />
+        <result property="franum"    column="franum"    />
+        <result property="engnum"    column="engnum"    />
+        <result property="licnum"    column="licnum"    />
+        <result property="platecolor"    column="platecolor"    />
+        <result property="photo"    column="photo"    />
+        <result property="photo1"    column="photo1"    />
+        <result property="photo2"    column="photo2"    />
+        <result property="photo3"    column="photo3"    />
+        <result property="drilicenseprint"    column="drilicenseprint"    />
+        <result property="manufacture"    column="manufacture"    />
+        <result property="brand"    column="brand"    />
+        <result property="model"    column="model"    />
+        <result property="perdritype"    column="perdritype"    />
+        <result property="buydate"    column="buydate"    />
+        <result property="regionIds"    column="region_ids"    />
+        <result property="syncStatus"    column="sync_status"    />
+        <result property="checkStatus"    column="check_status"    />
+        <result property="sourceType"    column="source_type"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="updateBy"    column="update_by"    />
+    </resultMap>
+
+    <sql id="selectDtTransferCarVo">
+        select id, transfernum, inscode, school_name, franum, engnum, licnum, platecolor, photo, photo1, photo2, photo3, drilicenseprint, manufacture, brand, model, perdritype, buydate, region_ids, sync_status, check_status, source_type, create_time, create_by, update_time, update_by from dt_transfer_car
+    </sql>
+
+    <select id="selectDtTransferCarList" parameterType="DtTransferCar" resultMap="DtTransferCarResult">
+        select a.id, a.transfernum, a.inscode, a.school_name, a.franum, a.engnum,
+        a.licnum, a.platecolor, a.photo, a.photo1, a.photo2, a.photo3, a.drilicenseprint,
+        a.manufacture, a.brand, a.model, a.perdritype, a.buydate, a.region_ids, a.sync_status,
+        a.check_status, a.source_type, a.create_time, a.create_by, a.update_time, a.update_by,
+        b.url as photourl
+        from dt_transfer_car a
+        left join dt_file b on a.photo = b.file_id
+        left join dt_school c on a.inscode = c.inscode
+        <where>
+            <if test="transfernum != null  and transfernum != ''"> and a.transfernum = #{transfernum}</if>
+            <if test="inscode != null  and inscode != ''"> and a.inscode = #{inscode}</if>
+            <if test="schoolName != null  and schoolName != ''"> and a.school_name like concat(concat('%', #{schoolName}), '%')</if>
+            <if test="franum != null  and franum != ''"> and a.franum = #{franum}</if>
+            <if test="engnum != null  and engnum != ''"> and a.engnum = #{engnum}</if>
+            <if test="licnum != null  and licnum != ''"> and a.licnum = #{licnum}</if>
+            <if test="platecolor != null "> and a.platecolor = #{platecolor}</if>
+            <if test="photo != null  and photo != ''"> and a.photo = #{photo}</if>
+            <if test="photo1 != null  and photo1 != ''"> and a.photo1 = #{photo1}</if>
+            <if test="photo2 != null  and photo2 != ''"> and a.photo2 = #{photo2}</if>
+            <if test="photo3 != null  and photo3 != ''"> and a.photo3 = #{photo3}</if>
+            <if test="drilicenseprint != null  and drilicenseprint != ''"> and a.drilicenseprint = #{drilicenseprint}</if>
+            <if test="manufacture != null  and manufacture != ''"> and a.manufacture = #{manufacture}</if>
+            <if test="brand != null  and brand != ''"> and a.brand = #{brand}</if>
+            <if test="model != null  and model != ''"> and a.model = #{model}</if>
+            <if test="perdritype != null  and perdritype != ''"> and a.perdritype = #{perdritype}</if>
+            <if test="buydate != null  and buydate != ''"> and a.buydate = #{buydate}</if>
+            <if test="regionIds != null  and regionIds != ''"> and a.region_ids = #{regionIds}</if>
+            <if test="syncStatus != null "> and a.sync_status = #{syncStatus}</if>
+            <if test="checkStatus != null "> and a.check_status = #{checkStatus}</if>
+            <if test="sourceType != null "> and a.source_type = #{sourceType}</if>
+            <if test="ids != null and ids.length > 0 ">and a.id in
+                <foreach item="id" collection="ids" open="(" separator="," close=")">
+                    #{id}
+                </foreach>
+            </if>
+            <if test="jurids != null and jurids.size() > 0 ">and c.jurid in
+                <foreach item="jurid" collection="jurids" open="(" separator="," close=")">
+                    #{jurid}
+                </foreach>
+            </if>
+            <if test="schoolids != null and schoolids.size() > 0 ">and c.id in
+                <foreach item="schoolid" collection="schoolids" open="(" separator="," close=")">
+                    #{schoolid}
+                </foreach>
+            </if>
+            <if test="district != null  and district != ''"> and c.district = #{district}</if>
+        </where>
+    </select>
+
+    <select id="selectDtTransferCarById" parameterType="Long" resultMap="DtTransferCarResult">
+    </select>
+
+    <insert id="insertDtTransferCar" parameterType="DtTransferCar">
+        insert into dt_transfer_car
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="transfernum != null">transfernum,</if>
+            <if test="inscode != null and inscode != ''">inscode,</if>
+            <if test="schoolName != null">school_name,</if>
+            <if test="franum != null">franum,</if>
+            <if test="engnum != null">engnum,</if>
+            <if test="licnum != null and licnum != ''">licnum,</if>
+            <if test="platecolor != null">platecolor,</if>
+            <if test="photo != null and photo != ''">photo,</if>
+            <if test="photo1 != null">photo1,</if>
+            <if test="photo2 != null">photo2,</if>
+            <if test="photo3 != null">photo3,</if>
+            <if test="drilicenseprint != null">drilicenseprint,</if>
+            <if test="manufacture != null and manufacture != ''">manufacture,</if>
+            <if test="brand != null and brand != ''">brand,</if>
+            <if test="model != null">model,</if>
+            <if test="perdritype != null and perdritype != ''">perdritype,</if>
+            <if test="buydate != null">buydate,</if>
+            <if test="regionIds != null">region_ids,</if>
+            <if test="syncStatus != null">sync_status,</if>
+            <if test="checkStatus != null">check_status,</if>
+            <if test="sourceType != null">source_type,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="updateBy != null">update_by,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="transfernum != null">#{transfernum},</if>
+            <if test="inscode != null and inscode != ''">#{inscode},</if>
+            <if test="schoolName != null">#{schoolName},</if>
+            <if test="franum != null">#{franum},</if>
+            <if test="engnum != null">#{engnum},</if>
+            <if test="licnum != null and licnum != ''">#{licnum},</if>
+            <if test="platecolor != null">#{platecolor},</if>
+            <if test="photo != null and photo != ''">#{photo},</if>
+            <if test="photo1 != null">#{photo1},</if>
+            <if test="photo2 != null">#{photo2},</if>
+            <if test="photo3 != null">#{photo3},</if>
+            <if test="drilicenseprint != null">#{drilicenseprint},</if>
+            <if test="manufacture != null and manufacture != ''">#{manufacture},</if>
+            <if test="brand != null and brand != ''">#{brand},</if>
+            <if test="model != null">#{model},</if>
+            <if test="perdritype != null and perdritype != ''">#{perdritype},</if>
+            <if test="buydate != null">#{buydate},</if>
+            <if test="regionIds != null">#{regionIds},</if>
+            <if test="syncStatus != null">#{syncStatus},</if>
+            <if test="checkStatus != null">#{checkStatus},</if>
+            <if test="sourceType != null">#{sourceType},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+        </trim>
+    </insert>
+
+    <update id="updateDtTransferCar" parameterType="DtTransferCar">
+        update dt_transfer_car
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="transfernum != null">transfernum = #{transfernum},</if>
+            <if test="inscode != null and inscode != ''">inscode = #{inscode},</if>
+            <if test="schoolName != null">school_name = #{schoolName},</if>
+            <if test="franum != null">franum = #{franum},</if>
+            <if test="engnum != null">engnum = #{engnum},</if>
+            <if test="licnum != null and licnum != ''">licnum = #{licnum},</if>
+            <if test="platecolor != null">platecolor = #{platecolor},</if>
+            <if test="photo != null and photo != ''">photo = #{photo},</if>
+            <if test="photo1 != null">photo1 = #{photo1},</if>
+            <if test="photo2 != null">photo2 = #{photo2},</if>
+            <if test="photo3 != null">photo3 = #{photo3},</if>
+            <if test="drilicenseprint != null">drilicenseprint = #{drilicenseprint},</if>
+            <if test="manufacture != null and manufacture != ''">manufacture = #{manufacture},</if>
+            <if test="brand != null and brand != ''">brand = #{brand},</if>
+            <if test="model != null">model = #{model},</if>
+            <if test="perdritype != null and perdritype != ''">perdritype = #{perdritype},</if>
+            <if test="buydate != null">buydate = #{buydate},</if>
+            <if test="regionIds != null">region_ids = #{regionIds},</if>
+            <if test="syncStatus != null">sync_status = #{syncStatus},</if>
+            <if test="checkStatus != null">check_status = #{checkStatus},</if>
+            <if test="sourceType != null">source_type = #{sourceType},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteDtTransferCarById" parameterType="Long">
+        delete from dt_transfer_car where id = #{id}
+    </delete>
+
+    <delete id="deleteDtTransferCarByIds" parameterType="String">
+        delete from dt_transfer_car where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

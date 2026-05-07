@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="top.rangming.nrv.module.nrv.admin.dal.mysql.ops.BaseInfoDriverMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="top.rangming.nrv.module.nrv.admin.dal.dataobject.ops.BaseInfoDriver">
+        <id column="id" property="id"/>
+        <result column="company_id" property="companyId"/>
+        <result column="address" property="address"/>
+        <result column="driver_name" property="driverName"/>
+        <result column="driver_phone" property="driverPhone"/>
+        <result column="driver_gender" property="driverGender"/>
+        <result column="driver_birthday" property="driverBirthday"/>
+        <result column="driver_nationality" property="driverNationality"/>
+        <result column="driver_nation" property="driverNation"/>
+        <result column="driver_marital_status" property="driverMaritalStatus"/>
+        <result column="driver_language_level" property="driverLanguageLevel"/>
+        <result column="driver_education" property="driverEducation"/>
+        <result column="driver_census" property="driverCensus"/>
+        <result column="driver_address" property="driverAddress"/>
+        <result column="driver_contact_address" property="driverContactAddress"/>
+        <result column="photo_id" property="photoId"/>
+        <result column="license_id" property="licenseId"/>
+        <result column="license_photo_id" property="licensePhotoId"/>
+        <result column="driver_type" property="driverType"/>
+        <result column="get_driver_license_date" property="getDriverLicenseDate"/>
+        <result column="driver_license_on" property="driverLicenseOn"/>
+        <result column="driver_license_off" property="driverLicenseOff"/>
+        <result column="taxi_driver" property="taxiDriver"/>
+        <result column="certificate_no" property="certificateNo"/>
+        <result column="network_car_issue_organization" property="networkCarIssueOrganization"/>
+        <result column="network_car_issue_date" property="networkCarIssueDate"/>
+        <result column="get_network_car_proof_date" property="getNetworkCarProofDate"/>
+        <result column="network_car_proof_on" property="networkCarProofOn"/>
+        <result column="network_car_proof_off" property="networkCarProofOff"/>
+        <result column="register_date" property="registerDate"/>
+        <result column="full_time_driver" property="fullTimeDriver"/>
+        <result column="in_driver_blacklist" property="inDriverBlacklist"/>
+        <result column="commercial_type" property="commercialType"/>
+        <result column="contract_company" property="contractCompany"/>
+        <result column="contract_on" property="contractOn"/>
+        <result column="contract_off" property="contractOff"/>
+        <result column="emergency_contact" property="emergencyContact"/>
+        <result column="emergency_contact_phone" property="emergencyContactPhone"/>
+        <result column="emergency_contact_address" property="emergencyContactAddress"/>
+        <result column="state" property="state"/>
+        <result column="flag" property="flag"/>
+        <result column="update_time" property="updateTime"/>
+        <result column="reserved" property="reserved"/>
+        <result column="insert_time" property="insertTime"/>
+        <result column="modify_time" property="modifyTime"/>
+    </resultMap>
+
+    <!--驾驶员信息查询列表-->
+    <select id="getMapByItem" resultType="map">
+        SELECT company_id,driver_name,driver_phone,driver_gender,driver_birthday,license_id,certificate_no,state
+        FROM base_info_driver
+        <include refid="queryBaseDriver"/>
+    </select>
+
+    <!--驾驶员信息总数查询-->
+    <select id="getDriverCounts" resultType="java.lang.Integer">
+        SELECT count(1) FROM base_info_driver
+        <include refid="queryBaseDriver"/>
+    </select>
+    <select id="getListMapByItem" resultType="java.util.Map" parameterType="top.rangming.nrv.module.nrv.admin.bean.ops.InfoDriverBean">
+        select license_id,is_allow,address,max(insert_time) insert_time
+        <if test="_databaseId == 'mysql' or _databaseId == 'gauss'">
+            ,group_concat(distinct driver_name) driver_name,group_concat(distinct driver_phone) driver_phone
+        </if>
+        <if test="_databaseId == 'dm'">
+            ,LISTAGG(distinct driver_name) driver_name,LISTAGG(distinct driver_phone) driver_phone
+        </if>
+        from base_info_driver
+        <where>
+            <if test="companyId != null  and companyId != ''">
+                and company_id = #{companyId}
+            </if>
+            <!--<if test="address != null ">
+                and address like concat(left(#{address},4),'%')
+            </if>-->
+            <!--<if test="address != null ">
+                and address = #{address}
+            </if>-->
+            <if test="driverName != null  and driverName != ''">
+                and driver_name like concat('%', #{driverName}, '%')
+            </if>
+            <if test="certificateNo != null  and certificateNo != ''">
+                and certificate_no like '%${certificateNo}%'
+            </if>
+            <if test="licenseId != null  and licenseId != ''">
+                and license_id like '%${licenseId}%'
+            </if>
+            <if test="distractCodes != null and distractCodes != ''">
+                and address IN (${distractCodes})
+            </if>
+        </where>
+        group by license_id,is_allow,address
+        order by insert_time desc
+    </select>
+
+    <!--驾驶员信息查询条件-->
+    <sql id="queryBaseDriver">
+        WHERE 1 = 1
+        <if test="item.companyId != null and item.companyId != ''">
+            AND company_id = #{item.companyId}
+        </if>
+        <if test="item.licenseId != null and item.licenseId != ''">
+            AND license_id LIKE '%${item.licenseId}%'
+        </if>
+        <if test="item.driverName != null and item.driverName != ''">
+            AND driver_name LIKE '%${item.driverName}%'
+        </if>
+        <if test="item.certificateNo != null and item.certificateNo != ''">
+            AND certificate_no LIKE '%${item.certificateNo}%'
+        </if>
+        <if test="item.distractCodes != null and item.distractCodes != ''">
+            and address IN (${item.distractCodes})
+        </if>
+    </sql>
+
+    <!--更新驾驶员许可状态-->
+    <update id="updateDriverAllowType">
+        UPDATE base_info_driver A JOIN
+            (SELECT bid.license_id,
+            CASE WHEN tap.license_id IS NOT NULL THEN 1 ELSE 2 END AS allow_type
+            FROM base_info_driver bid
+            LEFT JOIN
+            (SELECT DISTINCT license_id FROM t_adl_person WHERE state = 10) tap
+            ON bid.license_id = tap.license_id
+            ) B
+        ON A.license_id = B.license_id
+            SET A.is_allow = B.allow_type;
+    </update>
+
+</mapper>

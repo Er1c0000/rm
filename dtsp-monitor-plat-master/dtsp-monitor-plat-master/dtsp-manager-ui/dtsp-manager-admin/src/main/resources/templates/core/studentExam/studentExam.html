@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org" xmlns:shiro="http://www.pollix.at/thymeleaf/shiro">
+<head>
+    <th:block th:include="include :: header('学员考试成绩列表')" />
+</head>
+<body class="gray-bg">
+     <div class="container-div">
+        <div class="row">
+            <div class="col-sm-12 search-collapse">
+                <form id="formId">
+                    <div class="select-list">
+                        <ul>
+                            <li style="width: 280px">
+                                <label>管辖机构：</label>
+                                <input id="treeId" name="jurid" type="hidden"/>
+                                <input class="form-control" type="text" onclick="selectJurisdictionTree()" id="treeName" readonly="true">
+                            </li>
+                            <li>
+                                <label>区\县：</label>
+                                <input id="district" name="district" type="hidden"/>
+                                <input class="form-control" type="text" onclick="selectDistrictTree()" id="districtname" readonly="true">
+                            </li>
+                            <li>
+                                <label>机构名称：</label>
+                                <input type="text" name="schoolname" placeholder="驾校机构全称"/>
+                            </li>
+                            <li>
+                                <label>学员姓名：</label>
+                                <input type="text" name="studentName"/>
+                            </li>
+                            <li>
+                                <label>证件号：</label>
+                                <input type="text" name="idcard"/>
+                            </li>
+                            <li>
+                                <label>考试科目：</label>
+                                <select name="examsubjectid" th:with="type=${@dict.getType('dt_teach_record_subjectid')}">
+                                    <option value="">所有</option>
+                                    <option th:each="dict : ${type}" th:text="${dict.dictLabel}" th:value="${dict.dictValue}"></option>
+                                </select>
+                            </li>
+                            <li>
+                                <label>考试分数：</label>
+                                <input type="text" name="examscore"/>
+                            </li>
+
+                            <li>
+                                <a class="btn btn-primary btn-rounded btn-sm" onclick="$.table.search()"><i class="fa fa-search"></i>&nbsp;搜索</a>
+                                <a class="btn btn-warning btn-rounded btn-sm" onclick="$.form.reset()"><i class="fa fa-refresh"></i>&nbsp;重置</a>
+                            </li>
+                        </ul>
+                    </div>
+                </form>
+            </div>
+
+            <div class="btn-group-sm" id="toolbar" role="group">
+                <!--<a class="btn btn-success" onclick="$.operate.add()" shiro:hasPermission="core:studentExam:add">
+                    <i class="fa fa-plus"></i> 添加
+                </a>
+                <a class="btn btn-primary single disabled" onclick="$.operate.edit()" shiro:hasPermission="core:studentExam:edit">
+                    <i class="fa fa-edit"></i> 修改
+                </a>
+                <a class="btn btn-danger multiple disabled" onclick="$.operate.removeAll()" shiro:hasPermission="core:studentExam:remove">
+                    <i class="fa fa-remove"></i> 删除
+                </a>-->
+                <a class="btn btn-warning" onclick="$.table.exportExcel()" shiro:hasPermission="core:studentExam:export">
+                    <i class="fa fa-download"></i> 导出
+                </a>
+            </div>
+            <div class="col-sm-12 select-table table-striped text-nowrap">
+                <table id="bootstrap-table"></table>
+            </div>
+        </div>
+    </div>
+    <th:block th:include="include :: footer" />
+    <script th:inline="javascript">
+        var editFlag = [[${@permission.hasPermi('core:studentExam:edit')}]];
+        var removeFlag = [[${@permission.hasPermi('core:studentExam:remove')}]];
+        var examsubjectidDatas = [[${@dict.getType('dt_teach_record_subjectid')}]];
+        var prefix = ctx + "core/studentExam";
+
+        $(function() {
+            var options = {
+                url: prefix + "/list",
+                createUrl: prefix + "/add",
+                updateUrl: prefix + "/edit/{id}",
+                removeUrl: prefix + "/remove",
+                exportUrl: prefix + "/export",
+                modalName: "学员考试成绩",
+                columns: [{
+                    checkbox: true
+                },
+                {
+                    field: 'id',
+                    title: '序号',
+                    visible: false
+                },
+                {
+                    field: 'stuid',
+                    title: '学员id',
+                    visible: false
+                },
+                {
+                    field: 'jurname',
+                    title: '管辖机构'
+                },
+                {
+                    field: 'schoolname',
+                    title: '驾校机构全称'
+                },
+                {
+                    field: 'studentName',
+                    title: '学员姓名'
+                },
+                {
+                    field: 'idcard',
+                    title: '证件号'
+                },
+                {
+                    field: 'examsubjectid',
+                    title: '考试科目',
+                    formatter: function(value, row, index) {
+                       return $.table.selectDictLabel(examsubjectidDatas, value);
+                    }
+                },
+                {
+                    field: 'examscore',
+                    title: '考试分数'
+                },
+                {
+                    field: 'examdate',
+                    title: '考试日期'
+                },
+                {
+                    field: 'createTime',
+                    title: '创建时间'
+                },
+                {
+                    field: 'schoolid',
+                    title: '驾校id',
+                    visible: false
+                },
+                {
+                    title: '操作',
+                    align: 'center',
+                    formatter: function(value, row, index) {
+                        var actions = [];
+                        /*actions.push('<a class="btn btn-success btn-xs ' + editFlag + '" href="javascript:void(0)" onclick="$.operate.edit(\'' + row.id + '\')"><i class="fa fa-edit"></i>编辑</a> ');
+                        actions.push('<a class="btn btn-danger btn-xs ' + removeFlag + '" href="javascript:void(0)" onclick="$.operate.remove(\'' + row.id + '\')"><i class="fa fa-remove"></i>删除</a>');
+                        */return actions.join('');
+                    }
+                }]
+            };
+            $.table.init(options);
+        });
+
+        /*管辖机构*/
+        function selectJurisdictionTree() {
+            var options = {
+                title: '管辖机构',
+                width: "380",
+                url: ctx + "core/jurisdiction/selectJurisdictionTree/" + $("#treeId").val(),
+                callBack: doSubmit
+            };
+            $.modal.openOptions(options);
+        }
+
+        function doSubmit(index, layero){
+            var body = $.modal.getChildFrame(index);
+            $("#treeId").val(body.find('#treeId').val());
+            $("#treeName").val(body.find('#treeName').val());
+            $.modal.close(index);
+        }
+    </script>
+</body>
+</html>

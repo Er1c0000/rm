@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org" xmlns:shiro="http://www.pollix.at/thymeleaf/shiro">
+<head>
+    <th:block th:include="include :: header('投诉列表')" />
+</head>
+<body class="gray-bg">
+<div class="container-div">
+    <div class="row">
+        <div class="col-sm-12 search-collapse">
+            <form id="formId">
+                <div class="select-list">
+                    <ul>
+                        <li>
+                            <label>投诉对象：</label>
+                            <select name="type" th:with="type=${@dict.getType('dt_complaint_type')}">
+                                <option value="">所有</option>
+                                <option th:each="dict : ${type}" th:text="${dict.dictLabel}" th:value="${dict.dictValue}"></option>
+                            </select>
+                        </li>
+                        <li>
+                            <label>所属驾校：</label>
+                            <input type="text" name="schoolName"/>
+                        </li>
+
+
+                        <li>
+                            <label>教练名称：</label>
+                            <input type="text" name="coachName"/>
+                        </li>
+                        <li>
+                            <label>学生名称：</label>
+                            <input type="text" name="studentName"/>
+                        </li>
+
+                        <li>
+                            <a class="btn btn-primary btn-rounded btn-sm" onclick="$.table.search()"><i class="fa fa-search"></i>&nbsp;搜索</a>
+                            <a class="btn btn-warning btn-rounded btn-sm" onclick="$.form.reset()"><i class="fa fa-refresh"></i>&nbsp;重置</a>
+                        </li>
+                    </ul>
+                </div>
+            </form>
+        </div>
+
+        <div class="btn-group-sm" id="toolbar" role="group">
+            <!--<a class="btn btn-success" onclick="$.operate.add()" shiro:hasPermission="core:blacklist:add">
+                <i class="fa fa-plus"></i> 添加
+            </a>
+            <a class="btn btn-primary single disabled" onclick="$.operate.edit()" shiro:hasPermission="core:blacklist:edit">
+                <i class="fa fa-edit"></i> 修改
+            </a>
+            <a class="btn btn-danger multiple disabled" onclick="$.operate.removeAll()" shiro:hasPermission="core:blacklist:remove">
+                <i class="fa fa-remove"></i> 删除
+            </a>-->
+            <a class="btn btn-warning" onclick="$.table.exportExcel()" shiro:hasPermission="core:complaint:export">
+                <i class="fa fa-download"></i> 导出
+            </a>
+        </div>
+        <div class="col-sm-12 select-table table-striped">
+            <table id="bootstrap-table"></table>
+        </div>
+    </div>
+</div>
+<th:block th:include="include :: footer" />
+<script th:inline="javascript">
+    var editFlag = [[${@permission.hasPermi('core:complaint:edit')}]];
+    var removeFlag = [[${@permission.hasPermi('core:complaint:remove')}]];
+    var complainttypeDatas = [[${@dict.getType('dt_complaint_type')}]];
+
+    var prefix = ctx + "/core/complaint";
+
+    $(function() {
+        var options = {
+            url: prefix + "/list",
+            createUrl: prefix + "/add",
+            updateUrl: prefix + "/edit/{id}",
+            removeUrl: prefix + "/remove",
+            exportUrl: prefix + "/export",
+            modalName: "评价列表",
+            columns: [{
+                checkbox: true
+            },
+                {
+                    field: 'studentName',
+                    title: '学员姓名',
+                },
+                {
+                    field: 'type',
+                    title: '投诉类型',
+                    formatter: function(value, row, index) {
+                        return $.table.selectDictLabel(complainttypeDatas, value);
+                    }
+                },
+                {
+                    field: 'schoolName',
+                    title: '驾校'
+                },
+                {
+                    field: 'coachName',
+                    title: '教练'
+                },
+                {
+                    field: 'content',
+                    title: '投诉内容'
+                },
+                {
+                    field: 'depaopinion',
+                    title: '监管意见',
+                },
+                {
+                    field: 'schopinion',
+                    title: '驾校意见'
+                },
+                {
+                    field: 'cdate',
+                    title: '投诉时间'
+                },
+                {
+                    field: 'filename',
+                    title: '',
+                    visible: false
+                },
+                {
+                    title: '操作',
+                    align: 'center',
+                    formatter: function(value, row, index) {
+                        var actions = [];
+                        actions.push('<a class="btn btn-success btn-xs ' + editFlag + '" href="javascript:void(0)" onclick="dtl(\'' + row.id + '\')"><i class="fa fa-edit"></i>详情</a> ');
+                        //actions.push('<a class="btn btn-danger btn-xs ' + removeFlag + '" href="javascript:void(0)" onclick="$.operate.remove(\'' + row.id + '\')"><i class="fa fa-remove"></i>删除</a>');
+                        return actions.join('');
+                    }
+                }]
+        };
+        $.table.init(options);
+    });
+
+    function dtl(id) {
+        var url = prefix + '/detail/' + id;
+        $.modal.openTab("投诉详情", url, $(window).width(), $(window).height());
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="top.rangming.nrv.module.nrv.admin.dal.mysql.stad.StadOperatePayDayMapper">
+
+    <select id="selectByDistrictAndDateRange"
+            resultType="top.rangming.nrv.module.nrv.admin.dal.dataobject.stadOperate.StadOperatePayDayDO">
+        SELECT
+        show_date,
+        company_id,
+        company_name,
+        <if test="distractCodes != null and distractCodes != ''">
+            address,
+        </if>
+        ROUND(SUM(all_fact_price)) as all_fact_price,
+        ROUND(SUM(all_order_count)) as all_order_count
+        FROM t_stad_operate_pay_day
+        <where>
+            <if test="distractCodes != null and distractCodes != ''">
+                AND TRIM(address) = #{distractCodes}
+            </if>
+            <if test="dateRange != null and dateRange.size() > 0">
+                AND show_date BETWEEN CAST(#{dateRange[0]} AS UNSIGNED) AND CAST(#{dateRange[1]} AS UNSIGNED)
+            </if>
+        </where>
+        GROUP BY show_date, company_id, company_name
+        <if test="distractCodes != null and distractCodes != ''">
+            , address
+        </if>
+    </select>
+
+    <!-- 查询企业运营数据日报 -->
+    <select id="selectDailyReport" resultType="top.rangming.nrv.module.nrv.admin.controller.admin.stad.vo.StadDailyReportRespVO">
+        SELECT
+        t.*
+        FROM (
+        SELECT
+        IFNULL(company_name, '合计') AS company_name,
+        is_allow_company,
+        SUM(all_sum_vehicle_count) AS all_sum_vehicle_count,
+        SUM(allow_vehicle_count) AS allow_vehicle_count,
+        CASE
+        WHEN SUM(all_sum_vehicle_count) > 0
+        THEN ROUND((SUM(allow_vehicle_count) * 100.0) / SUM(all_sum_vehicle_count), 2)
+        ELSE 0 END AS allow_vehicle_rate,
+        SUM(all_sum_driver_count) AS all_sum_driver_count,
+        SUM(allow_driver_count) AS allow_driver_count,
+        CASE
+        WHEN SUM(all_sum_driver_count) > 0
+        THEN ROUND((SUM(allow_driver_count) * 100.0) / SUM(all_sum_driver_count), 2)
+        ELSE 0 END AS allow_driver_rate,
+        SUM(all_order_count) AS all_order_count,
+        ROUND(SUM(all_order_count) / NULLIF(SUM(all_sum_vehicle_count), 0), 0) AS average_vehicle_order_count,
+        SUM(allow_all_order_count) AS allow_all_order_count,
+        CASE
+        WHEN SUM(all_order_count) > 0 THEN ROUND((SUM(allow_driver_order_count) * 100.0) / SUM(all_order_count), 2)
+        ELSE 0 END AS allow_driver_order_rate,
+        CASE
+        WHEN SUM(all_order_count) > 0 THEN ROUND((SUM(allow_vehicle_order_count) * 100.0) / SUM(all_order_count), 2)
+        ELSE 0 END AS allow_vehicle_order_rate,
+        CASE
+        WHEN SUM(all_order_count) > 0 THEN ROUND((SUM(allow_all_order_count) * 100.0) / SUM(all_order_count), 2)
+        ELSE 0 END AS allow_all_order_rate,
+        ROUND(SUM(all_fact_price), 2) AS all_fact_price,
+        ROUND(SUM(all_fact_price) / NULLIF(SUM(all_order_count), 0), 2) AS avg_revenue_per_order,
+        ROUND(SUM(all_fact_price) / NULLIF(SUM(all_sum_vehicle_count), 0), 2) AS avg_revenue_per_vehicle,
+        ROUND(SUM(allow_vehicle_fact_price), 2) AS allow_vehicle_fact_price,
+        ROUND(SUM(no_allow_vehicle_fact_price), 2) AS no_allow_vehicle_fact_price
+        FROM t_stad_operate_pay_day
+        <where>
+            AND show_date = #{date}
+            AND company_name IS NOT NULL
+            <if test="distractCodes != null and distractCodes != ''">
+                AND address = #{distractCodes}
+            </if>
+        </where>
+        GROUP BY company_name WITH ROLLUP
+        ) t
+        ORDER BY
+        -- 在外部查询中排序，判断 "合计" 字符串
+        CASE WHEN t.company_name = '合计' THEN 1 ELSE 0 END,
+        t.all_sum_vehicle_count DESC;
+    </select>
+
+
+
+</mapper>

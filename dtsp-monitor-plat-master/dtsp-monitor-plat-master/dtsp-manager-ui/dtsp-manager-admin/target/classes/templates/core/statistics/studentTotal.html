@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org" xmlns:shiro="http://www.pollix.at/thymeleaf/shiro">
+<head>
+    <th:block th:include="include :: header('培训机构统计')" />
+</head>
+<body class="gray-bg">
+     <div class="container-div">
+        <div class="row">
+
+            <div class="col-sm-12 select-table table-striped text-nowrap">
+                <table id="bootstrap-table"></table>
+            </div>
+
+        </div>
+    </div>
+    <th:block th:include="include :: footer" />
+    <script th:inline="javascript">
+        var editFlag = [[${@permission.hasPermi('core:school:edit')}]];
+        var removeFlag = [[${@permission.hasPermi('core:school:remove')}]];
+        var dtlFlag = [[${@permission.hasPermi('core:school:dtl')}]];
+        var blackFlag = [[${@permission.hasPermi('core:school:black')}]];
+        var syncFlag = [[${@permission.hasPermi('core:school:sync')}]];
+        var checkFlag = [[${@permission.hasPermi('core:school:check')}]];
+
+        var busistatuss = [[${@dict.getType('dt_school_busistatus')}]];
+        var schoollevels = [[${@dict.getType('dt_school_schoollevel')}]];
+        var reputationlevels = [[${@dict.getType('dt_common_reputationlevel')}]];
+        var reputationstatuss = [[${@dict.getType('dt_common_reputationstatus')}]];
+        var syncstatuss = [[${@dict.getType('dt_common_syncstatus')}]];
+        var checkstatuss = [[${@dict.getType('dt_common_checkstatus')}]];
+        var blackstatuss = [[${@dict.getType('dt_common_blackstatus')}]];
+
+        var prefix = ctx + "core/statistics";
+        $(function() {
+            var options = {
+                url: prefix + "/studentTotalList",
+                createUrl: prefix + "/add",
+                updateUrl: prefix + "/edit/{id}",
+                removeUrl: prefix + "/remove",
+                exportUrl: prefix + "/export",
+                showSearch: false,
+                showRefresh: false,
+                showColumns: false,
+                showToggle: false,
+                modalName: "学员统计",
+                columns: [
+                {
+                    field: '',
+                    title: '序号',
+                    formatter: function(value, row, index) {
+                        return index+1;
+                    }
+                },
+                {
+                    field: 'schoolname',
+                    title: '驾校名称'
+                },
+                {
+                    field: 'stuCount',
+                    title: '报名学员数'
+                },
+                {
+                    field: 'stuCount',
+                    title: '培训学员总数'
+                },
+
+                {
+                    field: 'subCount1',
+                    title: '第一部分培训学员数'
+                },
+                {
+                    field: 'subCount2',
+                    title: '第二部分培训学员数'
+                },
+                {
+                    field: 'subCount3',
+                    title: '第三部分培训学员数'
+                },
+                {
+                    field: 'subCount4',
+                    title: '第四部分培训学员数'
+                },
+                {
+                    field: 'subCount5',
+                    title: '结业学员总数'
+                }]
+            };
+            $.table.init(options);
+
+        });
+        //点击之后放大图片
+        window.operateEvents = {
+            'click .view': function (e, value, row, index) {
+                var url = value;
+                layer.open({
+                    type: 1,
+                    title: false,
+                    closeBtn: 0,
+                    area: ['300px', '300px'],
+                    skin: 'layui-layer-nobg', //没有背景色
+                    shadeClose: true,
+                    content: '<img style="width: 100%;height: auto" src="' + url + '"/>'
+                });
+            },
+        };
+        function dtl(id) {
+            var url = prefix + '/schooldtl/' + id;
+            $.modal.openTab("驾校详情", url);
+        }
+        function changeBlackStatus(id,blackStatus) {
+            var str = "";
+            if(blackStatus === "1"){
+                str = "拉入";
+            }else{
+                str = "移出";
+            }
+            var options = {
+                title: str+'黑名单',
+                width: "800",
+                height:"250",
+                url: ctx + "/common/reason/" + id + "/"+blackStatus,
+                callBack: doSubmitBlack
+            };
+            $.modal.openOptions(options);
+        }
+        function doSubmitBlack(index, layero){
+            var body = $.modal.getChildFrame(index);
+            var ids = body.find('#ids').val();
+            var status = body.find('#status').val();
+            var reason = body.find('#reason').val();
+            var str = "";
+            if(status == "1"){
+                str = "拉入";
+            }else{
+                str = "移出";
+            }
+            $.modal.confirm("确认要"+str+"黑名单吗?", function() {
+                var url = prefix+"/changeBlackStatus";
+                var data = {
+                    "ids" : ids,
+                    "blackStatus" : status,
+                    "reason" : reason
+                };
+                $.operate.submit(url, "post", "json", data);
+                $.modal.close(index);
+            });
+        }
+
+        function changeCheckStatus(id,checkStatus) {
+            var str = "";
+            if(checkStatus == "1"){
+                str = "审核通过";
+            }else{
+                str = "审核不通过";
+            }
+            var options = {
+                title: str,
+                width: "800",
+                height:"250",
+                url: ctx + "/common/reason/" + id + "/"+checkStatus,
+                callBack: doSubmitCheck
+            };
+            $.modal.openOptions(options);
+        }
+        function doSubmitCheck(index, layero){
+            var body = $.modal.getChildFrame(index);
+            var ids = body.find('#ids').val();
+            var status = body.find('#status').val();
+            var reason = body.find('#reason').val();
+            var str = "";
+            if(status == "1"){
+                str = "审核通过";
+            }else{
+                str = "审核不通过";
+            }
+            $.modal.confirm("确认要"+str+"吗?", function() {
+                var url = prefix+"/changeCheckStatus";
+                var data = {
+                    "ids" : ids,
+                    "checkStatus" : status,
+                    "reason" : reason
+                };
+                $.operate.submit(url, "post", "json", data);
+                $.modal.close(index);
+            });
+        }
+        function changeSyncStatus(id,syncStatus) {
+            var str = "";
+            if(syncStatus == "2"){
+                str = "备案通过";
+            }else{
+                str = "驳回备案";
+            }
+            var options = {
+                title: str,
+                width: "800",
+                height:"250",
+                url: ctx + "/common/reason/" + id + "/"+syncStatus,
+                callBack: doSubmitSync
+            };
+            $.modal.openOptions(options);
+
+        }
+        function doSubmitSync(index, layero){
+            var body = $.modal.getChildFrame(index);
+            var ids = body.find('#ids').val();
+            var status = body.find('#status').val();
+            var reason = body.find('#reason').val();
+            var str = "";
+            if(status == "2"){
+                str = "备案通过";
+            }else{
+                str = "驳回备案";
+            }
+            $.modal.confirm("确认要"+str+"吗?", function() {
+                var url = prefix+"/changeSyncStatus";
+                var data = {
+                    "ids" : ids,
+                    "syncStatus" : status,
+                    "reason" : reason
+                };
+                $.operate.submit(url, "post", "json", data);
+                $.modal.close(index);
+            });
+        }
+        function changeStatus(id,status) {
+            var str = "";
+            if(status == "1"){
+                str = "恢复营业";
+            }
+            if(status == "2"){
+                str = "停业";
+            }
+            if(status == "7"){
+                str = "停训";
+            }
+            if(status == "8"){
+                str = "停止招生";
+            }
+
+            $.modal.confirm("确认要对该驾校机构进行"+str+"操作吗?", function() {
+                var url = prefix+"/changeStatus";
+                var data = {
+                    "ids" : id,
+                    "status" : status
+                };
+                $.operate.submit(url, "post", "json", data);
+            });
+        }
+
+        /*管辖机构*/
+        function selectJurisdictionTree() {
+            var options = {
+                title: '管辖机构',
+                width: "380",
+                url: ctx + "core/jurisdiction/selectJurisdictionTree/" + $("#treeId").val(),
+                callBack: doSubmit
+            };
+            $.modal.openOptions(options);
+        }
+
+        function doSubmit(index, layero){
+            var body = $.modal.getChildFrame(index);
+            $("#treeId").val(body.find('#treeId').val());
+            $("#treeName").val(body.find('#treeName').val());
+            $.modal.close(index);
+        }
+    </script>
+</body>
+</html>

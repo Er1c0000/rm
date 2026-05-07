@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+	<th:block th:include="include :: header('教学区域地图')" />
+	<link th:href="@{/ajax/libs/leaflet-1.9.4/leaflet.css}" rel="stylesheet"/>
+	<link th:href="@{/ajax/libs/Leaflet-draw/leaflet.draw-src.css}" rel="stylesheet"/>
+	<style>
+		.leaflet-marker-icon.red-marker {
+            filter: hue-rotate(0deg) saturate(10) brightness(1.9);
+        }
+
+        /* 定义字体大小变量 */
+        :root {
+            --popup-font-size: 10px;
+        }
+
+        .leaflet-popup-content-wrapper {
+            font-size: var(--popup-font-size);
+        }
+
+        /* 搜索框样式 */
+        #search-container {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            z-index: 1000;
+            background-color: white;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        #search-container input {
+            padding: 5px;
+            margin-right: 5px;
+        }
+
+        #search-container button {
+            padding: 5px 10px;
+        }
+	</style>
+</head>
+<body class="gray-bg">
+<div class="wrapper wrapper-content fadeInRight">
+	<div class="row">
+		<div id="map"></div>
+	</div>
+</div>
+<div id="search-container">
+	<input type="text" id="license-plate" placeholder="输入车牌号">
+	<button onclick="searchVehicle()">搜索</button>
+	<!-- 新增勾选框 -->
+	<label>
+		<input type="checkbox" id="toggleMarkersCheckbox" onchange="toggleMarkers()"> 显示车辆标签
+	</label>
+</div>
+<th:block th:include="include :: footer" />
+<th:block th:include="include :: leaflet-js" />
+
+<script type="text/javascript">
+    let map;
+    var markers = [];
+    var polygonOptions = {
+        color: 'red', // 边框颜色
+        weight: 1,    // 边框宽度
+        opacity: 0.8  // 边框透明度
+    };
+
+    var regPolygonOptions = {
+        color: 'red', // 边框颜色
+        weight: 1,    // 边框宽度
+        opacity: 0.8  // 边框透明度
+    };
+
+    // 新增全局变量 carList 和 carNotOnlineList
+    var carList = [];
+    var carNotOnlineList = [];
+
+    $(function() {
+        map = L.map("map", {
+            zoom: 16,
+            minZoom: 12,
+            maxZoom: 18,
+            // 默认中心
+            center: [28.228191, 112.938753],
+            attributionControl: false, // 移除右下角leaflet标识
+            crs: L.CRS.EPSG3857
+        });
+
+        L.tileLayer.arcServerTileLoad(mapUrl + '/map/{z}/{y}/{x}.png', {
+            attribution: 'Ateam'
+        }).addTo(map);
+
+        drawFuc();
+    });
+
+    function drawFuc() {
+        let drawnItems = new L.FeatureGroup();
+        map.addLayer(drawnItems);
+
+        // 添加绘制控件
+        let drawControl = new L.Control.Draw({
+            draw: {
+                polyline: false, // 绘制线
+                polygon: false,
+                rectangle: false, // 绘制矩形
+                circle: false, // 绘制圆
+                marker: false, // 绘制标注
+                circlemarker: false, // 绘制圆形标注
+            },
+            edit: {
+                featureGroup: drawnItems, // 绘制图层
+                edit: true, // 图形编辑控件
+                remove: true, // 图形删除控件
+            },
+        });
+
+        // 使用 Promise 确保所有数据加载完成后再打开弹出窗口
+        Promise.all([getMapList(drawnItems), getRegMapList(drawnItems), getCarList(), getCarNotOnlineList()])
+            .then(() => {
+                map.whenReady(function() {
+                    openPopupsBatch(markers);
+                    if (showAllMarkers) {
+						openCarPopupsBatch(carList)
+					}
+                });
+            })
+            .catch(error => {
+                console.error("数据加载失败:", error);
+            });
+
+        // 监听地图缩放事件
+        map.on('zoomend', function() {
+            adjustPopupFontSize();
+        });
+
+        // 初始调整字体大小
+        adjustPopupFontSize();
+    }
+
+    function fetchData(url) {
+        return new Promise((resolve, reject) => {
+            $.ajax({
+                type: "post",
+                url: url,
+                cache: false,
+                contentType: false,
+                processData: false,
+                dataType: 'json',
+                success: function(result) {
+                    if (result.code == web_status.SUCCESS) {
+                        resolve(result.data);
+                    } else {
+                        $.modal.alertError(result.msg);
+                        reject(result.msg);
+                    }
+                },
+                error: function(error) {
+                    $.modal.alertWarning("获取数据失败。");
+                    reject(error);
+                }
+            });
+        });
+    }
+
+    function getMapList(drawnItems) {
+        return fetchData(ctx + "/demo/map/getMapList").then(data => {
+            $.each(data, function(i, item) {
+                if (item.polygon) {
+                    var point = [];
+                    item.polygon.split(";").map(function(v, index) {
+                        var points = coordtransform.wgs84togcj02(v.split(",")[0], v.split(",")[1]);
+                        point.push({
+                            "lng": points[0],
+                            "lat": points[1]
+                        });
+                    });
+                    var marker = L.polygon(point, polygonOptions).bindPopup(item.regionsName, { autoClose: false, autoPan: false }).addTo(drawnItems);
+                    markers.push(marker);
+                } else {
+                    console.warn("item.polygon is empty or undefined, skipping this item.");
+                }
+            });
+        });
+    }
+
+    function getRegMapList(drawnItems) {
+        return fetchData(ctx + "/demo/map/getRegMapList").then(data => {
+            $.each(data, function(i, item) {
+            	console.log('getRegMapList'+i,item);
+                if (item.coordinates) {
+                    var point = [];
+                    var coordinates = JSON.parse(item.coordinates)
+                    //console.log('item.coordinates',coordinates);
+                    //console.log('item.coordinates',coordinates[0]);
+
+                    var marker = L.polygon(coordinates[0], regPolygonOptions).bindPopup(item.jurname+"(科目三区域)", { autoClose: false, autoPan: false }).addTo(drawnItems);
+                    markers.push(marker);
+                } else {
+                    console.warn("item.coordinates is empty or undefined, skipping this item.");
+                }
+            });
+        });
+    }
+
+    function getCarList() {
+        return fetchData(ctx + "/demo/map/getCarList").then(data => {
+            carList = []; // 清空 carList
+            $.each(data, function(i, item) {
+                var v = item.location;
+                if (v && v.split(",")[0] != 0 && v.split(",")[1] != 0) {
+                    var point = [];
+                    var lng = v.split(",")[0] / 1000000;
+                    var lat = v.split(",")[1] / 1000000;
+                    var points = coordtransform.wgs84togcj02(lng, lat);
+                    point.push({
+                        lng: points[0],
+                        lat: points[1]
+                    });
+                    var marker = L.marker([points[1], points[0]], { icon: markerIcon }).bindPopup(item.licnum, { autoClose: false, autoPan: false }).addTo(map);
+                    //markers.push(marker);
+                    carList.push(marker); // 填充 carList
+                } else {
+                    console.warn("item.location is empty or invalid, skipping this item.");
+                }
+            });
+        });
+    }
+
+    function getCarNotOnlineList() {
+        return fetchData(ctx + "/demo/map/getCarNotOnlineList").then(data => {
+            carNotOnlineList = []; // 清空 carNotOnlineList
+            $.each(data, function(i, item) {
+                var v = item.location;
+                if (v && v.split(",")[0] != 0 && v.split(",")[1] != 0) { // 检查 item.location 是否为空
+                    var point = [];
+                    var lng = v.split(",")[0] / 1000000;
+                    var lat = v.split(",")[1] / 1000000;
+                    var points = coordtransform.wgs84togcj02(lng, lat);
+                    point.push({
+                        lng: points[0],
+                        lat: points[1]
+                    });
+                    var marker = L.marker([points[1], points[0]], { icon: defIcon }).bindPopup(item.licnum, { autoClose: false, autoPan: false }).addTo(map);
+                    //markers.push(marker);
+                    carList.push(marker);
+                } else {
+                    console.warn("item.location is empty or invalid, skipping this item.");
+                }
+            });
+        });
+    }
+
+    function openPopupsBatch(markers) {
+        const batchSize = 10; // 每批打开的弹出窗口数量
+        let index = 0;
+
+        function openBatch() {
+            for (let i = 0; i < batchSize && index < markers.length; i++, index++) {
+                markers[index].openPopup();
+            }
+            if (index < markers.length) {
+                setTimeout(openBatch, 100); // 延迟100毫秒打开下一批
+            }
+        }
+
+        openBatch();
+    }
+
+    function openCarPopupsBatch(carList) {
+        const batchSize = 10; // 每批打开的弹出窗口数量
+        let index = 0;
+
+        function openBatch() {
+            for (let i = 0; i < batchSize && index < carList.length; i++, index++) {
+                carList[index].openPopup();
+            }
+            if (index < carList.length) {
+                setTimeout(openBatch, 100); // 延迟100毫秒打开下一批
+            }
+        }
+
+        openBatch();
+    }
+
+    function closeCarPopupsBatch(carList) {
+        const batchSize = 10; // 每批打开的弹出窗口数量
+        let index = 0;
+
+        function closeBatch() {
+            for (let i = 0; i < batchSize && index < carList.length; i++, index++) {
+                carList[index].closePopup();
+            }
+            if (index < carList.length) {
+                setTimeout(closeBatch, 100);
+            }
+        }
+
+        closeBatch();
+    }
+
+    function adjustPopupFontSize() {
+        const zoomLevel = map.getZoom();
+        const baseFontSize = 10; // 基础字体大小
+        const fontSize = baseFontSize * (zoomLevel / 16); // 根据缩放级别调整字体大小
+        document.documentElement.style.setProperty('--popup-font-size', `${fontSize}px`);
+    }
+
+    // 搜索车辆功能
+    function searchVehicle() {
+        const licensePlate = document.getElementById('license-plate').value;
+        if (!licensePlate) {
+            $.modal.alertWarning("请输入车牌号。");
+            return;
+        }
+
+        $.ajax({
+            type: "post",
+            url: ctx + "/demo/map/searchVehicle",
+            data: { licnum: licensePlate },
+            cache: false,
+            processData: true,
+            contentType: "application/x-www-form-urlencoded",
+            success: function(result) {
+                if (result.code == web_status.SUCCESS) {
+                    const vehicle = result.data;
+                    if (vehicle && vehicle.location) {
+                        const v = vehicle.location;
+                        const online_time = vehicle.online_time;
+                        if (v.split(",")[0] != 0 && v.split(",")[1] != 0) {
+                            const point = [];
+                            const lng = v.split(",")[0] / 1000000;
+                            const lat = v.split(",")[1] / 1000000;
+                            //console.log("points", lat, lng)
+                            //var points = wgs84togcj02(lat,lng);
+ 							var points = coordtransform.wgs84togcj02(lng, lat);
+                            point.push({
+                                lng: points[0],
+                                lat: points[1]
+                            });
+							//console.log("points", points)
+
+                            // 清除之前的搜索标记
+                            if (searchMarker) {
+                                map.removeLayer(searchMarker);
+                            }
+
+                            var currentTime = new Date();
+                            var oneHourAgo = new Date(currentTime.getTime() - 60 * 60 * 1000);
+
+                            if (!online_time && new Date(online_time) >= oneHourAgo) {
+                                searchMarker = L.marker([points[1], points[0]], { icon: markerIcon }).bindPopup(vehicle.licnum, { autoClose: false, autoPan: false }).addTo(map);
+                            } else {
+                                searchMarker = L.marker([points[1], points[0]], { icon: defIcon }).bindPopup(vehicle.licnum, { autoClose: false, autoPan: false }).addTo(map);
+                            }
+
+                            searchMarker.openPopup();
+
+                            // 定位到车辆位置
+                            map.flyTo([points[1], points[0]], 18);
+                        } else {
+                            $.modal.alertWarning("未找到车辆位置。");
+                        }
+                    } else {
+                        $.modal.alertWarning("未找到车辆。");
+                    }
+                } else {
+                    $.modal.alertError(result.msg);
+                }
+            },
+            error: function(error) {
+                $.modal.alertWarning("搜索车辆失败。");
+            }
+        });
+    }
+
+    // 定义常量
+    const ICON_SIZE = [10, 18];
+    const ICON_ANCHOR = [10, 18];
+
+    // 定义沿着轨迹移动的Icon
+    let markerIcon = L.icon({
+        iconSize: ICON_SIZE,
+        iconUrl: ctx + "img/car-green.png",
+        iconAnchor: ICON_ANCHOR
+    });
+
+    let defIcon = L.icon({
+        iconSize: ICON_SIZE,
+        iconUrl: ctx + "img/car-red.png",
+        iconAnchor: ICON_ANCHOR
+    });
+
+    // 存储搜索标记
+    let searchMarker = null;
+
+    // 新增变量控制显示所有车辆标签
+    var showAllMarkers = false; // 修改初始值为 false
+
+    // 修改markers的处理逻辑
+    function updateMarkers(openPopups = false) {
+
+		if (showAllMarkers) {
+			openCarPopupsBatch(carList)
+		}else{
+			closeCarPopupsBatch(carList)
+		}
+	}
+
+    // 新增函数切换显示所有车辆标签
+    function toggleMarkers() {
+        showAllMarkers = document.getElementById('toggleMarkersCheckbox').checked;
+        updateMarkers();
+    }
+</script>
+<style>
+	html, body {
+        margin: 0;
+        padding: 0;
+    }
+    #map {
+        height: calc(100% - 50px);
+        width: 100%;
+        background: white;
+        position: absolute;
+    }
+</style>
+</body>
+</html>

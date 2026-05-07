@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dtsp.monitor.data.system.pub.mapper.DtEvaluationMapper">
+
+    <resultMap type="DtEvaluation" id="DtEvaluationResult">
+        <result property="id"    column="id"    />
+        <result property="inscode"    column="inscode"    />
+        <result property="schoolName"    column="school_name"    />
+        <result property="stunum"    column="stunum"    />
+        <result property="evalobject"    column="evalobject"    />
+        <result property="type"    column="type"    />
+        <result property="overall"    column="overall"    />
+        <result property="part"    column="part"    />
+        <result property="evaluatetime"    column="evaluatetime"    />
+        <result property="srvmanner"    column="srvmanner"    />
+        <result property="teachlevel"    column="teachlevel"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="updateBy"    column="update_by"    />
+    </resultMap>
+
+    <sql id="selectDtEvaluationVo">
+        select id, inscode, school_name, stunum, evalobject, type, overall, part, evaluatetime, srvmanner, teachlevel, create_time, create_by, update_time, update_by from dt_evaluation
+    </sql>
+
+    <select id="selectDtEvaluationList" parameterType="DtEvaluation" resultMap="DtEvaluationResult">
+        <include refid="selectDtEvaluationVo"/>
+        <where>
+            <if test="inscode != null  and inscode != ''"> and inscode = #{inscode}</if>
+            <if test="schoolName != null  and schoolName != ''"> and school_name like concat(concat('%', #{schoolName}), '%')</if>
+            <if test="stunum != null  and stunum != ''"> and stunum = #{stunum}</if>
+            <if test="evalobject != null  and evalobject != ''"> and evalobject = #{evalobject}</if>
+            <if test="type != null "> and type = #{type}</if>
+            <if test="overall != null "> and overall = #{overall}</if>
+            <if test="part != null "> and part = #{part}</if>
+            <if test="evaluatetime != null  and evaluatetime != ''"> and evaluatetime = #{evaluatetime}</if>
+            <if test="srvmanner != null  and srvmanner != ''"> and srvmanner = #{srvmanner}</if>
+            <if test="teachlevel != null  and teachlevel != ''"> and teachlevel = #{teachlevel}</if>
+        </where>
+    </select>
+
+    <select id="selectDtEvaluationById" parameterType="Long" resultMap="DtEvaluationResult">
+    </select>
+
+    <insert id="insertDtEvaluation" parameterType="DtEvaluation">
+        insert into dt_evaluation
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="inscode != null and inscode != ''">inscode,</if>
+            <if test="schoolName != null">school_name,</if>
+            <if test="stunum != null and stunum != ''">stunum,</if>
+            <if test="evalobject != null and evalobject != ''">evalobject,</if>
+            <if test="type != null">type,</if>
+            <if test="overall != null">overall,</if>
+            <if test="part != null">part,</if>
+            <if test="evaluatetime != null and evaluatetime != ''">evaluatetime,</if>
+            <if test="srvmanner != null">srvmanner,</if>
+            <if test="teachlevel != null">teachlevel,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="updateBy != null">update_by,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="inscode != null and inscode != ''">#{inscode},</if>
+            <if test="schoolName != null">#{schoolName},</if>
+            <if test="stunum != null and stunum != ''">#{stunum},</if>
+            <if test="evalobject != null and evalobject != ''">#{evalobject},</if>
+            <if test="type != null">#{type},</if>
+            <if test="overall != null">#{overall},</if>
+            <if test="part != null">#{part},</if>
+            <if test="evaluatetime != null and evaluatetime != ''">#{evaluatetime},</if>
+            <if test="srvmanner != null">#{srvmanner},</if>
+            <if test="teachlevel != null">#{teachlevel},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+        </trim>
+    </insert>
+
+    <update id="updateDtEvaluation" parameterType="DtEvaluation">
+        update dt_evaluation
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="inscode != null and inscode != ''">inscode = #{inscode},</if>
+            <if test="schoolName != null">school_name = #{schoolName},</if>
+            <if test="stunum != null and stunum != ''">stunum = #{stunum},</if>
+            <if test="evalobject != null and evalobject != ''">evalobject = #{evalobject},</if>
+            <if test="type != null">type = #{type},</if>
+            <if test="overall != null">overall = #{overall},</if>
+            <if test="part != null">part = #{part},</if>
+            <if test="evaluatetime != null and evaluatetime != ''">evaluatetime = #{evaluatetime},</if>
+            <if test="srvmanner != null">srvmanner = #{srvmanner},</if>
+            <if test="teachlevel != null">teachlevel = #{teachlevel},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteDtEvaluationById" parameterType="Long">
+        delete from dt_evaluation where id = #{id}
+    </delete>
+
+    <delete id="deleteDtEvaluationByIds" parameterType="String">
+        delete from dt_evaluation where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <select id="evaluationquery" resultMap="DtEvaluationResult" parameterType="java.lang.String">
+        <include refid="selectDtEvaluationVo"/>
+        where inscode = #{inscode}
+          and evaluatetime <![CDATA[ >= ]]> #{startDate}
+          and evaluatetime <![CDATA[ <= ]]> #{endDate}
+    </select>
+
+
+    <select id="selectDtEvaluationList" parameterType="DtEvaluation" resultMap="DtEvaluationResult">
+        <![CDATA[
+        SELECT
+            t1.school_name,
+            t2.student_name,
+            t1.overall,
+            t1.type,
+            t1.srvmanner,
+            t1.teachlevel,
+            t1.evaluatetime,
+            t3.coach_name
+        FROM
+            dt_evaluation t1
+        JOIN dt_student t2 ON t1.stunum = t2.stunum AND t1.inscode = t2.inscode
+        JOIN dt_coach t3 ON t1.evalobject = t3.coachnum
+    ]]>
+        <where>
+            <if test="type != null and type != ''">
+                AND t1.type LIKE CONCAT('%', #{type}, '%')
+            </if>
+            <if test="schoolName != null and schoolName != ''">
+                AND t1.school_name LIKE CONCAT('%', #{schoolName}, '%')
+            </if>
+            <if test="coachName != null and coachName != ''">
+                AND t3.coach_name LIKE CONCAT('%', #{coachName}, '%')
+            </if>
+            <if test="overall != null and overall != ''">
+                AND t1.overall LIKE CONCAT('%', #{overall}, '%')
+            </if>
+        </where>
+    </select>
+
+    <select id="selectDtEvaluationById" parameterType="Long" resultMap="DtEvaluationResult">
+        <include refid="selectDtEvaluationVo"/>
+        where id = #{id}
+    </select>
+
+</mapper>

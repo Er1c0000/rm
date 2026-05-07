@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org" >
+<head>
+    <th:block th:include="include :: header('修改机构信息')" />
+    <th:block th:include="include :: datetimepicker-css" />
+    <th:block th:include="include :: select2-css" />
+    <th:block th:include="include :: layui-css" />
+</head>
+<style>
+    /* 防止下拉框的下拉列表被隐藏---必须设置--- */
+    .layui-table-cell {
+        overflow: visible;
+    }
+    .layui-table-box {
+        overflow: visible;
+    }
+    .layui-table-body {
+        overflow: visible;
+    }
+    /* 设置下拉框的高度与表格单元相同 */
+    td .layui-form-select {
+        margin-top: -10px;
+        margin-left: -15px;
+        margin-right: -15px;
+    }
+    .bordered-div {
+        border: 1px solid #000; /* 黑色边框 */
+        padding: 10px; /* 内边距 */
+        margin: 10px; /* 外边距 */
+    }
+    .ibox-content {
+        padding: 7px 0px 0px 0px;
+    }
+    .td-bg{
+        background-color: #ebf6fe;
+    }
+    .layui-elem-quote {
+        margin-bottom: -5px;
+        padding: 5px;
+        line-height: 30px;
+        border-left: 5px solid #33A4F3;
+        border-radius: 0 2px 2px 0;
+        background-color: #f2f2f2;
+        font-size: 15px;
+        margin-top: 15px;
+    }
+    .tab-pane{
+        margin-left: -13px;
+    }
+    .img-title{
+        margin: 10px 0 0 20px;
+        line-height: 30px;
+        border-bottom: 1px solid #33a4f0;
+    }
+    .img-title span{
+        display:inline-block;
+        width:24%;
+        text-align:center;
+        line-height:30px;
+    }
+    .show-img-list{
+        width:100%;
+        margin-left:0;
+        margin-right:0;
+        margin-bottom:5px;
+        float:none;
+    }
+    .show-img-list img{
+        width:20%;
+        margin-top:1.5%;
+        margin-left:2.5%;
+        margin-right:2%;
+    }
+</style>
+<body class="gray-bg">
+<div class="wrapper wrapper-content animated fadeIn">
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="tabs-container">
+                <ul class="nav nav-tabs">
+                    <li class="active"><a data-toggle="tab" href="#tab-1" aria-expanded="true"> 基础资料信息</a>
+                    </li>
+                    <!--<li class=""><a data-toggle="tab" href="#tab-2" aria-expanded="false">备案数据统计</a>
+                    </li>-->
+                    <!--<li class=""><a data-toggle="tab" href="#tab-3" aria-expanded="false">学员信息统计</a>
+                    </li>-->
+                    <li class=""><a data-toggle="tab" href="#tab-4" aria-expanded="false">违规处理记录</a>
+                    </li>
+                    <li class=""><a data-toggle="tab" href="#tab-5" aria-expanded="false">变更记录</a>
+                    </li>
+                    <li class=""><a data-toggle="tab" href="#tab-6" aria-expanded="false">质量信誉考评</a>
+                    </li>
+                </ul>
+                <div class="tab-content">
+                    <!-- 基础资料信息 -->
+                    <div id="tab-1" class="tab-pane active">
+                        <form class="form-horizontal m" id="form-student-edit" th:object="${dtSchool}">
+                            <input name="id" th:field="*{id}" type="hidden">
+                            <div class="panel-body">
+                                <blockquote class="layui-elem-quote">基础资料信息</blockquote>
+                                <div class="wrapper wrapper-content animated fadeInRight ibox-content ">
+                                    <table class="table table-bordered">
+                                        <tr class="row">
+                                            <td class="col-md-3 td-bg">机构编号</td>
+                                            <td class="col-md-3" th:text="*{inscode}"></td>
+                                            <td class="col-md-3 td-bg">省市区</td>
+                                            <td class="col-md-3" th:text="*{areaname}"></td>
+                                        </tr>
+                                        <tr class="row">
+                                            <td class="col-md-3 td-bg">机构全称</td>
+                                            <td class="col-md-3" th:text="*{schoolname}"></td>
+                                            <td class="col-md-3 td-bg">机构简称</td>
+                                            <td class="col-md-3" th:text="*{shortname}"></td>
+                                        </tr>
+                                        <tr class="row">
+                                            <td class="col-md-3 td-bg">许可证号</td>
+                                            <td class="col-md-3" th:text="*{licnum}"></td>
+                                            <td class="col-md-3 td-bg">许可日期</td>
+                                            <td class="col-md-3" th:text="*{licetime}"></td>
+                                        </tr>
+                                        <tr class="row">
+                                            <td class="col-md-3 td-bg">营业执照</td>
+                                            <td class="col-md-3" th:text="*{business}"></td>
+                                            <td class="col-md-3 td-bg">信用代码</td>
+                                            <td class="col-md-3" th:text="*{creditcode}"></td>
+                                        </tr>
+                                        <tr class="row">
+                                            <td class="col-md-3 td-bg">法人代表</td>
+                                            <td class="col-md-3" th:text="*{legal}"></td>
+                                            <td class="col-md-3 td-bg">邮政编码</td>
+                                            <td class="col-md-3" th:text="*{postcode}"></td>
+                                        </tr>
+                                        <tr class="row">
+                                            <td class="col-md-3 td-bg">联系人</td>
+                                            <td class="col-md-3" th:text="*{contact}"></td>
+                                            <td class="col-md-3 td-bg">联系电话</td>
+                                            <td class="col-md-3" th:text="*{phone}"></td>
+                                        </tr>
+                                        <tr class="row">
+                                            <td class="col-md-3 td-bg">机构地址</td>
+                                            <td class="col-md-3" th:text="*{address}"></td>
+                                            <td class="col-md-3 td-bg">经营范围</td>
+                                            <td class="col-md-3" th:text="*{busiscope}"></td>
+                                        </tr>
+                                        <tr class="row">
+                                            <td class="col-md-3 td-bg">分类等级</td>
+                                            <td class="col-md-3">
+                                                <div th:text="${@dict.getLabel('dt_school_schoollevel', dtSchool.schoollevel)}">
+                                                </div>
+                                            </td>
+                                            <td class="col-md-3 td-bg">备案时间</td>
+                                            <td class="col-md-3" th:text="*{syncTime}"></td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="panel-body">
+                                <blockquote class="layui-elem-quote">企业经营信息</blockquote>
+                                <div class="wrapper wrapper-content animated fadeInRight ibox-content ">
+                                    <table class="table table-bordered">
+                                        <tr class="row">
+                                            <td class="col-md-3 td-bg">教练员总数</td>
+                                            <td class="col-md-3" th:text="*{coachnumber}"></td>
+                                            <td class="col-md-3 td-bg">考核员总数</td>
+                                            <td class="col-md-3" th:text="*{grasupvnum}"></td>
+                                        </tr>
+                                        <tr class="row">
+                                            <td class="col-md-3 td-bg">安全员总数</td>
+                                            <td class="col-md-3" th:text="*{safmngnum}"></td>
+                                            <td class="col-md-3 td-bg">教练车总数</td>
+                                            <td class="col-md-3" th:text="*{tracarnum}"></td>
+                                        </tr>
+                                        <tr class="row">
+                                            <td class="col-md-3 td-bg">教室总面积</td>
+                                            <td class="col-md-3" th:text="*{classroom}"></td>
+                                            <td class="col-md-3 td-bg">理论教室面积</td>
+                                            <td class="col-md-3" th:text="*{thclassroom}"></td>
+                                        </tr>
+                                        <tr class="row">
+                                            <td class="col-md-3 td-bg">教练场总面积</td>
+                                            <td class="col-md-3" th:text="*{praticefield}"></td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="panel-body">
+                                <blockquote class="layui-elem-quote">许可证件信息</blockquote>
+                            </div>
+                            <div class="ibox-content">
+                                <p class="img-title">
+                                    <span>工商营业执照</span>
+                                </p>
+                                <div class="show-img-list" id="pic-1">
+                                    <img alt="" id="img1" th:src="(${#strings.isEmpty(dtSchool.photourl)}) ? @{/img/profile.jpg} : @{${dtSchool.photourl}}" onclick="showImage('img1')">
+                                </div>
+
+                                <p class="img-title">
+                                    <span>经营许可证（或备案表）</span>
+                                </p>
+                                <div class="show-img-list" id="pic-2">
+                                    <img alt="" id="img2" th:src="(${#strings.isEmpty(dtSchool.photourl)}) ? @{/img/profile.jpg} : @{${dtSchool.photourl}}" onclick="showImage('img2')">
+                                </div>
+                            </div>
+
+                            <div class="panel-body">
+                                <blockquote class="layui-elem-quote">电子合同印章</blockquote>
+                            </div>
+                            <div class="ibox-content">
+                                <div class="show-img-list" id="pic-3">
+                                    <img alt="" id="img3" th:src="(${#strings.isEmpty(dtSchool.photourl)}) ? @{/img/profile.jpg} : @{${dtSchool.photourl}}" onclick="showImage('img3')">
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                    <!-- 备案数据统计 -->
+                    <div id="tab-2" class="tab-pane">
+                        <form class="form-horizontal m" id="form-dtSchool-edit" th:object="${dtSchool}">
+                            <input name="id" th:field="*{id}" type="hidden">
+                            <div class="panel-body">
+                                <blockquote class="layui-elem-quote">备案数据统计</blockquote>
+                                <div class="wrapper wrapper-content animated fadeInRight ibox-content ">
+                                    <table class="table table-bordered">
+                                        <tr class="row">
+                                            <td class="col-md-3 td-bg">已备案教练员人数(人)</td>
+                                            <td class="col-md-3" th:text="*{coachnumber}"></td>
+                                            <td class="col-md-3 td-bg">	已备案考核员数(人)</td>
+                                            <td class="col-md-3" th:text="*{grasupvnum}"></td>
+                                        </tr>
+                                        <tr class="row">
+                                            <td class="col-md-3 td-bg">已备案安全员数(人)</td>
+                                            <td class="col-md-3" th:text="*{safmngnum}"></td>
+                                            <td class="col-md-3 td-bg">	已备案教练车数(辆)</td>
+                                            <td class="col-md-3" th:text="*{tracarnum}"></td>
+                                        </tr>
+                                        <tr class="row">
+                                            <td class="col-md-3 td-bg">已备案教学区域数(个)</td>
+                                            <td class="col-md-3" th:text="*{classroom}"></td>
+                                            <td class="col-md-3 td-bg">	年培训能力(人)</td>
+                                            <td class="col-md-3" th:text="*{thclassroom}"></td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                    <!-- 学员信息统计 -->
+                    <div id="tab-3" class="tab-pane">
+                        <div class="panel-body">
+                            <blockquote class="layui-elem-quote">备案数据统计</blockquote>
+                            <div class="wrapper wrapper-content animated fadeInRight ibox-content ">
+                                <table class="table table-bordered">
+                                    <tr class="row">
+                                        <td class="col-md-3 td-bg">今日报名数</td>
+                                        <td class="col-md-3" th:text="*{todaycnt}"></td>
+                                        <td class="col-md-3 td-bg">近7日报名数</td>
+                                        <td class="col-md-3" th:text="*{weekcnt}"></td>
+                                    </tr>
+                                    <tr class="row">
+                                        <td class="col-md-3 td-bg">本月报名数</td>
+                                        <td class="col-md-3" th:text="*{mouthcnt}"></td>
+                                        <td class="col-md-3 td-bg">本年报名数</td>
+                                        <td class="col-md-3" th:text="*{yearcnt}"></td>
+                                    </tr>
+                                </table>
+
+                                <table class="table table-bordered">
+                                    <tr class="row">
+                                        <td class="col-md-3 td-bg">今日结业数</td>
+                                        <td class="col-md-3" th:text="*{todayEndcnt}"></td>
+                                        <td class="col-md-3 td-bg">近7日结业数</td>
+                                        <td class="col-md-3" th:text="*{weekEndcnt}"></td>
+                                    </tr>
+                                    <tr class="row">
+                                        <td class="col-md-3 td-bg">本月结业数</td>
+                                        <td class="col-md-3" th:text="*{mouthEndcnt}"></td>
+                                        <td class="col-md-3 td-bg">本年结业数</td>
+                                        <td class="col-md-3" th:text="*{yearEndcnt}"></td>
+                                    </tr>
+                                </table>
+                                <table class="table table-bordered">
+                                    <tr class="row">
+                                        <td class="col-md-3 td-bg">在校学员人数</td>
+                                        <td class="col-md-3" th:text="*{stunum}"></td>
+                                        <td class="col-md-3"></td>
+                                        <td class="col-md-3"></td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 违规处理记录 -->
+                    <div id="tab-4" class="tab-pane">
+                        <div class="panel-body">
+                            <blockquote class="layui-elem-quote">违规处理记录</blockquote>
+                            <div class="col-xs-12 select-table table-striped text-nowrap">
+                                <table id="bootstrap-table1"></table>
+                            </div>
+                        </div>
+
+                    </div>
+                    <!-- 变更记录 -->
+                    <div id="tab-5" class="tab-pane">
+                        <div class="panel-body">
+                            <blockquote class="layui-elem-quote">变更记录</blockquote>
+                            <div class="col-xs-12 select-table table-striped text-nowrap">
+                                <table id="bootstrap-table2"></table>
+                            </div>
+                        </div>
+
+                    </div>
+                    <!-- 质量信誉考评 -->
+                    <div id="tab-6" class="tab-pane">
+                        <div class="panel-body">
+                            <blockquote class="layui-elem-quote">质量信誉考评</blockquote>
+                            <div class="col-xs-12 select-table table-striped text-nowrap">
+                                <table id="bootstrap-table3"></table>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<th:block th:include="include :: footer" />
+<th:block th:include="include :: datetimepicker-js" />
+<th:block th:include="include :: select2-js" />
+<div th:include="include :: footer"></div>
+<script th:inline="javascript">
+    var prefix = ctx + "core/school";
+    var id = document.getElementById("id").value;
+    var chgs = [[${chgs}]];
+    var sourcestypes = [[${@dict.getType('dt_common_sourcetype')}]];
+    $("#form-school-edit").validate({
+        focusCleanup: true
+    });
+    var busistatuss = [[${@dict.getType('dt_school_busistatus')}]];
+
+    var options1 = {
+        id: "bootstrap-table1",
+        formId: "form1",
+        toolbar: "toolbar1",
+        search: false,                         // 是否显示搜索框功能
+        showSearch: false,
+        showRefresh: false,
+        showColumns: false,
+        showToggle: false,
+        url: ctx + "pub/statusChange/list",
+        modalName: "违规处理记录",
+        queryParams: queryBusiParams,
+        columns: [
+            {
+                field: 'id',
+                title: '自增id',
+                visible: false
+            },
+            {
+                title: '序号',
+                align: 'center',
+                formatter: function(value, row, index) {
+                    return index+1;
+                }
+            },
+            /*{
+                field: 'subtype',
+                title: '对象类型:car=教练车,coach=教练,device=设备,examine=考核员,regions=教学区域,school=机构,security=安全员,student=学员'
+            },*/
+            /*{
+                field: 'inscode',
+                title: '培训机构编号'
+            },*/
+            {
+                field: 'basecode',
+                title: '编号'
+            },
+            {
+                field: 'oldbusistatus',
+                title: '原状态',
+                formatter: function(value, row, index) {
+                    return $.table.selectDictLabel(busistatuss, value);
+                }
+            },
+            {
+                field: 'newbusistatus',
+                title: '新状态',
+                formatter: function(value, row, index) {
+                    return $.table.selectDictLabel(busistatuss, value);
+                }
+            },
+            {
+                field: 'reason',
+                title: '变更状态原因'
+            }
+            ]
+    };
+    function queryBusiParams(params) {
+        var search = $.table.queryParams(params);
+        search.subtype = "school";
+        search.basecode = $("#inscode").val();
+        return search;
+    }
+    var options2 = {
+        id: "bootstrap-table2",
+        formId: "form1",
+        toolbar: "toolbar1",
+        search: false,                         // 是否显示搜索框功能
+        showSearch: false,
+        showRefresh: false,
+        showColumns: false,
+        showToggle: false,
+        url: ctx + "core/schoolChg/changeRecord/" + id,
+        modalName: "机构数据变更记录",
+        columns: [
+            {
+                field: 'id',
+                title: '序号'
+            },
+            {
+                field: 'inscode',
+                title: '培训机构编号'
+            },
+            {
+                field: 'schoolname',
+                title: '培训机构名称'
+            },
+            {
+                field: 'shortname',
+                title: '培训机构简称'
+            },
+            {
+                field: 'data',
+                title: '数据变更',
+                formatter: function(value, row, index) {
+                    var oldData = row.oldData;
+                    var newData = row.newData;
+                    let oldDataArray;
+                    let newDataArray;
+                    if(oldData != null && oldData != undefined){
+                        oldDataArray = JSON.parse(oldData);
+                    }
+                    if(newData != null && newData != undefined){
+                        newDataArray = JSON.parse(newData);
+                    }
+
+                    var _html = "";
+                    _html += '<select style="overflow:visible">';
+                    if(newDataArray != undefined && newDataArray.length > 0){
+                        for (let i = 0; i < newDataArray.length; i++) {
+                            _html += '<option>'+datamap[newDataArray[i].field]+' : '+oldDataArray[i].value+' ==> '+newDataArray[i].value+'</option>';
+                        }
+                    }else{
+                        _html += '<option>数据没有变化</option>';
+                    }
+                    _html += '</select>';
+                    return _html;
+                }
+            },
+            /*{
+                field: 'oldData',
+                title: '原数据'
+            },
+            {
+                field: 'newData',
+                title: '新数据'
+            },*/
+            {
+                field: 'chgTime',
+                title: '变更时间'
+            },
+            {
+                field: 'sourcesType',
+                title: '信息来源',
+                formatter: function(value, row, index) {
+                    return $.table.selectDictLabel(sourcestypes, value);
+                }
+            }]
+    };
+    function submitHandler() {
+
+    }
+    const  datamap = {
+        inscode:"培训机构编号",
+        province:"省编码",
+        city:"市编码",
+        district:"区县",
+        schoolname:"机构全称",
+        shortname:"机构简称",
+        introduce:"培训机构介绍",
+        licnum:"经营许可证编号",
+        licetime:"经营许可日期",
+        business:"营业执照注册号",
+        creditcode:"统一社会信用代码",
+        album:"驾校图片",
+        address:"培训机构地址",
+        location:"经纬度",
+        postcode:"邮政编码",
+        legal:"法人代表",
+        contact:"联系人",
+        phone:"联系电话",
+        busiscope:"经营范围",
+        busistatus:"经营状态",
+        schoollevel:"分类等级",
+        coachnumber:"教练员总数",
+        grasupvnum:"考核员总数",
+        safmngnum:"安全员总数",
+        tracarnum:"教练车总数",
+        classroom:"教室总面积",
+        thclassroom:"理论教室面积",
+        praticefield:"教练场总面积",
+        reputationLevel:"信誉等级",
+        reputationStatus:"信誉状态",
+        photos:"相册",
+        complaintNum:"投诉数量",
+        complaintAt:"最近投诉时间",
+        sort:"排序",
+        syncStatus:"备案状态",
+        checkStatus:"审核状态",
+        blackStatus:"拉黑状态",
+        jurid:"管辖机构ID"
+    };
+
+    $(function () {
+        $.table.init(options1);
+        $.table.init(options2);
+    });
+    function showImage(id) {
+        var obj = document.getElementById(id);
+        /*$.modal.openPhoto(obj.src,0.8);*/
+        if(obj.src != ""){
+            layer.open({
+                type: 1,
+                title: false,
+                closeBtn: 0,
+                area: ['800px', '600px'],
+                //skin: 'layui-layer-nobg', //没有背景色
+                shadeClose: true,
+                content: '<img style="width: 100%;height: auto" src="'+obj.src+'"/>'
+            });
+        }
+
+    }
+</script>
+</body>
+</html>

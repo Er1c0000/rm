@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dtsp.monitor.data.system.pub.mapper.DtTrainimgInfoMapper">
+
+    <resultMap type="DtTrainimgInfo" id="DtTrainimgInfoResult">
+        <result property="id"    column="id"    />
+        <result property="inscode"    column="inscode"    />
+        <result property="stunum"    column="stunum"    />
+        <result property="coachnum"    column="coachnum"    />
+        <result property="subjcode"    column="subjcode"    />
+        <result property="platnum"    column="platnum"    />
+        <result property="recnum"    column="recnum"    />
+        <result property="ptime"    column="ptime"    />
+        <result property="fileid"    column="fileid"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="photourl"    column="photourl"    />
+    </resultMap>
+
+    <sql id="selectDtTrainimgInfoVo">
+        select a.id, a.inscode, a.stunum, a.coachnum, a.subjcode, a.platnum, a.recnum, a.ptime, a.fileid, a.create_time,
+               a.create_by, a.update_time, a.update_by,
+               b.url as photourl
+        from dt_trainimg_info a
+        LEFT JOIN dt_file b on a.fileid = b.file_id
+    </sql>
+
+    <select id="selectDtTrainimgInfoList" parameterType="DtTrainimgInfo" resultMap="DtTrainimgInfoResult">
+        select a.id, a.inscode, a.stunum, a.coachnum, a.subjcode, a.platnum, a.recnum, a.ptime, a.fileid, a.create_time,
+        a.create_by, a.update_time, a.update_by,
+        b.url as photourl
+        from dt_trainimg_info a
+        LEFT JOIN dt_file b on a.fileid = b.file_id
+        <where>
+            <if test="inscode != null  and inscode != ''"> and a.inscode = #{inscode}</if>
+            <if test="stunum != null  and stunum != ''"> and a.stunum = #{stunum}</if>
+            <if test="coachnum != null  and coachnum != ''"> and a.coachnum = #{coachnum}</if>
+            <if test="subjcode != null  and subjcode != ''"> and a.subjcode = #{subjcode}</if>
+            <if test="platnum != null  and platnum != ''"> and a.platnum = #{platnum}</if>
+            <if test="recnum != null  and recnum != ''"> and a.recnum = #{recnum}</if>
+            <if test="ptime != null "> and a.ptime = #{ptime}</if>
+            <if test="fileid != null  and fileid != ''"> and a.fileid = #{fileid}</if>
+            <if test="starttime != null">and a.ptime <![CDATA[ >= ]]> #{starttime}</if>
+            <if test="endtime != null">and a.ptime <![CDATA[ <= ]]> #{endtime}</if>
+        </where>
+        order by a.ptime asc
+    </select>
+
+    <select id="selectDtTrainimgInfoById" parameterType="Long" resultMap="DtTrainimgInfoResult">
+    </select>
+
+    <insert id="insertDtTrainimgInfo" parameterType="DtTrainimgInfo">
+        insert into dt_trainimg_info
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="inscode != null and inscode != ''">inscode,</if>
+            <if test="stunum != null and stunum != ''">stunum,</if>
+            <if test="coachnum != null">coachnum,</if>
+            <if test="subjcode != null and subjcode != ''">subjcode,</if>
+            <if test="platnum != null and platnum != ''">platnum,</if>
+            <if test="recnum != null and recnum != ''">recnum,</if>
+            <if test="ptime != null">ptime,</if>
+            <if test="fileid != null and fileid != ''">fileid,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="updateBy != null">update_by,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="inscode != null and inscode != ''">#{inscode},</if>
+            <if test="stunum != null and stunum != ''">#{stunum},</if>
+            <if test="coachnum != null">#{coachnum},</if>
+            <if test="subjcode != null and subjcode != ''">#{subjcode},</if>
+            <if test="platnum != null and platnum != ''">#{platnum},</if>
+            <if test="recnum != null and recnum != ''">#{recnum},</if>
+            <if test="ptime != null">#{ptime},</if>
+            <if test="fileid != null and fileid != ''">#{fileid},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+        </trim>
+    </insert>
+
+    <update id="updateDtTrainimgInfo" parameterType="DtTrainimgInfo">
+        update dt_trainimg_info
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="inscode != null and inscode != ''">inscode = #{inscode},</if>
+            <if test="stunum != null and stunum != ''">stunum = #{stunum},</if>
+            <if test="coachnum != null">coachnum = #{coachnum},</if>
+            <if test="subjcode != null and subjcode != ''">subjcode = #{subjcode},</if>
+            <if test="platnum != null and platnum != ''">platnum = #{platnum},</if>
+            <if test="recnum != null and recnum != ''">recnum = #{recnum},</if>
+            <if test="ptime != null">ptime = #{ptime},</if>
+            <if test="fileid != null and fileid != ''">fileid = #{fileid},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteDtTrainimgInfoById" parameterType="Long">
+        delete from dt_trainimg_info where id = #{id}
+    </delete>
+
+    <delete id="deleteDtTrainimgInfoByIds" parameterType="String">
+        delete from dt_trainimg_info where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

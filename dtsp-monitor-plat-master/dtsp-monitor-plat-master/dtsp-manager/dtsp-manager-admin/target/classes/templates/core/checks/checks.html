@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org" xmlns:shiro="http://www.pollix.at/thymeleaf/shiro">
+<head>
+    <th:block th:include="include :: header('学时审查规则')"/>
+</head>
+<body class="gray-bg">
+<div class="container-div">
+    <div class="row">
+        <div class="col-sm-12 search-collapse">
+            <form id="formId">
+                <div class="select-list">
+                    <ul>
+                        <li>
+                            <label>配置名称：</label>
+                            <input type="text" name="configName" placeholder="请输入配置名称"/>
+                        </li>
+                        <li>
+                            <label>配置说明：</label>
+                            <input type="text" name="description" placeholder="请输入配置说明"/>
+                        </li>
+                        <li>
+                            <a class="btn btn-primary btn-rounded btn-sm" onclick="$.table.search()"><i class="fa fa-search"></i>&nbsp;搜索</a>
+                            <a class="btn btn-warning btn-rounded btn-sm" onclick="$.form.reset()"><i class="fa fa-refresh"></i>&nbsp;重置</a>
+                        </li>
+                    </ul>
+                </div>
+            </form>
+        </div>
+        <div class="col-sm-12 select-table table-striped text-nowrap">
+            <table id="bootstrap-table"></table>
+        </div>
+    </div>
+</div>
+<th:block th:include="include :: footer"/>
+<script th:inline="javascript">
+    var editFlag = [[${@permission.hasPermi('core:device:edit')}]];
+    var removeFlag = [[${@permission.hasPermi('core:device:remove')}]];
+    var statuss = [[${@dict.getType('dt_plat_config_time_checks_status')}]];
+    var checktypes = [[${@dict.getType('dt_plat_config_time_checks_checktype')}]];
+
+    var prefix = ctx + "core/checks";
+    $(function () {
+        var options = {
+            url: prefix + "/list",
+            createUrl: prefix + "/add",
+            updateUrl: prefix + "/edit/{id}",
+            modalName: "学时审查规则",
+            columns: [
+                {
+                    field: 'id',
+                    title: '序号',
+                    visible: false
+                },
+                {
+                    title: '序号',
+                    formatter: function (value, row, index) {
+                        return $.table.serialNumber(index);
+                    }
+                },
+                {
+                    field: 'configName',
+                    title: '配置名称'
+                },
+                {
+                    field: 'configValue',
+                    title: '配置参数'
+                },
+                {
+                    field: 'status',
+                    title: '状态',
+                    formatter: function(value, row, index) {
+                        //return $.table.selectDictLabel(busistatuss, value);
+                        return statusTools(row);
+                    }
+                },
+                {
+                    field: 'checkType',
+                    title: '审核类型',
+                    formatter: function(value, row, index) {
+                        return $.table.selectDictLabel(checktypes, value);
+                    }
+                },
+                {
+                    field: 'description',
+                    title: '配置说明'
+                },
+                {
+                    field: 'sort',
+                    title: '排序',
+                    visible: false
+                },
+                {
+                    field: 'createTime',
+                    title: '创建时间',
+                    visible: false
+                },
+                {
+                    field: 'createBy',
+                    title: '创建人',
+                    visible: false
+                },
+                {
+                    field: 'updateTime',
+                    title: '修改时间',
+                    visible: false
+                },
+                {
+                    field: 'updateBy',
+                    title: '修改人',
+                    visible: false
+                }
+            ]
+        };
+        $.table.init(options);
+    });
+
+    /* 教练培训状态显示 */
+    function statusTools(row) {
+        if (row.status == 2) {
+            return '<i class=\"fa fa-toggle-off text-info fa-2x\" onclick="enable(\'' + row.id + '\')"></i> ';
+        } else {
+            return '<i class=\"fa fa-toggle-on text-info fa-2x\" onclick="disable(\'' + row.id + '\')"></i> ';
+        }
+    }
+
+    /* 教练管理-停用 */
+    function disable(id) {
+        $.modal.confirm("确认要停用该规则吗？", function() {
+            $.operate.post(prefix + "/changeStatus", { "id": id, "status": 2 });
+        })
+    }
+
+    /* 教练管理-启用 */
+    function enable(id) {
+        $.modal.confirm("确认要启用该规则吗？", function() {
+            $.operate.post(prefix + "/changeStatus", { "id": id, "status": 1 });
+        })
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dtsp.monitor.data.system.pub.mapper.DtPhotoUpInitsMapper">
+    
+    <resultMap type="DtPhotoUpInits" id="DtPhotoUpInitsResult">
+        <result property="id"    column="id"    />
+        <result property="mobileNo"    column="mobile_no"    />
+        <result property="terminalNo"    column="terminal_no"    />
+        <result property="studentNo"    column="student_no"    />
+        <result property="photoNum"    column="photo_num"    />
+        <result property="upMode"    column="up_mode"    />
+        <result property="channelNo"    column="channel_no"    />
+        <result property="photoSize"    column="photo_size"    />
+        <result property="eventType"    column="event_type"    />
+        <result property="faceNum"    column="face_num"    />
+    </resultMap>
+
+    <sql id="selectDtPhotoUpInitsVo">
+        select id, mobile_no, terminal_no, student_no, photo_num, up_mode, channel_no, photo_size, event_type, face_num from dt_photo_up_inits
+    </sql>
+
+    <select id="selectDtPhotoUpInitsList" parameterType="DtPhotoUpInits" resultMap="DtPhotoUpInitsResult">
+        <include refid="selectDtPhotoUpInitsVo"/>
+        <where>  
+            <if test="mobileNo != null  and mobileNo != ''"> and mobile_no = #{mobileNo}</if>
+            <if test="terminalNo != null  and terminalNo != ''"> and terminal_no = #{terminalNo}</if>
+            <if test="studentNo != null  and studentNo != ''"> and student_no = #{studentNo}</if>
+            <if test="photoNum != null  and photoNum != ''"> and photo_num = #{photoNum}</if>
+            <if test="upMode != null  and upMode != ''"> and up_mode = #{upMode}</if>
+            <if test="channelNo != null  and channelNo != ''"> and channel_no = #{channelNo}</if>
+            <if test="photoSize != null  and photoSize != ''"> and photo_size = #{photoSize}</if>
+            <if test="eventType != null  and eventType != ''"> and event_type = #{eventType}</if>
+            <if test="faceNum != null  and faceNum != ''"> and face_num = #{faceNum}</if>
+        </where>
+    </select>
+    
+    <select id="selectDtPhotoUpInitsById" parameterType="Long" resultMap="DtPhotoUpInitsResult">
+    </select>
+        
+    <insert id="insertDtPhotoUpInits" parameterType="DtPhotoUpInits">
+        insert into dt_photo_up_inits
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="mobileNo != null">mobile_no,</if>
+            <if test="terminalNo != null">terminal_no,</if>
+            <if test="studentNo != null">student_no,</if>
+            <if test="photoNum != null">photo_num,</if>
+            <if test="upMode != null">up_mode,</if>
+            <if test="channelNo != null">channel_no,</if>
+            <if test="photoSize != null">photo_size,</if>
+            <if test="eventType != null">event_type,</if>
+            <if test="faceNum != null">face_num,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="mobileNo != null">#{mobileNo},</if>
+            <if test="terminalNo != null">#{terminalNo},</if>
+            <if test="studentNo != null">#{studentNo},</if>
+            <if test="photoNum != null">#{photoNum},</if>
+            <if test="upMode != null">#{upMode},</if>
+            <if test="channelNo != null">#{channelNo},</if>
+            <if test="photoSize != null">#{photoSize},</if>
+            <if test="eventType != null">#{eventType},</if>
+            <if test="faceNum != null">#{faceNum},</if>
+         </trim>
+    </insert>
+
+    <update id="updateDtPhotoUpInits" parameterType="DtPhotoUpInits">
+        update dt_photo_up_inits
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="mobileNo != null">mobile_no = #{mobileNo},</if>
+            <if test="terminalNo != null">terminal_no = #{terminalNo},</if>
+            <if test="studentNo != null">student_no = #{studentNo},</if>
+            <if test="photoNum != null">photo_num = #{photoNum},</if>
+            <if test="upMode != null">up_mode = #{upMode},</if>
+            <if test="channelNo != null">channel_no = #{channelNo},</if>
+            <if test="photoSize != null">photo_size = #{photoSize},</if>
+            <if test="eventType != null">event_type = #{eventType},</if>
+            <if test="faceNum != null">face_num = #{faceNum},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteDtPhotoUpInitsById" parameterType="Long">
+        delete from dt_photo_up_inits where id = #{id}
+    </delete>
+
+    <delete id="deleteDtPhotoUpInitsByIds" parameterType="String">
+        delete from dt_photo_up_inits where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

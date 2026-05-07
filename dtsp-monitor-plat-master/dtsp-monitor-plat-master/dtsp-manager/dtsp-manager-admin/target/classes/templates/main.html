@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!--<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">-->
+    <!--360浏览器优先以webkit内核解析-->
+    <title>介绍</title>
+    <link rel="shortcut icon" href="favicon.ico">
+    <link href="../static/css/bootstrap.min.css" th:href="@{/css/bootstrap.min.css}" rel="stylesheet"/>
+    <link href="../static/css/font-awesome.min.css" th:href="@{/css/font-awesome.min.css}" rel="stylesheet"/>
+    <link href="../static/css/style.min.css" th:href="@{/css/style.min.css}" rel="stylesheet"/>
+</head>
+<style>
+    body {
+        font-family: '微软雅黑';
+    }
+    body{
+        padding: 0;
+        border-style: none;
+        background-color: #f2f2f2;
+    }
+
+    .info-box{
+        padding: 10px 0;
+        margin-bottom: 10px;
+        border-radius: 5px;
+        box-shadow: 3px 3px 3px #ccc;
+    }
+    .info-box-content{
+        padding: 0 10px;
+        box-sizing: border-box;
+        cursor: pointer;
+        overflow: hidden;
+    }
+    .info-box-content.box-solid{
+        border-right: 1px solid #ccc;
+    }
+    .info-box-text, .info-box-number{
+        display: block;
+        text-align: center;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis
+    }
+    .info-box-text img{
+        vertical-align: top;
+    }
+
+    .data-num{
+        font-size: 50px;
+        line-height: 50px;
+        /*margin-left: 10px;*/
+        font-weight: bold;
+    }
+    .col-lg-1, .col-lg-10, .col-lg-11, .col-lg-12, .col-lg-2, .col-lg-3, .col-lg-4, .col-lg-5, .col-lg-6, .col-lg-7, .col-lg-8, .col-lg-9, .col-md-1, .col-md-10, .col-md-11, .col-md-12, .col-md-2, .col-md-3, .col-md-4, .col-md-5, .col-md-6, .col-md-7, .col-md-8, .col-md-9, .col-sm-1, .col-sm-10, .col-sm-11, .col-sm-12, .col-sm-2, .col-sm-3, .col-sm-4, .col-sm-5, .col-sm-6, .col-sm-7, .col-sm-8, .col-sm-9, .col-xs-1, .col-xs-10, .col-xs-11, .col-xs-12, .col-xs-2, .col-xs-3, .col-xs-4, .col-xs-5, .col-xs-6, .col-xs-7, .col-xs-8, .col-xs-9{
+        padding-left: 5px;
+        padding-right: 5px;
+    }
+    .row{
+        padding-right: 0px;
+        padding-left: 0px;
+    }
+    .box-bgcolor{
+        background-color: #fff;
+    }
+    .box-bgcolor-blue{
+        background-color: #4da1f0;
+    }
+    .box-bgcolor-gree{
+        background-color: #69b69d;
+    }
+    .box-bgcolor-orange{
+        background-color: #e5864a;
+    }
+
+    .box-bgcolor-blue span, .box-bgcolor-gree span, .box-bgcolor-orange span{
+        color: #fff;
+    }
+
+    .box-bgcolor-blue .info-box-content, .box-bgcolor-gree .info-box-content, .box-bgcolor-orange .info-box-content{
+        padding: 0 20px;
+    }
+    .box-bgcolor-blue .topspan, .box-bgcolor-gree .topspan, .box-bgcolor-orange .topspan{
+        float: left;
+        width: 60%;
+    }
+    .box-bgcolor-blue img, .box-bgcolor-gree img, .box-bgcolor-orange img{
+        float: right;
+    }
+
+    .box-bgcolor-green{
+        background-color: #2e6da4;
+    }
+
+    .box-bgcolor-blue span, .box-bgcolor-gree span, .box-bgcolor-green span{
+        color: #fff;
+    }
+
+    .box-bgcolor-blue .info-box-content, .box-bgcolor-gree .info-box-content, .box-bgcolor-green .info-box-content{
+        padding: 0 20px;
+    }
+    .box-bgcolor-blue .topspan, .box-bgcolor-gree .topspan, .box-bgcolor-green .topspan{
+        float: left;
+        width: 60%;
+    }
+    .box-bgcolor-blue img, .box-bgcolor-gree img, .box-bgcolor-green img{
+        float: right;
+    }
+
+    .box-bgcolor img{
+        float: left;
+        margin-top: 5px;
+    }
+    .box-bgcolor .leftspan{
+        float: right;
+        width: 65%;
+    }
+    .box-bgcolor .leftspan .data-num{
+        font-size: 32px;
+        line-height: 32px;
+    }
+    .box-bgcolor .leftspan .info-box-number{
+        color: #6f7b91;
+    }
+    .title1 {
+        line-height: 40px;
+        /* background: #fafafa; */
+        font-size: 18px;
+        margin-bottom: 0;
+    }
+    .rows {
+        overflow: hidden;
+        margin-right: 10px;
+        margin-bottom: 0px;
+    }
+    .count{
+        width: 100%;background-color: #fff;
+    }
+    .count a{
+        width: 50%;text-align: center;padding: 10px 0;float: left;color: #333;text-decoration: none;white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis
+    }
+    .count a span{
+        color: #f44636;
+    }
+    .clearfix {
+        *zoom: 1;
+    }
+
+    .clearfix:after {
+        content: "";
+        clear: both;
+        display: block;
+        height: 0;
+        font-size: 0;
+        visibility: hidden;
+    }
+    .title1 span {
+        color: #C2C2C2;
+        font-size: 12px;
+    }
+    .layui-table tbody tr{
+        cursor: pointer;
+    }
+    .layui-table tbody tr:hover{
+        background-color: #dfdfdf;
+    }
+    .layui-table tbody tr:nth-child(7) td{
+        cursor: auto;
+    }
+    .layui-table tbody tr:nth-child(8) td{
+        cursor: auto;
+    }
+    .layui-table thead tr th, .layui-table tbody tr td{
+        text-align: center;
+        font-size: 12px;
+        padding: 19px 5px;
+    }
+    .layui-table tbody tr td:first-child{
+        text-align: left;
+    }
+    .table-height td{
+        line-height: 21px;
+    }
+    .layui-table thead tr th{
+        font-weight: normal;
+        color: #6f7b91;
+    }
+    .col-xs-1, .col-sm-1, .col-md-1, .col-lg-1, .col-xs-2, .col-sm-2, .col-md-2, .col-lg-2, .col-xs-3, .col-sm-3, .col-md-3, .col-lg-3, .col-xs-4, .col-sm-4, .col-md-4, .col-lg-4, .col-xs-5, .col-sm-5, .col-md-5, .col-lg-5, .col-xs-6, .col-sm-6, .col-md-6, .col-lg-6, .col-xs-7, .col-sm-7, .col-md-7, .col-lg-7, .col-xs-8, .col-sm-8, .col-md-8, .col-lg-8, .col-xs-9, .col-sm-9, .col-md-9, .col-lg-9, .col-xs-10, .col-sm-10, .col-md-10, .col-lg-10, .col-xs-11, .col-sm-11, .col-md-11, .col-lg-11, .col-xs-12, .col-sm-12, .col-md-12, .col-lg-12{
+        padding-right: 3px;
+        padding-left: 8px;
+    }
+    .widget-header{
+        background-color: #fafafa;
+        padding: 0 15px;
+    }
+    .box-shadows{
+        box-shadow: 3px 3px 3px #ccc;
+    }
+    .widget-caption.provinceRank{
+        line-height: 40px;color: #333;
+    }
+    .spanUnit {
+        float: right;
+        display: inline-block;
+        font-size: 12px;
+        margin-right: 5px;
+        color: #999;
+    }
+    .tables p {
+        text-align: center;
+        line-height: 40px;
+        font-size: 16px;
+        width: 100%;
+        margin-bottom: 0;
+        letter-spacing: 2px;
+    }
+    .pm-cls{
+        padding: 12px 0px 0px 0px;
+    }
+    .element-table{
+        overflow-y:auto;
+        scrollbar-width: none;
+    }
+    .element-table::-webkit-scrollbar {
+        display: none;
+    }
+
+</style>
+<body class="gray-bg">
+
+<!--<img th:src="@{/img/main3/bg.png}"  class="main-bg" />-->
+<div class="wrapper">
+    <div class="rows-1" style="margin-bottom: 4px;">
+        <div class="con-left" style="width: 100%">
+            <p class="title1">实时数据
+                <img th:src="@{/img/main3/time.png}">
+                <span id="sp1">2024/8/8 13:52:28</span>
+            </p>
+            <div class="col-sm-12">
+                <div class="col-md-3 col-sm-3 col-xs-3" style="cursor:pointer;margin-left:-17px" onclick="getschStatusinfo()">
+                    <div class="info-box box-bgcolor-blue">
+                        <div class="info-box-content">
+                            <div class="topspan">
+                                <span class="info-box-text"><span id="s1" class="data-num">[[${realData.schoolCnt}]]</span></span>
+                                <span class="info-box-number">驾培机构总数（所）</span>
+                            </div>
+                            <img class="topimg" th:src="@{/img/main3/company.png}">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-3 col-xs-3" style="cursor:pointer;margin-left:5px" onclick="getschinfo()">
+                    <div class="info-box box-bgcolor-green">
+                        <div class="info-box-content">
+                            <div class="topspan">
+                                <span class="info-box-text"><span id="ss4" class="data-num">[[${realData.regionCnt}]]</span></span>
+                                <span class="info-box-number">教学区域总数（个）</span>
+                            </div>
+                            <img class="topimg" th:src="@{/img/main3/car.png}">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-3 col-xs-3" style="cursor:pointer;margin-left:5px" onclick="getschinfo()">
+                    <div class="info-box box-bgcolor-gree">
+                        <div class="info-box-content">
+                            <div class="topspan">
+                                <span class="info-box-text"><span id="s2" class="data-num">[[${realData.coachCnt}]]</span></span>
+                                <span class="info-box-number">教练员总数（人）</span>
+                            </div>
+                            <img class="topimg" th:src="@{/img/main3/coach.png}">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-3 col-xs-3" style="cursor:pointer;;margin-left:5px" onclick="getschinfo()">
+                    <div class="info-box box-bgcolor-orange">
+                        <div class="info-box-content">
+                            <div class="topspan">
+                                <span class="info-box-text"><span id="s3" class="data-num">[[${realData.carCnt}]]</span></span>
+                                <span class="info-box-number">教练车总数（台）</span>
+                            </div>
+                            <img class="topimg" th:src="@{/img/main3/car.png}">
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <div class="col-md-8 col-sm-8 col-pad-left">
+                <div class="col-md-4 col-sm-4 col-xs-4" style="cursor:default;margin-left: -17px;" onclick="getdaystuInfo()">
+                    <div class="info-box box-bgcolor">
+                        <div class="info-box-content">
+                            <img th:src="@{/img/main3/add.png}">
+                            <div class="leftspan">
+                                <span class="info-box-number">今日新增学员数(人)</span>
+                                <span class="info-box-text"><span id="s4" class="data-num">[[${realData.stuDayInc}]]</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-4 col-xs-4" style="cursor:default;">
+                    <div class="info-box box-bgcolor">
+                        <div class="info-box-content" onclick="getMonthstuInfo()">
+                            <img th:src="@{/img/main3/add.png}">
+                            <div class="leftspan">
+                                <span class="info-box-number">本月新增学员数(人)</span>
+                                <span class="info-box-text"><span id="s5" class="data-num">[[${realData.stuMonthInc}]]</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-4 col-xs-4" style="cursor:default;padding-right: 0px;">
+                    <div class="info-box box-bgcolor">
+                        <div class="info-box-content" onclick="getYearstuInfo()">
+                            <img th:src="@{/img/main3/add.png}">
+                            <div class="leftspan">
+                                <span class="info-box-number">本年新增学员数(人)</span>
+                                <span class="info-box-text"><span id="s6" class="data-num">[[${realData.stuYearInc}]]</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-8 col-sm-8 col-pad-left" style="cursor:default;margin-left: -17px;">
+                <div class="col-md-4 col-sm-4 col-xs-4">
+                    <div class="info-box box-bgcolor">
+                        <div class="info-box-content" onclick="getdayGraduationInfo()">
+                            <img th:src="@{/img/main3/user.png}">
+                            <div class="leftspan">
+                                <span class="info-box-number">今日结业学员数(人)</span>
+                                <span class="info-box-text"><span id="s7" class="data-num">[[${realData.stuDayGra}]]</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-4 col-xs-4" style="cursor:default;">
+                    <div class="info-box box-bgcolor">
+                        <div class="info-box-content" onclick="getMonthGraduationInfo()">
+                            <img th:src="@{/img/main3/user.png}">
+                            <div class="leftspan">
+                                <span class="info-box-number">本月结业学员数(人)</span>
+                                <span class="info-box-text"><span id="s8" class="data-num">[[${realData.stuMonthGra}]]</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-4 col-xs-4" style="cursor:default;padding-right: 0px;">
+                    <div class="info-box box-bgcolor">
+                        <div class="info-box-content" onclick="getYearGraduationInfo()">
+                            <img th:src="@{/img/main3/user.png}">
+                            <div class="leftspan">
+                                <span class="info-box-number">本年结业学员数(人)</span>
+                                <span class="info-box-text"><span id="s9" class="data-num">[[${realData.stuYearGra}]]</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="rows" style="width: 66%;box-shadow: 3px -2px 3px #ccc;">
+                <p class="title1">动态比值
+                    <img th:src="@{/img/main3/time.png}">
+                    <span id="sp2">2024/8/8 13:52:28</span>
+                </p>
+                <div class="col-sm-12" style="padding: 0;border-style:none;">
+                    <div id="main" style="width: 50%;height:185px;float: left;"></div>
+                    <div id="main2" style="width: 50%;height:185px;float: left;"></div>
+                    <div class="count clearfix">
+                        <a href="#">教练车在线数量：<span id="carOnlineCnt">3247</span></a>
+                        <a href="#">教练车实时培训数量：<span id="pxOnlineCnt">749</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="con-left" style="width: 31%;position: absolute;right: 31px;top: 134px;">
+            <p class="title1">待办事项
+                <img th:src="@{/img/main3/time.png}">
+                <span id="sp3">2024/8/8 16:23:34</span>
+            </p>
+            <div class="element-table" style="box-shadow: 1px 1px 1px #ccc;height:403px;">
+                <table id="home113" class="layui-table table-height" lay-skin="nob"
+                       style="overflow: scroll;width: 99%;padding: 0;border-style: none;margin: 0;background-color: #fff;">
+                    <colgroup>
+                    </colgroup>
+                    <thead>
+                    <tr style="background: #fff;">
+                        <th>事项名称</th>
+                        <th>待审核项</th>
+                        <th>今日已审核项</th>
+                       <!-- <th>今日解除备案项</th>-->
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr id="sch">
+                        <td >1.驾培机构信息审核</td>
+                        <td>[[${checkTotal.schoolUnCheck}]]</td>
+                        <td>[[${checkTotal.schoolCheck}]]</td>
+                       <!-- <td>0</td>-->
+                    </tr>
+                    <tr id="qy">
+                        <td>2.教学区域信息审核</td>
+                        <td>[[${checkTotal.regionsUnCheck}]]</td>
+                        <td>[[${checkTotal.regionsCheck}]]</td>
+                       <!-- <td>0</td>-->
+                    </tr>
+                    <tr id="coa">
+                        <td id="coacheck">3.教练员信息审核</td>
+                        <td>[[${checkTotal.coachUnCheck}]]</td>
+                        <td>[[${checkTotal.coachCheck}]]</td>
+                       <!-- <td>0</td>-->
+                    </tr>
+                    <tr id="exa">
+                        <td id="exacheck">4.考核员信息审核</td>
+                        <td>[[${checkTotal.examineUnCheck}]]</td>
+                        <td>[[${checkTotal.examineCheck}]]</td>
+                        <!--<td>0</td>-->
+                    </tr>
+                    <tr id="sec">
+                        <td id="seccheck">5.安全员信息审核</td>
+                        <td>[[${checkTotal.securityUnCheck}]]</td>
+                        <td>[[${checkTotal.securityCheck}]]</td>
+                        <!--<td>0</td>-->
+                    </tr>
+                    <tr id="car">
+                        <td id="carcheck">6.教练车信息审核</td>
+                        <td>[[${checkTotal.carUnCheck}]]</td>
+                        <td>[[${checkTotal.carCheck}]]</td>
+                       <!-- <td>0</td>-->
+                    </tr>
+                    <!--<tr id="assgin">
+                        <td id="assgincheck">7.计时终端绑定关系</td>
+                        <td>0</td>
+                        <td>0</td>
+                        <td>0</td>
+                    </tr>
+                    <tr id="period">
+                        <td>8.电子教学日志申诉</td>
+                        <td>0</td>
+                        <td>0</td>
+                        <td>0</td>
+                    </tr>
+                    <tr id="record">
+                        <td id="recordcheck">9.学员阶段学时审核</td>
+                        <td>0</td>
+                        <td>0</td>
+                        <td>0</td>
+                    </tr>-->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="rows-1" id="numRankingDiv" style="margin-right: 10px;margin-bottom: 5px;box-shadow: 3px -2px 3px #ccc;">
+        <div class="col-sm-12 pm-cls">
+            <div class="col-lg-3 col-md-3 col-sm-3" style="padding-left: 0px;">
+                <div class="box-shadows">
+                    <div class="widget-header">
+                        <img th:src="@{/img/main3/tower1.png}" alt=""/>
+                        <span class="widget-caption provinceRank">
+                             驾培机构数量统计排名<div class="spanUnit" style="color: #4da1f0;">单位:所</div>
+                        </span>
+                    </div>
+                    <div class="provinceCls">
+                        <div id="provinceStudent_a" class="echart-barheight"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-3 col-sm-3" style="padding-right: 0px;padding-left: 19px;">
+                <div class="box-shadows">
+                    <div class="widget-header">
+                        <img th:src="@{/img/main3/car2.png}" alt="" />
+                        <span class="widget-caption provinceRank">
+                            教学区域数量统计排名<div class="spanUnit" style="color: #69b69d;">单位:个</div>
+                        </span>
+                    </div>
+                    <div class="provinceCls">
+                        <div id="provinceStudent_d" class="echart-barheight"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-3 col-sm-3">
+                <div class="box-shadows">
+                    <div class="widget-header">
+                        <img th:src="@{/img/main3/people1.png}" alt=""/>
+                        <span class="widget-caption provinceRank">
+                            教练员数量统计排名<div class="spanUnit" style="color: #e5864a;">单位:人</div>
+                        </span>
+                    </div>
+                    <div class="provinceCls">
+                        <div id="provinceStudent_b" class="echart-barheight"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-3 col-sm-3" style="padding-right: 0px;padding-left: 19px;">
+                <div class="box-shadows">
+                    <div class="widget-header">
+                        <img th:src="@{/img/main3/car2.png}" alt="" />
+                        <span class="widget-caption provinceRank">
+                            教练车数量统计排名<div class="spanUnit" style="color: #69b69d;">单位:辆</div>
+                        </span>
+                    </div>
+                    <div class="provinceCls">
+                        <div id="provinceStudent_c" class="echart-barheight"></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <div class="rows-1 rows-2s" id="stuStaticsDiv" style="margin-right: 10px;box-shadow: 3px -2px 3px #ccc;">
+        <p class="title1">学员统计
+            <img th:src="@{/img/main3/time.png}">
+            <span id="sp4">2024/8/8 16:38:20</span>
+        </p>
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="tables">
+                    <p>本年度辖区学员综合信息统计分布</p>
+                    <table class="table table-striped table-bordered" lay-size="sm" style="margin-top: 0;margin-bottom: 15px;width: 99%;">
+                        <colgroup>
+                        </colgroup>
+                        <thead class="tbody-style">
+                        <tr style="background: #fff;">
+                            <th style="border-top: 3px solid #bfcbdd;">序号</th>
+                            <th style="border-top: 3px solid #bfcbdd;">区域</th>
+                            <th style="border-top: 3px solid #bfcbdd;">报名数</th>
+                            <th style="border-top: 3px solid #bfcbdd;">结业数</th>
+                            <th style="border-top: 3px solid #ade2d0;">阶段一在培学员数</th>
+                            <th style="border-top: 3px solid #f7d39b;">阶段二/三在培学员数</th>
+                            <th style="border-top: 3px solid #f1a3a1;">阶段四在培学员数</th>
+                        </tr>
+                        </thead>
+                        <tbody class="tbody-style">
+                        <tr th:each="student, studentStat : ${calStudentVos}">
+                            <td th:text="${studentStat.index+1}"></td>
+                            <td th:text="${student.districtName}"></td>
+                            <td th:text="${student.cnt}"></td>
+                            <td th:text="${student.graCnt}"></td>
+                            <td th:text="${student.sub1Cnt}"></td>
+                            <td th:text="${student.sub23Cnt}"></td>
+                            <td th:text="${student.sub4Cnt}"></td>
+                        </tr>
+                        <tr>
+                            <td colspan="2" style="color: #333;">合计</td>
+                            <td>[[${calStudentVosTotal.cnt}]]</td>
+                            <td>[[${calStudentVosTotal.graCnt}]]</td>
+                            <td>[[${calStudentVosTotal.sub1Cnt}]]</td>
+                            <td>[[${calStudentVosTotal.sub23Cnt}]]</td>
+                            <td>[[${calStudentVosTotal.sub4Cnt}]]</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script th:src="@{/js/jquery.min.js}"></script>
+<script th:src="@{/js/bootstrap.min.js}"></script>
+<script th:src="@{/ajax/libs/layer/layer.min.js}"></script>
+<script src="../static/ateam/js/ateam-ui.js" th:src="@{/ateam/js/ateam-ui.js?v=4.7.5}"></script>
+<script src="../static/ateam/js/common.js" th:src="@{/ateam/js/common.js?v=4.7.5}"></script>
+<script src="../static/ajax/libs/report/echarts/echarts.js" th:src="@{/ajax/libs/report/echarts/echarts.js?v=1.0.0}"></script>
+<script th:inline="javascript">
+    // 基于准备好的dom，初始化echarts实例
+    var myChart = echarts.init(document.getElementById('main'));
+    // 指定图表的配置项和数据
+    var option1 = {
+        backgroundColor: '#fff',
+        title: {
+            text: '教练车在线率', //标题文本内容
+            left: '5%',
+            top: '7%',
+            textStyle:{
+                color: '#fff',
+                fontStyle: 'normal',
+                fontWeight: 'normal',
+                fontSize: 13
+            },
+            backgroundColor: '#21c392',
+            borderWidth: 2,
+            borderColor: '#21c392'
+        },
+
+        tooltip: { //弹窗组件
+            formatter: "{a} <br/>{b} : {c}%"
+        },
+        series: [{
+            title:{
+                show : true,
+                textStyle: {
+                    color: '#333',
+                    fontSize : 13
+                }
+            },
+            pointer:{
+                length : '78%',
+                width : 6,
+                color : 'auto'
+            },
+            name: '教练车在线率',
+            type: 'gauge',
+            detail: {
+                formatter: '{value}%',
+                textStyle: {
+                    fontSize : 18
+                }
+            },
+            radius: '95%',
+            center: ['45%', '75%'],
+            startAngle: 180,//起始角度
+            endAngle: 0,//结束角度
+            splitNumber: 10,
+            axisLabel: {
+                boolean: true
+            },
+            axisLine: { //仪表盘轴线样式
+                lineStyle: {
+                    color: [
+                        [0.1, '#f44636'],
+                        [0.2, '#f75736'],
+                        [0.3, '#f97236'],
+                        [0.4, '#f98336'],
+                        [0.5, '#f9af37'],
+                        [0.6, '#f9d33b'],
+                        [0.7, '#c9e154'],
+                        [0.8, '#99de66'],
+                        [0.9, '#6ed576'],
+                        [1, '#48cc84']
+                    ],
+                    width: 15,
+                    shadowColor : '#fff', //默认透明
+                    shadowBlur: 10
+                }
+            },
+            splitLine: { //分割线样式
+                length: 20
+            },
+
+            data: [{value: 45, name: '在线率'}]
+        }]
+    };
+
+    // 使用刚指定的配置项和数据显示图表。
+    myChart.setOption(option1);
+    // 基于准备好的dom，初始化echarts实例
+    var myChart2 = echarts.init(document.getElementById('main2'));
+
+    // 指定图表的配置项和数据
+    var option2 = {
+        backgroundColor: '#fff',
+        title: {
+            text: '教练车实时培训率', //标题文本内容
+            left: '5%',
+            top: '7%',
+            textStyle:{
+                color: '#fff',
+                fontStyle: 'normal',
+                fontWeight: 'normal',
+                fontSize: '13px'
+            },
+            backgroundColor: '#21c392',
+            borderWidth: 2,
+            borderColor: '#21c392'
+        },
+        tooltip: { //弹窗组件
+            formatter: "{a} <br/>{b} : {c}%"
+        },
+        series: [{
+            title:{
+                show : true,
+                textStyle: {
+                    color: '#333',
+                    fontSize : 13
+                }
+            },
+            pointer:{
+                length : '78%',
+                width : 6,
+                color : 'auto'
+            },
+            name: '教练车实时培训率',
+            type: 'gauge',
+            detail: {
+                formatter: '{value}%',
+                textStyle: {
+                    fontSize : 18
+                }
+            },
+            radius: '95%',
+            center: ['45%', '75%'],
+            startAngle: 180,//起始角度
+            endAngle: 0,//结束角度
+            splitNumber: 10,
+            axisLabel: {
+                boolean: true
+            },
+            axisLine: { //仪表盘轴线样式
+                lineStyle: {
+                    color: [
+                        [0.1, '#f44636'],
+                        [0.2, '#f75736'],
+                        [0.3, '#f97236'],
+                        [0.4, '#f98336'],
+                        [0.5, '#f9af37'],
+                        [0.6, '#f9d33b'],
+                        [0.7, '#c9e154'],
+                        [0.8, '#99de66'],
+                        [0.9, '#6ed576'],
+                        [1, '#48cc84']
+                    ],
+                    width: 15,
+                    shadowColor : '#fff', //默认透明
+                    shadowBlur: 10
+                }
+            },
+            splitLine: { //分割线样式
+                length: 20
+            },
+            data: [{value: 45, name: '培训率'}]
+        }]
+
+    };
+    // 使用刚指定的配置项和数据显示图表。
+    myChart2.setOption(option2);
+
+    $(function(){
+        init();
+        jpjgsltj();//机构数量统计
+        jlsltj();//教练数量统计
+        jlcsltj();//教练车数量统计
+        jxqysltj();//教学区域统计
+    })
+
+    var barheight=42;
+    var schoolCnt = [[${schoolCnt}]];
+    var carCnt = [[${carCnt}]];
+    var coachCnt = [[${coachCnt}]];
+    var regionCnt = [[${regionCnt}]];
+
+    var carOnlineCnt = [[${carOnlineCnt}]];
+    var pxCarOnlineCnt = [[${pxCarOnlineCnt}]];
+
+    var lengthArray = [schoolCnt.length,carCnt.length,coachCnt.length];
+    var maxLeg = Math.max(...lengthArray);
+
+     //var count=barheight * 2;
+     var div_height=barheight * maxLeg;
+     $(".echart-barheight").attr("style","height:"+div_height+"px");
+     $(".provinceCls").attr("style","height:"+div_height+"px");
+
+
+    function init () {
+        var total = [[${realData.carCnt}]];
+        option1.series[0].data[0].value = Percentage(carOnlineCnt, total);
+        option2.series[0].data[0].value = Percentage(pxCarOnlineCnt, total);
+        myChart.setOption(option1, true);
+        myChart2.setOption(option2, true);
+
+        $('#carOnlineCnt').html(carOnlineCnt);
+        $('#pxOnlineCnt').html(pxCarOnlineCnt);
+    }
+
+
+    function Percentage(number1, number2) {
+        return (Math.round(number1/number2 * 10000) / 100.00);
+    }
+
+    function jpjgsltj(){
+        var city = [];
+        var total = [];
+        $.each(schoolCnt,function(i,v){
+            city.push(v.districtName);
+            total.push(v.cnt);
+        });
+
+        var option = {
+            //color: ['#3398DB'],
+            backgroundColor: '#fff',
+            tooltip: {
+                trigger: 'axis',
+                axisPointer: { // 坐标轴指示器，坐标轴触发有效
+                    type: 'shadow' // 默认为直线，可选为：'line' | 'shadow'
+                }
+            },
+            grid: {
+                top: '0%',
+                left: '1%',
+                right: '6%',
+                bottom: '-1%',
+                containLabel: true
+            },
+            yAxis: [{
+                type: 'category',
+                axisLabel: {
+                    show: true, //y轴是否去除轴线
+                    textStyle: {
+                        color: '#999999'
+                    }
+                },
+                axisLine: {
+                    show: false
+                },
+                splitLine: { // 控制网格线是否显示
+                    show: false
+                },
+                axisTick: { // 去除y轴上的刻度线
+                    show: false
+                },
+                data:city,
+                axisTick: {
+                    alignWithLabel: true,
+                }
+            }],
+            xAxis: [{
+                type: 'value',
+                axisLabel: {
+                    show: true,
+                    textStyle: {
+                        color: '#999999'
+                    }
+                },
+                show: false,
+            }],
+            /*	backgroundColor: '#ffffff',*/
+            series: [{
+                type: 'bar',
+                itemStyle: {
+                    normal: {
+                        color: '#f1f1f1'
+                    }
+                },
+                silent: false,
+                barWidth: 6,
+                barGap: '-100%', // Make series be overlap
+            },{
+                name: '',
+                type: 'bar',
+                data: total,
+                barWidth: 15, //柱状图宽度
+                label: {
+                    normal: {
+                        show: true,
+                        position: 'right',
+                        textStyle: {
+                            color: '#0195ff' //color of value
+                        }
+                    }
+                },
+                itemStyle: {
+                    normal: {
+                        color: new echarts.graphic.LinearGradient(0, 0, 1, 0, [{
+                            offset: 0,
+                            color: 'rgba(47, 144,200, 1) ' // 0% 处的颜色
+                        }, {
+                            offset: 1,
+                            color: 'rgba(87, 252,253, 1)' // 100% 处的颜色
+                        }], false)
+                    }
+                }
+            }]
+        };
+        var provinceStudentChart = echarts.init(document.getElementById('provinceStudent_a'));
+        provinceStudentChart.setOption(option);
+    }
+    function jlsltj(){
+        //var count=barheight * 2;
+        //$(".echart-barheight").attr("style","height:"+count+"px");
+        var city = [];
+        var total = [];
+        $.each(coachCnt,function(i,v){
+            city.push(v.districtName);
+            total.push(v.cnt);
+        });
+        var option = {
+            //color: ['#3398DB'],
+            backgroundColor: '#fff',
+            tooltip: {
+                trigger: 'axis',
+                axisPointer: { // 坐标轴指示器，坐标轴触发有效
+                    type: 'shadow' // 默认为直线，可选为：'line' | 'shadow'
+                }
+            },
+            grid: {
+                top: '0%',
+                left: '1%',
+                right: '6%',
+                bottom: '-1%',
+                containLabel: true
+            },
+            yAxis: [{
+                type: 'category',
+                axisLabel: {
+                    show: true, //y轴是否去除轴线
+                    textStyle: {
+                        color: '#999999'
+                    }
+                },
+                axisLine: {
+                    show: false
+                },
+                splitLine: { // 控制网格线是否显示
+                    show: false
+                },
+                axisTick: { // 去除y轴上的刻度线
+                    show: false
+                },
+                data:city,
+                axisTick: {
+                    alignWithLabel: true,
+                }
+            }],
+            xAxis: [{
+                type: 'value',
+                axisLabel: {
+                    show: true,
+                    textStyle: {
+                        color: '#999999'
+                    }
+                },
+                show: false,
+            }],
+            /*	backgroundColor: '#ffffff',*/
+            series: [{
+                type: 'bar',
+                itemStyle: {
+                    normal: {
+                        color: '#f1f1f1'
+                    }
+                },
+                silent: false,
+                barWidth: 6,
+                barGap: '-100%', // Make series be overlap
+                //			data: [10,10,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100]
+            },{
+                name: '',
+                type: 'bar',
+                data: total,
+                barWidth: 15, //柱状图宽度
+                label: {
+                    normal: {
+                        show: true,
+                        position: 'right',
+                        textStyle: {
+                            color: '#fbbd46' //color of value
+                        }
+                    }
+                },
+                itemStyle: {
+                    normal: {
+                        color: new echarts.graphic.LinearGradient(0, 0, 1, 0, [{
+                            offset: 0,
+                            color: 'rgba(165,88,6, 1) ' // 0% 处的颜色
+                        }, {
+                            offset: 1,
+                            color: 'rgba(248, 152,10, 1)' // 100% 处的颜色
+                        }], false)
+                    }
+                }
+            }]
+        };
+        var provinceStudentChart = echarts.init(document.getElementById('provinceStudent_b'));
+        provinceStudentChart.setOption(option);
+    }
+    function jlcsltj(){
+        //var count=barheight * 2;
+        //$(".echart-barheight").attr("style","height:"+count+"px");
+        var city = [];
+        var total = [];
+        $.each(carCnt,function(i,v){
+            city.push(v.districtName);
+            total.push(v.cnt);
+        });
+        var option = {
+            //color: ['#3398DB'],
+            backgroundColor: '#fff',
+            tooltip: {
+                trigger: 'axis',
+                axisPointer: { // 坐标轴指示器，坐标轴触发有效
+                    type: 'shadow' // 默认为直线，可选为：'line' | 'shadow'
+                }
+            },
+            grid: {
+                top: '0%',
+                left: '1%',
+                right: '6%',
+                bottom: '-1%',
+                containLabel: true
+            },
+            yAxis: [{
+                type: 'category',
+                axisLabel: {
+                    show: true, //y轴是否去除轴线
+                    textStyle: {
+                        color: '#999999'
+                    }
+                },
+                axisLine: {
+                    show: false
+                },
+                splitLine: { // 控制网格线是否显示
+                    show: false
+                },
+                axisTick: { // 去除y轴上的刻度线
+                    show: false
+                },
+                data:city,
+                axisTick: {
+                    alignWithLabel: true,
+                }
+            }],
+            xAxis: [{
+                type: 'value',
+                axisLabel: {
+                    show: true,
+                    textStyle: {
+                        color: '#999999'
+                    }
+                },
+                show: false,
+            }],
+            /*	backgroundColor: '#ffffff',*/
+            series: [{
+                type: 'bar',
+                itemStyle: {
+                    normal: {
+                        color: '#f1f1f1'
+                    }
+                },
+                silent: false,
+                barWidth: 6,
+                barGap: '-100%', // Make series be overlap
+                //			data: [10,10,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100]
+            },{
+                name: '',
+                type: 'bar',
+                data: total,
+                barWidth: 15, //柱状图宽度
+                label: {
+                    normal: {
+                        show: true,
+                        position: 'right',
+                        textStyle: {
+                            color: '#22ac38' //color of value
+                        }
+                    }
+                },
+                itemStyle: {
+                    normal: {
+                        color: new echarts.graphic.LinearGradient(0, 0, 1, 0, [{
+                            offset: 0,
+                            color: 'rgba(60,144,7, 1) ' // 0% 处的颜色
+                        }, {
+                            offset: 1,
+                            color: 'rgba(90, 201,14, 1)' // 100% 处的颜色
+                        }], false)
+                    }
+                }
+            }]
+        };
+        var provinceStudentChart = echarts.init(document.getElementById('provinceStudent_c'));
+        provinceStudentChart.setOption(option);
+
+        $(function(){
+            function showTime() {
+                nowtime = new Date();
+                year = nowtime.getFullYear();
+                month = nowtime.getMonth() + 1;
+                date = nowtime.getDate();
+                var nowTime = year + "-" + month + "-" + date + " " + nowtime.toLocaleTimeString();
+
+                document.getElementById("sp1").innerText = nowTime;
+                document.getElementById("sp2").innerText = nowTime;
+                document.getElementById("sp3").innerText = nowTime;
+                document.getElementById("sp4").innerText = nowTime;
+            }
+
+            setInterval(showTime,1000);
+        })
+    }
+    function jxqysltj(){
+        //var count=barheight * 2;
+        //$(".echart-barheight").attr("style","height:"+count+"px");
+        var city = [];
+        var total = [];
+        $.each(regionCnt,function(i,v){
+            city.push(v.districtName);
+            total.push(v.cnt);
+        });
+        var option = {
+            //color: ['#3398DB'],
+            backgroundColor: '#fff',
+            tooltip: {
+                trigger: 'axis',
+                axisPointer: { // 坐标轴指示器，坐标轴触发有效
+                    type: 'shadow' // 默认为直线，可选为：'line' | 'shadow'
+                }
+            },
+            grid: {
+                top: '0%',
+                left: '1%',
+                right: '6%',
+                bottom: '-1%',
+                containLabel: true
+            },
+            yAxis: [{
+                type: 'category',
+                axisLabel: {
+                    show: true, //y轴是否去除轴线
+                    textStyle: {
+                        color: '#999999'
+                    }
+                },
+                axisLine: {
+                    show: false
+                },
+                splitLine: { // 控制网格线是否显示
+                    show: false
+                },
+                axisTick: { // 去除y轴上的刻度线
+                    show: false
+                },
+                data:city,
+                axisTick: {
+                    alignWithLabel: true,
+                }
+            }],
+            xAxis: [{
+                type: 'value',
+                axisLabel: {
+                    show: true,
+                    textStyle: {
+                        color: '#999999'
+                    }
+                },
+                show: false,
+            }],
+            /*	backgroundColor: '#ffffff',*/
+            series: [{
+                type: 'bar',
+                itemStyle: {
+                    normal: {
+                        color: '#f1f1f1'
+                    }
+                },
+                silent: false,
+                barWidth: 6,
+                barGap: '-100%', // Make series be overlap
+                //			data: [10,10,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100]
+            },{
+                name: '',
+                type: 'bar',
+                data: total,
+                barWidth: 15, //柱状图宽度
+                label: {
+                    normal: {
+                        show: true,
+                        position: 'right',
+                        textStyle: {
+                            color: '#2e6da4' //color of value
+                        }
+                    }
+                },
+                itemStyle: {
+                    normal: {
+                        color: new echarts.graphic.LinearGradient(0, 0, 1, 0, [{
+                            offset: 0,
+                            color: 'rgba(60,144,7, 1) ' // 0% 处的颜色
+                        }, {
+                            offset: 1,
+                            color: '#2e6da4' // 100% 处的颜色
+                        }], false)
+                    }
+                }
+            }]
+        };
+        var provinceStudentChart = echarts.init(document.getElementById('provinceStudent_d'));
+        provinceStudentChart.setOption(option);
+
+        $(function(){
+            function showTime() {
+                nowtime = new Date();
+                year = nowtime.getFullYear();
+                month = nowtime.getMonth() + 1;
+                date = nowtime.getDate();
+                var nowTime = year + "-" + month + "-" + date + " " + nowtime.toLocaleTimeString();
+
+                document.getElementById("sp1").innerText = nowTime;
+                document.getElementById("sp2").innerText = nowTime;
+                document.getElementById("sp3").innerText = nowTime;
+                document.getElementById("sp4").innerText = nowTime;
+            }
+
+            setInterval(showTime,1000);
+        });
+    }
+
+    function getschinfo(){
+        $.modal.openTab("驾校数据统计", "/manager/core/statistics/schoolTotal");
+    }
+    function getschStatusinfo(){
+        $.modal.openTab("驾校状态统计", "/manager/core/statistics/schoolStatusTotal");
+    }
+</script>
+</body>
+</html>

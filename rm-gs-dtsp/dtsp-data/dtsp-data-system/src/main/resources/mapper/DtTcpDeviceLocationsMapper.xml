@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dtsp.monitor.data.system.pub.mapper.DtTcpDeviceLocationsMapper">
+    
+    <resultMap type="DtTcpDeviceLocations" id="DtTcpDeviceLocationsResult">
+        <result property="id"    column="id"    />
+        <result property="deviceTime"    column="device_time"    />
+        <result property="devnum"    column="devnum"    />
+        <result property="mobileNo"    column="mobile_no"    />
+        <result property="plateNo"    column="plate_no"    />
+        <result property="warningMark"    column="warning_mark"    />
+        <result property="status"    column="status"    />
+        <result property="latitude"    column="latitude"    />
+        <result property="longitude"    column="longitude"    />
+        <result property="driveSpeed"    column="drive_speed"    />
+        <result property="starSpeed"    column="star_speed"    />
+        <result property="engineSpeed"    column="engine_speed"    />
+        <result property="direction"    column="direction"    />
+        <result property="mapFenceId"    column="map_fence_id"    />
+        <result property="deletedAt"    column="deleted_at"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="updateBy"    column="update_by"    />
+    </resultMap>
+
+    <sql id="selectDtTcpDeviceLocationsVo">
+        select id, device_time, devnum, mobile_no, plate_no, warning_mark, status, latitude, longitude, drive_speed, star_speed, engine_speed, direction, map_fence_id, deleted_at, create_time, create_by, update_time, update_by from dt_tcp_device_locations
+    </sql>
+
+    <select id="selectDtTcpDeviceLocationsList" parameterType="DtTcpDeviceLocations" resultMap="DtTcpDeviceLocationsResult">
+        <include refid="selectDtTcpDeviceLocationsVo"/>
+        <where>  
+            <if test="deviceTime != null "> and device_time = #{deviceTime}</if>
+            <if test="devnum != null  and devnum != ''"> and devnum = #{devnum}</if>
+            <if test="mobileNo != null  and mobileNo != ''"> and mobile_no = #{mobileNo}</if>
+            <if test="plateNo != null  and plateNo != ''"> and plate_no = #{plateNo}</if>
+            <if test="warningMark != null "> and warning_mark = #{warningMark}</if>
+            <if test="status != null "> and status = #{status}</if>
+            <if test="latitude != null "> and latitude = #{latitude}</if>
+            <if test="longitude != null "> and longitude = #{longitude}</if>
+            <if test="driveSpeed != null "> and drive_speed = #{driveSpeed}</if>
+            <if test="starSpeed != null "> and star_speed = #{starSpeed}</if>
+            <if test="engineSpeed != null "> and engine_speed = #{engineSpeed}</if>
+            <if test="direction != null "> and direction = #{direction}</if>
+            <if test="mapFenceId != null "> and map_fence_id = #{mapFenceId}</if>
+            <if test="deletedAt != null "> and deleted_at = #{deletedAt}</if>
+        </where>
+    </select>
+    
+    <select id="selectDtTcpDeviceLocationsById" parameterType="Long" resultMap="DtTcpDeviceLocationsResult">
+        <include refid="selectDtTcpDeviceLocationsVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertDtTcpDeviceLocations" parameterType="DtTcpDeviceLocations">
+        insert into dt_tcp_device_locations
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="deviceTime != null">device_time,</if>
+            <if test="devnum != null and devnum != ''">devnum,</if>
+            <if test="mobileNo != null and mobileNo != ''">mobile_no,</if>
+            <if test="plateNo != null and plateNo != ''">plate_no,</if>
+            <if test="warningMark != null">warning_mark,</if>
+            <if test="status != null">status,</if>
+            <if test="latitude != null">latitude,</if>
+            <if test="longitude != null">longitude,</if>
+            <if test="driveSpeed != null">drive_speed,</if>
+            <if test="starSpeed != null">star_speed,</if>
+            <if test="engineSpeed != null">engine_speed,</if>
+            <if test="direction != null">direction,</if>
+            <if test="mapFenceId != null">map_fence_id,</if>
+            <if test="deletedAt != null">deleted_at,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="updateBy != null">update_by,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="deviceTime != null">#{deviceTime},</if>
+            <if test="devnum != null and devnum != ''">#{devnum},</if>
+            <if test="mobileNo != null and mobileNo != ''">#{mobileNo},</if>
+            <if test="plateNo != null and plateNo != ''">#{plateNo},</if>
+            <if test="warningMark != null">#{warningMark},</if>
+            <if test="status != null">#{status},</if>
+            <if test="latitude != null">#{latitude},</if>
+            <if test="longitude != null">#{longitude},</if>
+            <if test="driveSpeed != null">#{driveSpeed},</if>
+            <if test="starSpeed != null">#{starSpeed},</if>
+            <if test="engineSpeed != null">#{engineSpeed},</if>
+            <if test="direction != null">#{direction},</if>
+            <if test="mapFenceId != null">#{mapFenceId},</if>
+            <if test="deletedAt != null">#{deletedAt},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+         </trim>
+    </insert>
+
+    <update id="updateDtTcpDeviceLocations" parameterType="DtTcpDeviceLocations">
+        update dt_tcp_device_locations
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="deviceTime != null">device_time = #{deviceTime},</if>
+            <if test="devnum != null and devnum != ''">devnum = #{devnum},</if>
+            <if test="mobileNo != null and mobileNo != ''">mobile_no = #{mobileNo},</if>
+            <if test="plateNo != null and plateNo != ''">plate_no = #{plateNo},</if>
+            <if test="warningMark != null">warning_mark = #{warningMark},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="latitude != null">latitude = #{latitude},</if>
+            <if test="longitude != null">longitude = #{longitude},</if>
+            <if test="driveSpeed != null">drive_speed = #{driveSpeed},</if>
+            <if test="starSpeed != null">star_speed = #{starSpeed},</if>
+            <if test="engineSpeed != null">engine_speed = #{engineSpeed},</if>
+            <if test="direction != null">direction = #{direction},</if>
+            <if test="mapFenceId != null">map_fence_id = #{mapFenceId},</if>
+            <if test="deletedAt != null">deleted_at = #{deletedAt},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteDtTcpDeviceLocationsById" parameterType="Long">
+        delete from dt_tcp_device_locations where id = #{id}
+    </delete>
+
+    <delete id="deleteDtTcpDeviceLocationsByIds" parameterType="String">
+        delete from dt_tcp_device_locations where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

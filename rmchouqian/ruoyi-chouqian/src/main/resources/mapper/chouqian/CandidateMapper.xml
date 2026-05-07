@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.chouqian.mapper.CandidateMapper">
+    
+    <resultMap type="Candidate" id="CandidateResult">
+        <result property="id"    column="id"    />
+        <result property="name"    column="name"    />
+        <result property="sex"    column="sex"    />
+        <result property="department"    column="department"    />
+        <result property="position"    column="position"    />
+        <result property="phone"    column="phone"    />
+        <result property="cate"    column="cate"    />
+        <result property="remark"    column="remark"    />
+    </resultMap>
+
+    <sql id="selectCandidateVo">
+        select id, name, sex, department, position, phone, cate, remark from candidate
+    </sql>
+
+    <select id="selectCandidateList" parameterType="Candidate" resultMap="CandidateResult">
+        <include refid="selectCandidateVo"/>
+        <where>  
+            <if test="name != null  and name != ''"> and name like concat('%', #{name}, '%')</if>
+            <if test="sex != null "> and sex = #{sex}</if>
+            <if test="department != null  and department != ''"> and department like concat('%', #{department}, '%')</if>
+            <if test="position != null  and position != ''"> and position like concat('%', #{position}, '%')</if>
+            <if test="phone != null  and phone != ''"> and phone like concat('%', #{phone}, '%')</if>
+            <if test="cate != null  and cate != ''"> and cate like concat('%', #{cate}, '%')</if>
+        </where>
+    </select>
+    
+    <select id="selectCandidateById" parameterType="Long" resultMap="CandidateResult">
+        <include refid="selectCandidateVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertCandidate" parameterType="Candidate" useGeneratedKeys="true" keyProperty="id">
+        insert into candidate
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="name != null and name != ''">name,</if>
+            <if test="sex != null">sex,</if>
+            <if test="department != null">department,</if>
+            <if test="position != null">position,</if>
+            <if test="phone != null">phone,</if>
+            <if test="cate != null and cate != ''">cate,</if>
+            <if test="remark != null">remark,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="name != null and name != ''">#{name},</if>
+            <if test="sex != null">#{sex},</if>
+            <if test="department != null">#{department},</if>
+            <if test="position != null">#{position},</if>
+            <if test="phone != null">#{phone},</if>
+            <if test="cate != null and cate != ''">#{cate},</if>
+            <if test="remark != null">#{remark},</if>
+         </trim>
+    </insert>
+
+    <update id="updateCandidate" parameterType="Candidate">
+        update candidate
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="name != null and name != ''">name = #{name},</if>
+            <if test="sex != null">sex = #{sex},</if>
+            <if test="department != null">department = #{department},</if>
+            <if test="position != null">position = #{position},</if>
+            <if test="phone != null">phone = #{phone},</if>
+            <if test="cate != null and cate != ''">cate = #{cate},</if>
+            <if test="remark != null">remark = #{remark},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteCandidateById" parameterType="Long">
+        delete from candidate where id = #{id}
+    </delete>
+
+    <delete id="deleteCandidateByIds" parameterType="String">
+        delete from candidate where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

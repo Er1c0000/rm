@@ -1,0 +1,265 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dtsp.monitor.data.system.pub.mapper.DtSecurityMapper">
+    
+    <resultMap type="DtSecurity" id="DtSecurityResult">
+        <result property="id"    column="id"    />
+        <result property="secunum"    column="secunum"    />
+        <result property="inscode"    column="inscode"    />
+        <result property="schoolName"    column="school_name"    />
+        <result property="securityName"    column="security_name"    />
+        <result property="sex"    column="sex"    />
+        <result property="idcard"    column="idcard"    />
+        <result property="mobile"    column="mobile"    />
+        <result property="address"    column="address"    />
+        <result property="photo"    column="photo"    />
+        <result property="fingerprint"    column="fingerprint"    />
+        <result property="drilicence"    column="drilicence"    />
+        <result property="fstdrilicdate"    column="fstdrilicdate"    />
+        <result property="dripermitted"    column="dripermitted"    />
+        <result property="teachpermitted"    column="teachpermitted"    />
+        <result property="employstatus"    column="employstatus"    />
+        <result property="hiredate"    column="hiredate"    />
+        <result property="leavedate"    column="leavedate"    />
+        <result property="sort"    column="sort"    />
+        <result property="syncStatus"    column="sync_status"    />
+        <result property="checkStatus"    column="check_status"    />
+        <result property="sourceType"    column="source_type"    />
+        <result property="deletedAt"    column="deleted_at"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="delstatus"    column="delstatus"    />
+        <result property="photourl"    column="photourl"    />
+        <result property="syncTime"    column="sync_time"    />
+        <result property="checkTime"    column="check_time"    />
+    </resultMap>
+
+    <sql id="selectDtSecurityVo">
+        select a.id, a.secunum, a.inscode, a.school_name, a.security_name, a.sex, a.idcard, a.mobile, a.address,
+               a.photo, a.fingerprint, a.drilicence, a.fstdrilicdate, a.dripermitted, a.teachpermitted,
+               a.employstatus, a.hiredate, a.leavedate, a.sort, a.sync_status, a.check_status, a.source_type,
+               a.deleted_at, a.create_time, a.create_by, a.update_time, a.update_by, a.delstatus, a.sync_time, a.check_time,
+               b.url as photourl,
+               d.jurname
+        from dt_security a
+        left join dt_file b on a.photo = b.file_id
+        left join dt_school c on a.inscode = c.inscode
+        left join dt_jurisdiction d on c.jurid = d.jurid
+    </sql>
+
+    <select id="selectDtSecurityList" parameterType="DtSecurity" resultMap="DtSecurityResult">
+        <include refid="selectDtSecurityVo"/>
+        <where>
+            and delstatus = '0'
+            <if test="secunum != null  and secunum != ''"> and a.secunum = #{secunum}</if>
+            <if test="inscode != null  and inscode != ''"> and a.inscode = #{inscode}</if>
+            <if test="schoolName != null  and schoolName != ''"> and a.school_name like concat(concat('%', #{schoolName}), '%')</if>
+            <if test="securityName != null  and securityName != ''"> and a.security_name like concat(concat('%', #{securityName}), '%')</if>
+            <if test="sex != null "> and a.sex = #{sex}</if>
+            <if test="idcard != null  and idcard != ''"> and a.idcard = #{idcard}</if>
+            <if test="mobile != null  and mobile != ''"> and a.mobile like concat(concat('%', #{mobile}),'%')</if>
+            <if test="address != null  and address != ''"> and a.address = #{address}</if>
+            <if test="photo != null  and photo != ''"> and a.photo = #{photo}</if>
+            <if test="fingerprint != null  and fingerprint != ''"> and a.fingerprint = #{fingerprint}</if>
+            <if test="drilicence != null  and drilicence != ''"> and a.drilicence = #{drilicence}</if>
+            <if test="fstdrilicdate != null  and fstdrilicdate != ''"> and a.fstdrilicdate = #{fstdrilicdate}</if>
+            <if test="dripermitted != null  and dripermitted != ''"> and a.dripermitted = #{dripermitted}</if>
+            <if test="teachpermitted != null  and teachpermitted != ''"> and a.teachpermitted = #{teachpermitted}</if>
+            <if test="employstatus != null "> and a.employstatus = #{employstatus}</if>
+            <if test="hiredate != null  and hiredate != ''"> and a.hiredate = #{hiredate}</if>
+            <if test="leavedate != null  and leavedate != ''"> and a.leavedate = #{leavedate}</if>
+            <if test="sort != null "> and a.sort = #{sort}</if>
+            <if test="syncStatus != null "> and a.sync_status = #{syncStatus}</if>
+            <if test="checkStatus != null "> and a.check_status = #{checkStatus}</if>
+            <if test="sourceType != null "> and a.source_type = #{sourceType}</if>
+            <if test="deletedAt != null "> and a.deleted_at = #{deletedAt}</if>
+            <if test="delstatus != null "> and a.delstatus = #{delstatus}</if>
+            <if test="ids != null and ids.length > 0 "> and a.id in
+                <foreach item="id" collection="ids" open="(" separator="," close=")">
+                    #{id}
+                </foreach>
+            </if>
+            <if test="jurids != null and jurids.size() > 0 "> and c.jurid in
+                <foreach item="jurid" collection="jurids" open="(" separator="," close=")">
+                    #{jurid}
+                </foreach>
+            </if>
+            <if test="schoolids != null and schoolids.size() > 0 ">and c.id in
+                <foreach item="schoolid" collection="schoolids" open="(" separator="," close=")">
+                    #{schoolid}
+                </foreach>
+            </if>
+            <if test="district != null  and district != ''"> and c.district = #{district}</if>
+        </where>
+    </select>
+    
+    <select id="selectDtSecurityById" parameterType="Long" resultMap="DtSecurityResult">
+        <include refid="selectDtSecurityVo"/>
+        where a.id = #{id}
+    </select>
+        
+    <insert id="insertDtSecurity" parameterType="DtSecurity">
+        insert into dt_security
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="secunum != null">secunum,</if>
+            <if test="inscode != null and inscode != ''">inscode,</if>
+            <if test="schoolName != null and schoolName != ''">school_name,</if>
+            <if test="securityName != null and securityName != ''">security_name,</if>
+            <if test="sex != null">sex,</if>
+            <if test="idcard != null and idcard != ''">idcard,</if>
+            <if test="mobile != null and mobile != ''">mobile,</if>
+            <if test="address != null">address,</if>
+            <if test="photo != null and photo != ''">photo,</if>
+            <if test="fingerprint != null">fingerprint,</if>
+            <if test="drilicence != null">drilicence,</if>
+            <if test="fstdrilicdate != null">fstdrilicdate,</if>
+            <if test="dripermitted != null">dripermitted,</if>
+            <if test="teachpermitted != null">teachpermitted,</if>
+            <if test="employstatus != null">employstatus,</if>
+            <if test="hiredate != null and hiredate != ''">hiredate,</if>
+            <if test="leavedate != null">leavedate,</if>
+            <if test="sort != null">sort,</if>
+            <if test="syncStatus != null">sync_status,</if>
+            <if test="checkStatus != null">check_status,</if>
+            <if test="sourceType != null">source_type,</if>
+            <if test="deletedAt != null">deleted_at,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="delstatus != null">delstatus,</if>
+            <if test="syncTime != null">sync_time,</if>
+            <if test="checkTime != null">check_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="secunum != null">#{secunum},</if>
+            <if test="inscode != null and inscode != ''">#{inscode},</if>
+            <if test="schoolName != null and schoolName != ''">#{schoolName},</if>
+            <if test="securityName != null and securityName != ''">#{securityName},</if>
+            <if test="sex != null">#{sex},</if>
+            <if test="idcard != null and idcard != ''">#{idcard},</if>
+            <if test="mobile != null and mobile != ''">#{mobile},</if>
+            <if test="address != null">#{address},</if>
+            <if test="photo != null and photo != ''">#{photo},</if>
+            <if test="fingerprint != null">#{fingerprint},</if>
+            <if test="drilicence != null">#{drilicence},</if>
+            <if test="fstdrilicdate != null">#{fstdrilicdate},</if>
+            <if test="dripermitted != null">#{dripermitted},</if>
+            <if test="teachpermitted != null">#{teachpermitted},</if>
+            <if test="employstatus != null">#{employstatus},</if>
+            <if test="hiredate != null and hiredate != ''">#{hiredate},</if>
+            <if test="leavedate != null">#{leavedate},</if>
+            <if test="sort != null">#{sort},</if>
+            <if test="syncStatus != null">#{syncStatus},</if>
+            <if test="checkStatus != null">#{checkStatus},</if>
+            <if test="sourceType != null">#{sourceType},</if>
+            <if test="deletedAt != null">#{deletedAt},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="delstatus != null">#{delstatus},</if>
+            <if test="syncTime != null">#{syncTime},</if>
+            <if test="checkTime != null">#{checkTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateDtSecurity" parameterType="DtSecurity">
+        update dt_security
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="secunum != null">secunum = #{secunum},</if>
+            <if test="inscode != null and inscode != ''">inscode = #{inscode},</if>
+            <if test="schoolName != null and schoolName != ''">school_name = #{schoolName},</if>
+            <if test="securityName != null and securityName != ''">security_name = #{securityName},</if>
+            <if test="sex != null">sex = #{sex},</if>
+            <if test="idcard != null and idcard != ''">idcard = #{idcard},</if>
+            <if test="mobile != null and mobile != ''">mobile = #{mobile},</if>
+            <if test="address != null">address = #{address},</if>
+            <if test="photo != null and photo != ''">photo = #{photo},</if>
+            <if test="fingerprint != null">fingerprint = #{fingerprint},</if>
+            <if test="drilicence != null">drilicence = #{drilicence},</if>
+            <if test="fstdrilicdate != null">fstdrilicdate = #{fstdrilicdate},</if>
+            <if test="dripermitted != null">dripermitted = #{dripermitted},</if>
+            <if test="teachpermitted != null">teachpermitted = #{teachpermitted},</if>
+            <if test="employstatus != null">employstatus = #{employstatus},</if>
+            <if test="hiredate != null and hiredate != ''">hiredate = #{hiredate},</if>
+            <if test="leavedate != null">leavedate = #{leavedate},</if>
+            <if test="sort != null">sort = #{sort},</if>
+            <if test="syncStatus != null">sync_status = #{syncStatus},</if>
+            <if test="checkStatus != null">check_status = #{checkStatus},</if>
+            <if test="sourceType != null">source_type = #{sourceType},</if>
+            <if test="deletedAt != null">deleted_at = #{deletedAt},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="delstatus != null">delstatus = #{delstatus},</if>
+            <if test="syncTime != null">sync_time = #{syncTime},</if>
+            <if test="checkTime != null">check_time = #{checkTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteDtSecurityById" parameterType="Long">
+        update dt_security set delstatus = '1' where id = #{id}
+    </delete>
+
+    <delete id="deleteDtSecurityByIds" parameterType="String">
+        update dt_security set delstatus = '1' where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <select id="queryByIdcard" resultMap="DtSecurityResult" parameterType="java.lang.String">
+        <include refid="selectDtSecurityVo"/>
+        where a.idcard = #{idcard,jdbcType=VARCHAR} and a.delstatus=0
+    </select>
+
+    <select id="queryBySecunum" resultMap="DtSecurityResult" parameterType="java.lang.String">
+        <include refid="selectDtSecurityVo"/>
+        where a.secunum = #{secunum,jdbcType=VARCHAR}
+    </select>
+
+    <select id="querySecurityUnCheckByDistrict" resultType="java.lang.Long">
+        SELECT count(*) as schoolUnCheck
+        FROM dt_security a
+        LEFT JOIN dt_school b ON a.inscode = b.inscode
+        LEFT JOIN dt_city c ON b.district = c.`code`
+        WHERE a.delstatus = '0' and a.check_status in( 0,3)
+        <if test="jurids != null and jurids.size() > 0 ">and b.jurid in
+            <foreach item="jurid" collection="jurids" open="(" separator="," close=")">
+                #{jurid}
+            </foreach>
+        </if>
+        <if test="schoolids != null and schoolids.size() > 0 ">and b.id in
+            <foreach item="schoolid" collection="schoolids" open="(" separator="," close=")">
+                #{schoolid}
+            </foreach>
+        </if>
+    </select>
+
+    <select id="querySecurityCheckByDistrict" resultType="java.lang.Long">
+        SELECT count(*) as schoolCheck
+        FROM dt_security a
+        LEFT JOIN dt_school b ON a.inscode = b.inscode
+        LEFT JOIN dt_city c ON b.district = c.`code`
+        WHERE a.delstatus = '0' and a.check_status in( 1,2) and DATE(a.check_time) = CURDATE()
+        <if test="jurids != null and jurids.size() > 0 ">and b.jurid in
+            <foreach item="jurid" collection="jurids" open="(" separator="," close=")">
+                #{jurid}
+            </foreach>
+        </if>
+        <if test="schoolids != null and schoolids.size() > 0 ">and b.id in
+            <foreach item="schoolid" collection="schoolids" open="(" separator="," close=")">
+                #{schoolid}
+            </foreach>
+        </if>
+    </select>
+</mapper>

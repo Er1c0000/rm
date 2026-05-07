@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dtsp.monitor.data.system.pub.mapper.DtTeachTimeMapper">
+
+    <resultMap type="DtTeachTime" id="DtTeachTimeResult">
+        <result property="id" column="id"/>
+        <result property="recnum" column="recnum"/>
+        <result property="subjectid" column="subjectid"/>
+        <result property="stunum" column="stunum"/>
+        <result property="coachnum" column="coachnum"/>
+        <result property="classId" column="class_id"/>
+        <result property="subjcode" column="subjcode"/>
+        <result property="status" column="status"/>
+        <result property="upType" column="up_type"/>
+        <result property="maxspeed" column="maxspeed"/>
+        <result property="mileage" column="mileage"/>
+        <result property="engineSpeed" column="engine_speed"/>
+        <result property="latitude" column="latitude"/>
+        <result property="longitude" column="longitude"/>
+        <result property="checkStatus" column="check_status"/>
+        <result property="reason" column="reason"/>
+        <result property="checkedAt" column="checked_at"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+        <result property="deletedAt" column="deleted_at"/>
+    </resultMap>
+
+    <sql id="selectDtTeachTimeVo">
+        select id, recnum, subjectid, stunum, coachnum, class_id, subjcode, status, up_type, maxspeed, mileage, engine_speed, latitude, longitude, check_status, reason, checked_at, create_time, update_time, deleted_at from dt_teach_time
+    </sql>
+
+    <select id="selectDtTeachTimeList" parameterType="DtTeachTime" resultMap="DtTeachTimeResult">
+        <include refid="selectDtTeachTimeVo"/>
+        <where>
+            <if test="recnum != null  and recnum != ''">and recnum = #{recnum}</if>
+            <if test="subjectid != null ">and subjectid = #{subjectid}</if>
+            <if test="stunum != null  and stunum != ''">and stunum = #{stunum}</if>
+            <if test="coachnum != null  and coachnum != ''">and coachnum = #{coachnum}</if>
+            <if test="classId != null  and classId != ''">and class_id = #{classId}</if>
+            <if test="subjcode != null  and subjcode != ''">and subjcode = #{subjcode}</if>
+            <if test="status != null ">and status = #{status}</if>
+            <if test="upType != null ">and up_type = #{upType}</if>
+            <if test="maxspeed != null  and maxspeed != ''">and maxspeed = #{maxspeed}</if>
+            <if test="mileage != null  and mileage != ''">and mileage = #{mileage}</if>
+            <if test="engineSpeed != null ">and engine_speed = #{engineSpeed}</if>
+            <if test="latitude != null ">and latitude = #{latitude}</if>
+            <if test="longitude != null ">and longitude = #{longitude}</if>
+            <if test="checkStatus != null ">and check_status = #{checkStatus}</if>
+            <if test="reason != null  and reason != ''">and reason = #{reason}</if>
+            <if test="checkedAt != null ">and checked_at = #{checkedAt}</if>
+            <if test="createTime != null ">and create_time = #{createTime}</if>
+            <if test="updateTime != null ">and update_time = #{updateTime}</if>
+            <if test="deletedAt != null ">and deleted_at = #{deletedAt}</if>
+        </where>
+    </select>
+
+    <select id="selectDtTeachTimeById" parameterType="Long" resultMap="DtTeachTimeResult">
+        <include refid="selectDtTeachTimeVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertDtTeachTime" parameterType="DtTeachTime">
+        insert into dt_teach_time
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="recnum != null and recnum != ''">recnum,</if>
+            <if test="subjectid != null">subjectid,</if>
+            <if test="stunum != null and stunum != ''">stunum,</if>
+            <if test="coachnum != null and coachnum != ''">coachnum,</if>
+            <if test="classId != null and classId != ''">class_id,</if>
+            <if test="subjcode != null and subjcode != ''">subjcode,</if>
+            <if test="status != null">status,</if>
+            <if test="upType != null">up_type,</if>
+            <if test="maxspeed != null and maxspeed != ''">maxspeed,</if>
+            <if test="mileage != null and mileage != ''">mileage,</if>
+            <if test="engineSpeed != null">engine_speed,</if>
+            <if test="latitude != null">latitude,</if>
+            <if test="longitude != null">longitude,</if>
+            <if test="checkStatus != null">check_status,</if>
+            <if test="reason != null">reason,</if>
+            <if test="checkedAt != null">checked_at,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="deletedAt != null">deleted_at,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="recnum != null and recnum != ''">#{recnum},</if>
+            <if test="subjectid != null">#{subjectid},</if>
+            <if test="stunum != null and stunum != ''">#{stunum},</if>
+            <if test="coachnum != null and coachnum != ''">#{coachnum},</if>
+            <if test="classId != null and classId != ''">#{classId},</if>
+            <if test="subjcode != null and subjcode != ''">#{subjcode},</if>
+            <if test="status != null">#{status},</if>
+            <if test="upType != null">#{upType},</if>
+            <if test="maxspeed != null and maxspeed != ''">#{maxspeed},</if>
+            <if test="mileage != null and mileage != ''">#{mileage},</if>
+            <if test="engineSpeed != null">#{engineSpeed},</if>
+            <if test="latitude != null">#{latitude},</if>
+            <if test="longitude != null">#{longitude},</if>
+            <if test="checkStatus != null">#{checkStatus},</if>
+            <if test="reason != null">#{reason},</if>
+            <if test="checkedAt != null">#{checkedAt},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="deletedAt != null">#{deletedAt},</if>
+        </trim>
+    </insert>
+
+    <update id="updateDtTeachTime" parameterType="DtTeachTime">
+        update dt_teach_time
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="recnum != null and recnum != ''">recnum = #{recnum},</if>
+            <if test="subjectid != null">subjectid = #{subjectid},</if>
+            <if test="stunum != null and stunum != ''">stunum = #{stunum},</if>
+            <if test="coachnum != null and coachnum != ''">coachnum = #{coachnum},</if>
+            <if test="classId != null and classId != ''">class_id = #{classId},</if>
+            <if test="subjcode != null and subjcode != ''">subjcode = #{subjcode},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="upType != null">up_type = #{upType},</if>
+            <if test="maxspeed != null and maxspeed != ''">maxspeed = #{maxspeed},</if>
+            <if test="mileage != null and mileage != ''">mileage = #{mileage},</if>
+            <if test="engineSpeed != null">engine_speed = #{engineSpeed},</if>
+            <if test="latitude != null">latitude = #{latitude},</if>
+            <if test="longitude != null">longitude = #{longitude},</if>
+            <if test="checkStatus != null">check_status = #{checkStatus},</if>
+            <if test="reason != null">reason = #{reason},</if>
+            <if test="checkedAt != null">checked_at = #{checkedAt},</if>
+            <if test="createdAt != null">created_at = #{createdAt},</if>
+            <if test="updatedAt != null">updated_at = #{updatedAt},</if>
+            <if test="deletedAt != null">deleted_at = #{deletedAt},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteDtTeachTimeById" parameterType="Long">
+        delete from dt_teach_time where id = #{id}
+    </delete>
+
+    <delete id="deleteDtTeachTimeByIds" parameterType="String">
+        delete from dt_teach_time where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <select id="selectTeachTimeList" parameterType="String" resultType="com.dtsp.monitor.data.system.pub.Vo.student.DtTeachTimeResponse">
+        SELECT
+        a.recnum,
+        a.class_id as classId,
+        a.create_time AS recordTime,
+        c.imei,
+        b.plate_no AS licnum,
+        a.subjcode,
+        a.maxspeed,
+        a.engine_speed AS engineSpeed,
+        b.drive_speed AS driveSpeed,
+        a.mileage,
+        a.check_status AS checkStatus,
+        a.reason,
+        a.latitude,
+        a.longitude
+        FROM
+        dt_teach_time a
+        LEFT JOIN dt_teach_locations b ON a.stunum = b.stunum AND a.recnum = b.recnum
+        LEFT JOIN dt_device c ON b.devnum = c.devnum
+        <where>
+            <if test="classId != null  and classId != ''">and a.class_id = #{classId}</if>
+        </where>
+        ORDER BY a.recnum desc
+    </select>
+</mapper>

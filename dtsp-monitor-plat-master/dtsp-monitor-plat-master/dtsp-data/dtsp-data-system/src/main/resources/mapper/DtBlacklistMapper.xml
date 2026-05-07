@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dtsp.monitor.data.system.pub.mapper.DtBlacklistMapper">
+    
+    <resultMap type="DtBlacklist" id="DtBlacklistResult">
+        <result property="id"    column="id"    />
+        <result property="blacktype"    column="blacktype"    />
+        <result property="inscode"    column="inscode"    />
+        <result property="basecode"    column="basecode"    />
+        <result property="inorout"    column="inorout"    />
+        <result property="reason"    column="reason"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="filename"    column="filename"    />
+    </resultMap>
+
+    <sql id="selectDtBlacklistVo">
+        select id, blacktype, inscode, basecode, inorout, reason, create_time, create_by, filename from dt_blacklist
+    </sql>
+
+    <select id="selectDtBlacklistList" parameterType="DtBlacklist" resultMap="DtBlacklistResult">
+        <include refid="selectDtBlacklistVo"/>
+        <where>
+            <if test="blacktype != null  and blacktype != ''"> and blacktype = #{blacktype}</if>
+            <if test="inscode != null  and inscode != ''"> and inscode = #{inscode}</if>
+            <if test="basecode != null  and basecode != ''"> and basecode = #{basecode}</if>
+            <if test="inorout != null "> and inorout = #{inorout}</if>
+            <if test="reason != null  and reason != ''"> and reason = #{reason}</if>
+            <if test="filename != null  and filename != ''"> and filename like concat(concat('%', #{filename}), '%')</if>
+        </where>
+    </select>
+    
+    <select id="selectDtBlacklistById" parameterType="Long" resultMap="DtBlacklistResult">
+        <include refid="selectDtBlacklistVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertDtBlacklist" parameterType="DtBlacklist">
+        insert into dt_blacklist
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="blacktype != null and blacktype != ''">blacktype,</if>
+            <if test="inscode != null and inscode != ''">inscode,</if>
+            <if test="basecode != null">basecode,</if>
+            <if test="inorout != null">inorout,</if>
+            <if test="reason != null">reason,</if>
+            create_time,
+            <if test="createBy != null">create_by,</if>
+            <if test="filename != null">filename,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="blacktype != null and blacktype != ''">#{blacktype},</if>
+            <if test="inscode != null and inscode != ''">#{inscode},</if>
+            <if test="basecode != null">#{basecode},</if>
+            <if test="inorout != null">#{inorout},</if>
+            <if test="reason != null">#{reason},</if>
+            now(),
+            <if test="createBy != null">#{createBy},</if>
+            <if test="filename != null">#{filename},</if>
+         </trim>
+    </insert>
+
+    <update id="updateDtBlacklist" parameterType="DtBlacklist">
+        update dt_blacklist
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="blacktype != null and blacktype != ''">blacktype = #{blacktype},</if>
+            <if test="inscode != null and inscode != ''">inscode = #{inscode},</if>
+            <if test="basecode != null">basecode = #{basecode},</if>
+            <if test="inorout != null">inorout = #{inorout},</if>
+            <if test="reason != null">reason = #{reason},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="filename != null">filename = #{filename},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteDtBlacklistById" parameterType="Long">
+        delete from dt_blacklist where id = #{id}
+    </delete>
+
+    <delete id="deleteDtBlacklistByIds" parameterType="String">
+        delete from dt_blacklist where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

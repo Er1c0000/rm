@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="top.rangming.nrv.module.nrv.admin.dal.mysql.stadOperate.StadOperatePayMonthMapper">
+
+    <!--
+        一般情况下，尽可能使用 Mapper 进行 CRUD 增删改查即可。
+        无法满足的场景，例如说多表关联查询，才使用 XML 编写 SQL。
+        代码生成器暂时只生成 Mapper XML 文件本身，更多推荐 MybatisX 快速开发插件来生成查询。
+        文档可见：https://www.iocoder.cn/MyBatis/x-plugins/
+     -->
+
+    <select id="selectByDistrictAndDateRange"
+            resultType="top.rangming.nrv.module.nrv.admin.dal.dataobject.stadOperate.StadOperatePayDayDO">
+        SELECT
+        show_date,
+        company_id,
+        company_name,
+        COALESCE(address, '') as address,
+        SUM(all_fact_price) as all_fact_price,
+        SUM(all_order_count) as all_order_count
+        FROM t_stad_operate_pay_month
+        <where>
+            <!-- 处理地区编码条件 -->
+            <if test="distractCodes != null and distractCodes != ''">
+                TRIM(address) = #{distractCodes}
+            </if>
+            <!-- 处理日期条件 - 修复关键问题：数据库中存储的是'202507'格式的字符串 -->
+            <if test="dateRange != null and dateRange.size() > 0">
+                <if test="distractCodes != null and distractCodes != ''">AND</if>
+                <!-- 直接匹配字符串格式的日期，不再使用FROM_UNIXTIME函数 -->
+                show_date = REPLACE(#{dateRange[0]}, '-', '')
+            </if>
+        </where>
+        GROUP BY show_date, company_id, company_name
+        ORDER BY show_date ASC
+    </select>
+</mapper>

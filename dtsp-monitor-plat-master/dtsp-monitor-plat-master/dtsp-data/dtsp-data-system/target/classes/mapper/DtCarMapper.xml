@@ -1,0 +1,381 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dtsp.monitor.data.system.pub.mapper.DtCarMapper">
+    
+    <resultMap type="DtCar" id="DtCarResult">
+        <result property="id"    column="id"    />
+        <result property="carnum"    column="carnum"    />
+        <result property="inscode"    column="inscode"    />
+        <result property="schoolName"    column="school_name"    />
+        <result property="franum"    column="franum"    />
+        <result property="engnum"    column="engnum"    />
+        <result property="licnum"    column="licnum"    />
+        <result property="platecolor"    column="platecolor"    />
+        <result property="photo"    column="photo"    />
+        <result property="photo1"    column="photo1"    />
+        <result property="photo2"    column="photo2"    />
+        <result property="photo3"    column="photo3"    />
+        <result property="drilicenseprint"    column="drilicenseprint"    />
+        <result property="manufacture"    column="manufacture"    />
+        <result property="brand"    column="brand"    />
+        <result property="model"    column="model"    />
+        <result property="perdritype"    column="perdritype"    />
+        <result property="buydate"    column="buydate"    />
+        <result property="regionIds"    column="region_ids"    />
+        <result property="sort"    column="sort"    />
+        <result property="syncStatus"    column="sync_status"    />
+        <result property="checkStatus"    column="check_status"    />
+        <result property="sourceType"    column="source_type"    />
+        <result property="isOut"    column="is_out"    />
+        <result property="location"    column="location"    />
+        <result property="isBehind"    column="is_behind"    />
+        <result property="commentScore"    column="comment_score"    />
+        <result property="commentNum"    column="comment_num"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="deletedAt"    column="deleted_at"    />
+        <result property="blackStatus"    column="black_status"    />
+        <result property="delstatus"    column="delstatus"    />
+        <result property="photourl"    column="photourl"    />
+        <result property="busistatus"    column="busistatus"    />
+        <result property="carStatus"    column="car_status"    />
+        <result property="syncTime"    column="sync_time"    />
+        <result property="checkTime"    column="check_time"    />
+        <result property="registtime"    column="registtime"    />
+        <result property="overtime"    column="overtime"    />
+        <result property="cartype"    column="cartype"    />
+    </resultMap>
+
+    <sql id="selectDtCarVo">
+        select a.id, a.carnum, a.inscode, a.school_name, a.franum, a.engnum, a.licnum, a.platecolor, a.photo,
+               a.photo1,a.photo2,a.photo3, a.drilicenseprint,
+               a.manufacture, a.brand, a.model, a.perdritype, a.buydate, a.region_ids, a.sort, a.sync_status,
+               a.check_status, a.source_type, a.is_out, a.location, a.is_behind, a.comment_score, a.comment_num,
+               a.create_time, a.create_by, a.update_time, a.update_by, a.deleted_at, a.black_status, a.delstatus,
+               a.busistatus, a.car_status, a.sync_time, a.check_time, a.registtime, a.overtime, a.cartype
+        from dt_car a
+        left join dt_school c on a.inscode = c.inscode
+    </sql>
+
+    <select id="selectDtCarList" parameterType="DtCar" resultMap="DtCarResult">
+        <include refid="selectDtCarVo"/>
+        <where>
+            and delstatus = '0'
+            <if test="carnum != null  and carnum != ''"> and a.carnum = #{carnum}</if>
+            <if test="inscode != null  and inscode != ''"> and a.inscode = #{inscode}</if>
+            <if test="schoolName != null  and schoolName != ''"> and a.school_name like concat(concat('%', #{schoolName}), '%')</if>
+            <if test="franum != null  and franum != ''"> and a.franum = #{franum}</if>
+            <if test="engnum != null  and engnum != ''"> and a.engnum = #{engnum}</if>
+            <if test="licnum != null  and licnum != ''"> and a.licnum like concat(concat('%', #{licnum}),'%')</if>
+            <if test="platecolor != null "> and a.platecolor = #{platecolor}</if>
+            <if test="photo != null  and photo != ''"> and a.photo = #{photo}</if>
+            <if test="photo1 != null  and photo1 != ''"> and a.photo1 = #{photo1}</if>
+            <if test="photo2 != null  and photo2 != ''"> and a.photo2 = #{photo2}</if>
+            <if test="photo3 != null  and photo3 != ''"> and a.photo3 = #{photo3}</if>
+            <if test="manufacture != null  and manufacture != ''"> and a.manufacture = #{manufacture}</if>
+            <if test="brand != null  and brand != ''"> and a.brand = #{brand}</if>
+            <if test="model != null  and model != ''"> and a.model = #{model}</if>
+            <if test="perdritype != null  and perdritype != ''"> and a.perdritype = #{perdritype}</if>
+            <if test="buydate != null  and buydate != ''"> and a.buydate = #{buydate}</if>
+            <if test="regionIds != null  and regionIds != ''"> and a.region_ids = #{regionIds}</if>
+            <if test="sort != null "> and a.sort = #{sort}</if>
+            <if test="syncStatus != null "> and a.sync_status = #{syncStatus}</if>
+            <if test="checkStatus != null "> and a.check_status = #{checkStatus}</if>
+            <if test="sourceType != null "> and a.source_type = #{sourceType}</if>
+            <if test="isOut != null "> and a.is_out = #{isOut}</if>
+            <if test="location != null  and location != ''"> and a.location = #{location}</if>
+            <if test="isBehind != null "> and a.is_behind = #{isBehind}</if>
+            <if test="commentScore != null "> and a.comment_score = #{commentScore}</if>
+            <if test="commentNum != null "> and a.comment_num = #{commentNum}</if>
+            <if test="deletedAt != null "> and a.deleted_at = #{deletedAt}</if>
+            <if test="blackStatus != null "> and a.black_status = #{blackStatus}</if>
+            <if test="delstatus != null "> and a.delstatus = #{delstatus}</if>
+            <if test="busistatus != null "> and a.busistatus = #{busistatus}</if>
+            <if test="carStatus != null "> and a.car_status = #{carStatus}</if>
+            <if test="ids != null and ids.length > 0 "> and a.id in
+                <foreach item="id" collection="ids" open="(" separator="," close=")">
+                    #{id}
+                </foreach>
+            </if>
+            <if test="jurids != null and jurids.size() > 0 ">and c.jurid in
+                <foreach item="jurid" collection="jurids" open="(" separator="," close=")">
+                    #{jurid}
+                </foreach>
+            </if>
+            <if test="schoolids != null and schoolids.size() > 0 ">and c.id in
+                <foreach item="schoolid" collection="schoolids" open="(" separator="," close=")">
+                    #{schoolid}
+                </foreach>
+            </if>
+            <if test="district != null  and district != ''"> and c.district = #{district}</if>
+        </where>
+    </select>
+    
+    <select id="selectDtCarById" parameterType="int" resultMap="DtCarResult">
+        <include refid="selectDtCarVo"/>
+        where a.id = #{id}
+    </select>
+        
+    <insert id="insertDtCar" parameterType="DtCar">
+        insert into dt_car
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="carnum != null">carnum,</if>
+            <if test="inscode != null and inscode != ''">inscode,</if>
+            <if test="schoolName != null">school_name,</if>
+            <if test="franum != null">franum,</if>
+            <if test="engnum != null">engnum,</if>
+            <if test="licnum != null and licnum != ''">licnum,</if>
+            <if test="platecolor != null">platecolor,</if>
+            <if test="photo != null and photo != ''">photo,</if>
+            <if test="photo1 != null and photo1 != ''">photo1,</if>
+            <if test="photo2 != null and photo2 != ''">photo2,</if>
+            <if test="photo3 != null and photo3 != ''">photo3,</if>
+            <if test="drilicenseprint != null and drilicenseprint != ''">drilicenseprint,</if>
+            <if test="manufacture != null and manufacture != ''">manufacture,</if>
+            <if test="brand != null and brand != ''">brand,</if>
+            <if test="model != null">model,</if>
+            <if test="perdritype != null and perdritype != ''">perdritype,</if>
+            <if test="buydate != null">buydate,</if>
+            <if test="regionIds != null">region_ids,</if>
+            <if test="sort != null">sort,</if>
+            <if test="syncStatus != null">sync_status,</if>
+            <if test="checkStatus != null">check_status,</if>
+            <if test="sourceType != null">source_type,</if>
+            <if test="isOut != null">is_out,</if>
+            <if test="location != null">location,</if>
+            <if test="isBehind != null">is_behind,</if>
+            <if test="commentScore != null">comment_score,</if>
+            <if test="commentNum != null">comment_num,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="deletedAt != null">deleted_at,</if>
+            <if test="blackStatus != null">black_status,</if>
+            <if test="delstatus != null">delstatus,</if>
+            <if test="busistatus != null">busistatus,</if>
+            <if test="syncTime != null">sync_time,</if>
+            <if test="checkTime != null">check_time,</if>
+            <if test="registtime != null">registtime,</if>
+            <if test="overtime != null">overtime,</if>
+            <if test="cartype != null">cartype,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="carnum != null">#{carnum},</if>
+            <if test="inscode != null and inscode != ''">#{inscode},</if>
+            <if test="schoolName != null">#{schoolName},</if>
+            <if test="franum != null">#{franum},</if>
+            <if test="engnum != null">#{engnum},</if>
+            <if test="licnum != null and licnum != ''">#{licnum},</if>
+            <if test="platecolor != null">#{platecolor},</if>
+            <if test="photo != null and photo != ''">#{photo},</if>
+            <if test="photo1 != null and photo1 != ''">#{photo1},</if>
+            <if test="photo2 != null and photo2 != ''">#{photo2},</if>
+            <if test="photo3 != null and photo3 != ''">#{photo3},</if>
+            <if test="drilicenseprint != null and drilicenseprint != ''">#{drilicenseprint},</if>
+            <if test="manufacture != null and manufacture != ''">#{manufacture},</if>
+            <if test="brand != null and brand != ''">#{brand},</if>
+            <if test="model != null">#{model},</if>
+            <if test="perdritype != null and perdritype != ''">#{perdritype},</if>
+            <if test="buydate != null">#{buydate},</if>
+            <if test="regionIds != null">#{regionIds},</if>
+            <if test="sort != null">#{sort},</if>
+            <if test="syncStatus != null">#{syncStatus},</if>
+            <if test="checkStatus != null">#{checkStatus},</if>
+            <if test="sourceType != null">#{sourceType},</if>
+            <if test="isOut != null">#{isOut},</if>
+            <if test="location != null">#{location},</if>
+            <if test="isBehind != null">#{isBehind},</if>
+            <if test="commentScore != null">#{commentScore},</if>
+            <if test="commentNum != null">#{commentNum},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="deletedAt != null">#{deletedAt},</if>
+            <if test="blackStatus != null">#{blackStatus},</if>
+            <if test="delstatus != null">#{delstatus},</if>
+            <if test="busistatus != null">#{busistatus},</if>
+            <if test="syncTime != null">#{syncTime},</if>
+            <if test="checkTime != null">#{checkTime},</if>
+            <if test="registtime != null">#{registtime},</if>
+            <if test="overtime != null">#{overtime},</if>
+            <if test="cartype != null">#{cartype},</if>
+         </trim>
+    </insert>
+
+    <update id="updateDtCar" parameterType="DtCar">
+        update dt_car
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="carnum != null">carnum = #{carnum},</if>
+            <if test="inscode != null and inscode != ''">inscode = #{inscode},</if>
+            <if test="schoolName != null">school_name = #{schoolName},</if>
+            <if test="franum != null">franum = #{franum},</if>
+            <if test="engnum != null">engnum = #{engnum},</if>
+            <if test="licnum != null and licnum != ''">licnum = #{licnum},</if>
+            <if test="platecolor != null">platecolor = #{platecolor},</if>
+            <if test="photo != null and photo != ''">photo = #{photo},</if>
+            <if test="photo1 != null and photo1 != ''">photo1 = #{photo1},</if>
+            <if test="photo2 != null and photo2 != ''">photo2 = #{photo2},</if>
+            <if test="photo3 != null and photo3 != ''">photo3 = #{photo3},</if>
+            <if test="drilicenseprint != null and drilicenseprint != ''">drilicenseprint = #{drilicenseprint},</if>
+            <if test="manufacture != null and manufacture != ''">manufacture = #{manufacture},</if>
+            <if test="brand != null and brand != ''">brand = #{brand},</if>
+            <if test="model != null">model = #{model},</if>
+            <if test="perdritype != null and perdritype != ''">perdritype = #{perdritype},</if>
+            <if test="buydate != null">buydate = #{buydate},</if>
+            <if test="regionIds != null">region_ids = #{regionIds},</if>
+            <if test="sort != null">sort = #{sort},</if>
+            <if test="syncStatus != null">sync_status = #{syncStatus},</if>
+            <if test="checkStatus != null">check_status = #{checkStatus},</if>
+            <if test="sourceType != null">source_type = #{sourceType},</if>
+            <if test="isOut != null">is_out = #{isOut},</if>
+            <if test="location != null">location = #{location},</if>
+            <if test="isBehind != null">is_behind = #{isBehind},</if>
+            <if test="commentScore != null">comment_score = #{commentScore},</if>
+            <if test="commentNum != null">comment_num = #{commentNum},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="deletedAt != null">deleted_at = #{deletedAt},</if>
+            <if test="blackStatus != null">black_status = #{blackStatus},</if>
+            <if test="delstatus != null">delstatus = #{delstatus},</if>
+            <if test="busistatus != null">busistatus = #{busistatus},</if>
+            <if test="syncTime != null">sync_time = #{syncTime},</if>
+            <if test="checkTime != null">check_time = #{checkTime},</if>
+            <if test="registtime != null">registtime = #{registtime},</if>
+            <if test="overtime != null">overtime = #{overtime},</if>
+            <if test="cartype != null">cartype = #{cartype},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteDtCarById" parameterType="Long">
+        update dt_car set delstatus = '1' where id = #{id}
+    </delete>
+
+    <delete id="deleteDtCarByIds" parameterType="String">
+        update dt_car set delstatus = '1' where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <select id="queryByLicnum" resultMap="DtCarResult" parameterType="java.lang.String">
+        <include refid="selectDtCarVo"/>
+        where a.inscode = #{inscode,jdbcType=CHAR} and a.licnum = #{licnum,jdbcType=VARCHAR} and a.delstatus = '0';
+    </select>
+
+    <select id="selectByLicnum" resultMap="DtCarResult" parameterType="java.lang.String">
+        <include refid="selectDtCarVo"/>
+        where a.licnum = #{licnum,jdbcType=VARCHAR} and a.delstatus = '0';
+    </select>
+
+    <select id="queryByCarnumm" resultMap="DtCarResult" parameterType="java.lang.String">
+        <include refid="selectDtCarVo"/>
+        where a.carnum = #{carnum,jdbcType=VARCHAR}
+    </select>
+
+    <update id="changeBusistatus" parameterType="DtCar">
+        update dt_car set
+        update_time = now(),
+        update_by = #{updateBy},
+        busistatus = #{busistatus}
+        where id = #{id}
+    </update>
+
+    <select id="calCarCnt" resultType="java.lang.Integer">
+       SELECT count(1) FROM dt_car a
+        left join dt_school c on a.inscode = c.inscode
+        where  a.delstatus = '0' and a.car_status = 1
+        <if test="jurids != null and jurids.size() > 0 ">and c.jurid in
+            <foreach item="jurid" collection="jurids" open="(" separator="," close=")">
+                #{jurid}
+            </foreach>
+        </if>
+        <if test="schoolids != null and schoolids.size() > 0 ">and c.id in
+            <foreach item="schoolid" collection="schoolids" open="(" separator="," close=")">
+                #{schoolid}
+            </foreach>
+        </if>
+    </select>
+
+    <select id="queryCarByDistrict" resultType="com.dtsp.monitor.data.system.pub.Vo.CarDistrictVo">
+       SELECT a.carnum,a.licnum,b.district,c.`name` AS districtName
+         FROM dt_car a
+        LEFT JOIN dt_school b ON a.inscode = b.inscode
+        LEFT JOIN dt_city c ON b.district = c.`code`
+        WHERE a.delstatus = '0' and a.car_status = 1
+        <if test="jurids != null and jurids.size() > 0 ">and b.jurid in
+            <foreach item="jurid" collection="jurids" open="(" separator="," close=")">
+                #{jurid}
+            </foreach>
+        </if>
+        <if test="schoolids != null and schoolids.size() > 0 ">and b.id in
+            <foreach item="schoolid" collection="schoolids" open="(" separator="," close=")">
+                #{schoolid}
+            </foreach>
+        </if>
+    </select>
+
+    <select id="getCarOnlineCnt" resultType="java.lang.Long">
+        select count(*) from dt_car where online_time &gt; DATE_SUB(NOW(), INTERVAL #{minute} MINUTE);
+    </select>
+
+    <select id="getCarOnlineList" resultMap="DtCarResult">
+        select * from dt_car where online_time &gt; DATE_SUB(NOW(), INTERVAL #{minute} MINUTE);
+    </select>
+
+    <select id="getCarNotOnlineList" resultMap="DtCarResult">
+        select * from dt_car where id not in( select id from dt_car where online_time &gt; DATE_SUB(NOW(), INTERVAL #{minute} MINUTE)) and location is not null
+    </select>
+
+    <select id="getCarPxOnlineCnt" resultType="java.lang.Long">
+        select count(*) from dt_car where px_online_time &gt; DATE_SUB(NOW(), INTERVAL #{minute} MINUTE);
+    </select>
+
+
+    <select id="queryCarUnCheckByDistrict" resultType="java.lang.Long">
+        SELECT count(*) as schoolUnCheck
+        FROM dt_car a
+        LEFT JOIN dt_school b ON a.inscode = b.inscode
+        LEFT JOIN dt_city c ON b.district = c.`code`
+        WHERE a.delstatus = '0' and a.car_status = 1 and a.check_status in( 0,3)
+        <if test="jurids != null and jurids.size() > 0 ">and b.jurid in
+            <foreach item="jurid" collection="jurids" open="(" separator="," close=")">
+                #{jurid}
+            </foreach>
+        </if>
+        <if test="schoolids != null and schoolids.size() > 0 ">and b.id in
+            <foreach item="schoolid" collection="schoolids" open="(" separator="," close=")">
+                #{schoolid}
+            </foreach>
+        </if>
+    </select>
+
+    <select id="queryCarCheckByDistrict" resultType="java.lang.Long">
+        SELECT count(*) as schoolCheck
+        FROM dt_car a
+        LEFT JOIN dt_school b ON a.inscode = b.inscode
+        LEFT JOIN dt_city c ON b.district = c.`code`
+        WHERE a.delstatus = '0' and a.car_status = 1 and a.check_status in( 1,2) and DATE(a.check_time) = CURDATE()
+        <if test="jurids != null and jurids.size() > 0 ">and b.jurid in
+            <foreach item="jurid" collection="jurids" open="(" separator="," close=")">
+                #{jurid}
+            </foreach>
+        </if>
+        <if test="schoolids != null and schoolids.size() > 0 ">and b.id in
+            <foreach item="schoolid" collection="schoolids" open="(" separator="," close=")">
+                #{schoolid}
+            </foreach>
+        </if>
+    </select>
+
+</mapper>

@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dtsp.monitor.data.system.pub.mapper.DtJurisdictionRegionMapper">
+    
+    <resultMap type="DtJurisdictionRegion" id="DtJurisdictionRegionResult">
+        <result property="id"    column="id"    />
+        <result property="juridId"    column="jurid_id"    />
+        <result property="jurname"    column="jurname"    />
+        <result property="regionName"    column="region_name"    />
+        <result property="coordinates"    column="coordinates"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="deletedAt"    column="deleted_at"    />
+        <result property="delstatus"    column="delstatus"    />
+    </resultMap>
+
+    <sql id="selectDtJurisdictionRegionVo">
+        select a.id, a.jurid_id, a.region_name, a.coordinates, a.create_time,
+               a.create_by, a.update_time, a.update_by, a.deleted_at,
+               a.delstatus,
+               b.jurname
+        from dt_jurisdiction_region a
+        left join dt_jurisdiction b on a.jurid_id = b.jurid
+    </sql>
+
+    <select id="selectDtJurisdictionRegionList" parameterType="DtJurisdictionRegion" resultMap="DtJurisdictionRegionResult">
+        <include refid="selectDtJurisdictionRegionVo"/>
+        <where>
+            <if test="juridId != null "> and a.jurid_id = #{juridId}</if>
+            <if test="regionName != null  and regionName != ''"> and a.region_name like concat(concat('%', #{regionName}), '%')</if>
+            <if test="coordinates != null  and coordinates != ''"> and a.coordinates = #{coordinates}</if>
+            <if test="deletedAt != null "> and a.deleted_at = #{deletedAt}</if>
+        </where>
+        and a.delstatus = '0'
+    </select>
+    
+    <select id="selectDtJurisdictionRegionById" parameterType="Long" resultMap="DtJurisdictionRegionResult">
+        <include refid="selectDtJurisdictionRegionVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertDtJurisdictionRegion" parameterType="DtJurisdictionRegion">
+        insert into dt_jurisdiction_region
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="juridId != null">jurid_id,</if>
+            <if test="regionName != null">region_name,</if>
+            <if test="coordinates != null">coordinates,</if>
+            create_time,
+            <if test="createBy != null">create_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="deletedAt != null">deleted_at,</if>
+            <if test="delstatus != null">delstatus,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="juridId != null">#{juridId},</if>
+            <if test="regionName != null">#{regionName},</if>
+            <if test="coordinates != null">#{coordinates},</if>
+            now(),
+            <if test="createBy != null">#{createBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="deletedAt != null">#{deletedAt},</if>
+            <if test="delstatus != null">#{delstatus},</if>
+         </trim>
+    </insert>
+
+    <update id="updateDtJurisdictionRegion" parameterType="DtJurisdictionRegion">
+        update dt_jurisdiction_region
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="juridId != null">jurid_id = #{juridId},</if>
+            <if test="regionName != null">region_name = #{regionName},</if>
+            <if test="coordinates != null">coordinates = #{coordinates},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            update_time = now(),
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="deletedAt != null">deleted_at = #{deletedAt},</if>
+            <if test="delstatus != null">delstatus = #{delstatus},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteDtJurisdictionRegionById" parameterType="Long">
+        delete from dt_jurisdiction_region where id = #{id}
+    </delete>
+
+    <delete id="deleteDtJurisdictionRegionByIds" parameterType="String">
+        delete from dt_jurisdiction_region where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <delete id="deleteRegionByJuridId" parameterType="Long">
+        delete from dt_jurisdiction_region where jurid_id = #{jurid}
+    </delete>
+</mapper>

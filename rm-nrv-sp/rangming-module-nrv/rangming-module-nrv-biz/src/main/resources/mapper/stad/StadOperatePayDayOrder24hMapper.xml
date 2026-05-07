@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="top.rangming.nrv.module.nrv.admin.dal.mysql.stad.StadOperatePayDayOrder24hMapper">
+
+
+
+    <!--    获取分时订单量近一天-->
+    <select id="OrderLastDay" resultType="java.util.HashMap">
+        SELECT
+        -- 将 YYYYMMDDHHMMSS 格式的数字转换为 DATETIME，并提取到小时级别
+        DATE_FORMAT(STR_TO_DATE(t1.dep_time, '%Y%m%d%H%i%s'), '%Y-%m-%d %H') AS hour_time,
+        COUNT(t1.order_id) AS order_count
+        FROM
+        operate_depart t1
+        WHERE
+        -- 筛选条件：
+        -- 1. 订单时间必须大于或等于当天的 00:00:00
+        STR_TO_DATE(t1.dep_time, '%Y%m%d%H%i%s') >= DATE(NOW())
+        -- STR_TO_DATE(t1.dep_time, '%Y%m%d%H%i%s') >= 20250916000000
+        GROUP BY
+        hour_time
+        ORDER BY
+        hour_time;
+    </select>
+<!--    <select id="OrderLastDay" resultType="java.util.HashMap">
+        select
+            ROUND(SUM(ordertime0_1)) AS '00时',
+                ROUND(SUM(ordertime1_2)) AS '01时',
+                ROUND(SUM(ordertime2_3)) AS '02时',
+                ROUND(SUM(ordertime3_4)) AS '03时',
+                ROUND(SUM(ordertime4_5)) AS '04时',
+                ROUND(SUM(ordertime5_6)) AS '05时',
+                ROUND(SUM(ordertime6_7)) AS '06时',
+                ROUND(SUM(ordertime7_8)) AS '07时',
+                ROUND(SUM(ordertime8_9)) AS '08时',
+                ROUND(SUM(ordertime9_10)) AS '09时',
+                ROUND(SUM(ordertime10_11)) AS '10时',
+                ROUND(SUM(ordertime11_12)) AS '11时',
+                ROUND(SUM(ordertime12_13)) AS '12时',
+                ROUND(SUM(ordertime13_14)) AS '13时',
+                ROUND(SUM(ordertime14_15)) AS '14时',
+                ROUND(SUM(ordertime15_16)) AS '15时',
+                ROUND(SUM(ordertime16_17)) AS '16时',
+                ROUND(SUM(ordertime17_18)) AS '17时',
+                ROUND(SUM(ordertime18_19)) AS '18时',
+                ROUND(SUM(ordertime19_20)) AS '19时',
+                ROUND(SUM(ordertime20_21)) AS '20时',
+                ROUND(SUM(ordertime21_22)) AS '21时',
+                ROUND(SUM(ordertime22_23)) AS '22时',
+                ROUND(SUM(ordertime23_24)) AS '23时'
+        from t_stad_operate_pay_day_order_24h
+        where
+            show_date = CURDATE()
+        group by show_date
+    </select>-->
+
+    <!--    获取分时订单量近一月-->
+    <select id="OrderLastMonth" resultType="java.util.Map">
+        SELECT
+            ROUND(AVG(hour_00)) AS '00时',
+                ROUND(AVG(hour_01)) AS '01时',
+                ROUND(AVG(hour_02)) AS '02时',
+                ROUND(AVG(hour_03)) AS '03时',
+                ROUND(AVG(hour_04)) AS '04时',
+                ROUND(AVG(hour_05)) AS '05时',
+                ROUND(AVG(hour_06)) AS '06时',
+                ROUND(AVG(hour_07)) AS '07时',
+                ROUND(AVG(hour_08)) AS '08时',
+                ROUND(AVG(hour_09)) AS '09时',
+                ROUND(AVG(hour_10)) AS '10时',
+                ROUND(AVG(hour_11)) AS '11时',
+                ROUND(AVG(hour_12)) AS '12时',
+                ROUND(AVG(hour_13)) AS '13时',
+                ROUND(AVG(hour_14)) AS '14时',
+                ROUND(AVG(hour_15)) AS '15时',
+                ROUND(AVG(hour_16)) AS '16时',
+                ROUND(AVG(hour_17)) AS '17时',
+                ROUND(AVG(hour_18)) AS '18时',
+                ROUND(AVG(hour_19)) AS '19时',
+                ROUND(AVG(hour_20)) AS '20时',
+                ROUND(AVG(hour_21)) AS '21时',
+                ROUND(AVG(hour_22)) AS '22时',
+                ROUND(AVG(hour_23)) AS '23时'
+        FROM (
+                 SELECT
+                     show_date,
+                     SUM(ordertime0_1) AS hour_00,
+                     SUM(ordertime1_2) AS hour_01,
+                     SUM(ordertime2_3) AS hour_02,
+                     SUM(ordertime3_4) AS hour_03,
+                     SUM(ordertime4_5) AS hour_04,
+                     SUM(ordertime5_6) AS hour_05,
+                     SUM(ordertime6_7) AS hour_06,
+                     SUM(ordertime7_8) AS hour_07,
+                     SUM(ordertime8_9) AS hour_08,
+                     SUM(ordertime9_10) AS hour_09,
+                     SUM(ordertime10_11) AS hour_10,
+                     SUM(ordertime11_12) AS hour_11,
+                     SUM(ordertime12_13) AS hour_12,
+                     SUM(ordertime13_14) AS hour_13,
+                     SUM(ordertime14_15) AS hour_14,
+                     SUM(ordertime15_16) AS hour_15,
+                     SUM(ordertime16_17) AS hour_16,
+                     SUM(ordertime17_18) AS hour_17,
+                     SUM(ordertime18_19) AS hour_18,
+                     SUM(ordertime19_20) AS hour_19,
+                     SUM(ordertime20_21) AS hour_20,
+                     SUM(ordertime21_22) AS hour_21,
+                     SUM(ordertime22_23) AS hour_22,
+                     SUM(ordertime23_24) AS hour_23
+                 FROM t_stad_operate_pay_day_order_24h
+                 WHERE
+                     show_date BETWEEN DATE_FORMAT(DATE_SUB(CURDATE(), INTERVAL 1 MONTH), '%Y%m%d')
+                           AND DATE_FORMAT(CURDATE(), '%Y%m%d')
+                 GROUP BY show_date
+             ) AS daily_summary
+    </select>
+
+    <!--    获取分时订单量近一周-->
+    <select id="OrderLastWeek" resultType="java.util.Map">
+        SELECT
+            ROUND(AVG(hour_00)) AS '00时',
+                ROUND(AVG(hour_01)) AS '01时',
+                ROUND(AVG(hour_02)) AS '02时',
+                ROUND(AVG(hour_03)) AS '03时',
+                ROUND(AVG(hour_04)) AS '04时',
+                ROUND(AVG(hour_05)) AS '05时',
+                ROUND(AVG(hour_06)) AS '06时',
+                ROUND(AVG(hour_07)) AS '07时',
+                ROUND(AVG(hour_08)) AS '08时',
+                ROUND(AVG(hour_09)) AS '09时',
+                ROUND(AVG(hour_10)) AS '10时',
+                ROUND(AVG(hour_11)) AS '11时',
+                ROUND(AVG(hour_12)) AS '12时',
+                ROUND(AVG(hour_13)) AS '13时',
+                ROUND(AVG(hour_14)) AS '14时',
+                ROUND(AVG(hour_15)) AS '15时',
+                ROUND(AVG(hour_16)) AS '16时',
+                ROUND(AVG(hour_17)) AS '17时',
+                ROUND(AVG(hour_18)) AS '18时',
+                ROUND(AVG(hour_19)) AS '19时',
+                ROUND(AVG(hour_20)) AS '20时',
+                ROUND(AVG(hour_21)) AS '21时',
+                ROUND(AVG(hour_22)) AS '22时',
+                ROUND(AVG(hour_23)) AS '23时'
+        FROM (
+                 SELECT
+                     show_date,
+                     SUM(ordertime0_1) AS hour_00,
+                     SUM(ordertime1_2) AS hour_01,
+                     SUM(ordertime2_3) AS hour_02,
+                     SUM(ordertime3_4) AS hour_03,
+                     SUM(ordertime4_5) AS hour_04,
+                     SUM(ordertime5_6) AS hour_05,
+                     SUM(ordertime6_7) AS hour_06,
+                     SUM(ordertime7_8) AS hour_07,
+                     SUM(ordertime8_9) AS hour_08,
+                     SUM(ordertime9_10) AS hour_09,
+                     SUM(ordertime10_11) AS hour_10,
+                     SUM(ordertime11_12) AS hour_11,
+                     SUM(ordertime12_13) AS hour_12,
+                     SUM(ordertime13_14) AS hour_13,
+                     SUM(ordertime14_15) AS hour_14,
+                     SUM(ordertime15_16) AS hour_15,
+                     SUM(ordertime16_17) AS hour_16,
+                     SUM(ordertime17_18) AS hour_17,
+                     SUM(ordertime18_19) AS hour_18,
+                     SUM(ordertime19_20) AS hour_19,
+                     SUM(ordertime20_21) AS hour_20,
+                     SUM(ordertime21_22) AS hour_21,
+                     SUM(ordertime22_23) AS hour_22,
+                     SUM(ordertime23_24) AS hour_23
+                 FROM t_stad_operate_pay_day_order_24h
+                 WHERE
+                     show_date BETWEEN DATE_FORMAT(DATE_SUB(CURDATE(), INTERVAL 1 WEEK), '%Y%m%d')
+                           AND DATE_FORMAT(CURDATE(), '%Y%m%d')
+                 GROUP BY show_date
+             ) AS daily_summary
+    </select>
+
+
+</mapper>

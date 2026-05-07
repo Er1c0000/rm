@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org" >
+<head>
+    <th:block th:include="include :: header('修改驾校相关基础数据变更')" />
+    <th:block th:include="include :: datetimepicker-css" />
+</head>
+<body class="white-bg">
+    <div class="wrapper wrapper-content animated fadeInRight ibox-content">
+        <form class="form-horizontal m" id="form-schoolChgbasedata-edit" th:object="${dtSchoolChgbasedata}">
+            <input name="id" th:field="*{id}" type="hidden">
+            <div class="form-group">    
+                <label class="col-sm-3 control-label is-required">培训机构编号：</label>
+                <div class="col-sm-8">
+                    <input name="inscode" th:field="*{inscode}" class="form-control" type="text" required>
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label is-required">变更数据类型:reg-场地数据   coa-教练数据 exa:考核员  sec:安全数据  car:教练车数据  dev:终端设备数据：</label>
+                <div class="col-sm-8">
+                    <select name="chgtype" class="form-control m-b" required>
+                        <option value="">所有</option>
+                    </select>
+                    <span class="help-block m-b-none"><i class="fa fa-info-circle"></i> 代码生成请选择字典属性</span>
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label is-required">相应的编码，如：区域编号、教练编号等：</label>
+                <div class="col-sm-8">
+                    <input name="basecode" th:field="*{basecode}" class="form-control" type="text" required>
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label is-required">变更时间：</label>
+                <div class="col-sm-8">
+                    <div class="input-group date">
+                        <input name="chgTime" th:value="${#dates.format(dtSchoolChgbasedata.chgTime, 'yyyy-MM-dd')}" class="form-control" placeholder="yyyy-MM-dd" type="text" required>
+                        <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label is-required">原数据：</label>
+                <div class="col-sm-8">
+                    <input name="oldData" th:field="*{oldData}" class="form-control" type="text" required>
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label is-required">新数据：</label>
+                <div class="col-sm-8">
+                    <input name="newData" th:field="*{newData}" class="form-control" type="text" required>
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label is-required">数据来源：1-监管平台，2-计时平台：</label>
+                <div class="col-sm-8">
+                    <select name="sourcesType" class="form-control m-b" required>
+                        <option value="">所有</option>
+                    </select>
+                    <span class="help-block m-b-none"><i class="fa fa-info-circle"></i> 代码生成请选择字典属性</span>
+                </div>
+            </div>
+        </form>
+    </div>
+    <th:block th:include="include :: footer" />
+    <th:block th:include="include :: datetimepicker-js" />
+    <script th:inline="javascript">
+        var prefix = ctx + "core/schoolChgbasedata";
+        $("#form-schoolChgbasedata-edit").validate({
+            focusCleanup: true
+        });
+
+        function submitHandler() {
+            if ($.validate.form()) {
+                $.operate.save(prefix + "/edit", $('#form-schoolChgbasedata-edit').serialize());
+            }
+        }
+
+        $("input[name='chgTime']").datetimepicker({
+            format: "yyyy-mm-dd",
+            minView: "month",
+            autoclose: true
+        });
+    </script>
+</body>
+</html>

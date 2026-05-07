@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="top.rangming.gs.dttrr.dal.mysql.DtTeachRecordMapper">
+
+    <resultMap type="top.rangming.gs.dttrr.dal.dataobject.DtTeachRecord" id="DtTeachRecordResult">
+        <result property="id"    column="id"    />
+        <result property="recordNo"    column="record_no"    />
+        <result property="coachId"    column="coach_id"    />
+        <result property="studentId"    column="student_id"    />
+        <result property="carId"    column="car_id"    />
+        <result property="startTime"    column="start_time"    />
+        <result property="endTime"    column="end_time"    />
+        <result property="duration"    column="duration"    />
+        <result property="location"    column="location"    />
+        <result property="content"    column="content"    />
+        <result property="evaluation"    column="evaluation"    />
+        <result property="status"    column="status"    />
+        <result property="auditorId"    column="auditor_id"    />
+        <result property="auditTime"    column="audit_time"    />
+        <result property="auditComment"    column="audit_comment"    />
+        <result property="isValid"    column="is_valid"    />
+        <result property="remark"    column="remark"    />
+        <!-- 租户相关字段 -->
+        <result property="tenantId"    column="tenant_id"    />
+        <result property="createBy"    column="creator"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="updater"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="deleted"    column="deleted"    />
+    </resultMap>
+
+    <sql id="selectDtTeachRecordVo">
+        select a.id, a.inscode, a.stunum, a.subjectid, a.total_time, a.exam_validtime, a.reexam_validtime,
+               a.lastexam_validtime, a.valid_mileage, a.last_traintime,
+               b.idcard, b.student_name,b.sex, b.phone,b.school_name
+        from dt_teach_record a
+        left join dt_student b on a.stunum = b.stunum
+    </sql>
+
+    <select id="selectDtTeachRecordList" parameterType="top.rangming.gs.dttrr.dal.dataobject.DtTeachRecord" resultMap="DtTeachRecordResult">
+        <include refid="selectDtTeachRecordVo"/>
+        <where>
+            <if test="inscode != null  and inscode != ''"> and a.inscode = #{inscode}</if>
+            <if test="stunum != null  and stunum != ''"> and a.stunum = #{stunum}</if>
+            <if test="subjectid != null "> and a.subjectid = #{subjectid}</if>
+            <if test="totalTime != null "> and a.total_time = #{totalTime}</if>
+            <if test="examValidtime != null "> and a.exam_validtime = #{examValidtime}</if>
+            <if test="reexamValidtime != null "> and a.reexam_validtime = #{reexamValidtime}</if>
+            <if test="lastexamValidtime != null "> and a.lastexam_validtime = #{lastexamValidtime}</if>
+            <if test="validMileage != null "> and a.valid_mileage = #{validMileage}</if>
+            <if test="lastTraintime != null "> and a.last_traintime = #{lastTraintime}</if>
+            <if test="idcard != null  and idcard != ''"> and b.idcard = #{idcard}</if>
+            <if test="studentName != null  and studentName != ''"> and b.student_name like concat(concat('%', #{studentName}), '%')</if>
+            <if test="sex != null "> and b.sex = #{sex}</if>
+            <if test="phone != null  and phone != ''"> and b.phone = #{phone}</if>
+            <if test="schoolName != null  and schoolName != ''"> and b.school_name like concat(concat('%', #{schoolName}), '%')</if>
+
+        </where>
+    </select>
+    
+    <select id="selectDtTeachRecordById" parameterType="Long" resultMap="DtTeachRecordResult">
+        <include refid="selectDtTeachRecordVo"/>
+        where a.id = #{id}
+    </select>
+        
+    <insert id="insertDtTeachRecord" useGeneratedKeys="true" keyProperty="id" parameterType="top.rangming.gs.dttrr.dal.dataobject.DtTeachRecord">
+        insert into dt_teach_record
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="inscode != null and inscode != ''">inscode,</if>
+            <if test="stunum != null and stunum != ''">stunum,</if>
+            <if test="subjectid != null">subjectid,</if>
+            <if test="totalTime != null">total_time,</if>
+            <if test="examValidtime != null">exam_validtime,</if>
+            <if test="reexamValidtime != null">reexam_validtime,</if>
+            <if test="lastexamValidtime != null">lastexam_validtime,</if>
+            <if test="validMileage != null">valid_mileage,</if>
+            <if test="lastTraintime != null">last_traintime,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="inscode != null and inscode != ''">#{inscode},</if>
+            <if test="stunum != null and stunum != ''">#{stunum},</if>
+            <if test="subjectid != null">#{subjectid},</if>
+            <if test="totalTime != null">#{totalTime},</if>
+            <if test="examValidtime != null">#{examValidtime},</if>
+            <if test="reexamValidtime != null">#{reexamValidtime},</if>
+            <if test="lastexamValidtime != null">#{lastexamValidtime},</if>
+            <if test="validMileage != null">#{validMileage},</if>
+            <if test="lastTraintime != null">#{lastTraintime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateDtTeachRecord" parameterType="top.rangming.gs.dttrr.dal.dataobject.DtTeachRecord">
+        update dt_teach_record
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="inscode != null and inscode != ''">inscode = #{inscode},</if>
+            <if test="stunum != null and stunum != ''">stunum = #{stunum},</if>
+            <if test="subjectid != null">subjectid = #{subjectid},</if>
+            <if test="totalTime != null">total_time = #{totalTime},</if>
+            <if test="examValidtime != null">exam_validtime = #{examValidtime},</if>
+            <if test="reexamValidtime != null">reexam_validtime = #{reexamValidtime},</if>
+            <if test="lastexamValidtime != null">lastexam_validtime = #{lastexamValidtime},</if>
+            <if test="validMileage != null">valid_mileage = #{validMileage},</if>
+            <if test="lastTraintime != null">last_traintime = #{lastTraintime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteDtTeachRecordById" parameterType="Long">
+        delete from dt_teach_record where id = #{id}
+    </delete>
+
+    <delete id="deleteDtTeachRecordByIds" parameterType="String">
+        delete from dt_teach_record where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <select id="selectDtTeachRecord" parameterType="top.rangming.gs.dttrr.vo.student.DtTeachRecordQuery" resultMap="DtTeachRecordResult">
+        <include refid="selectDtTeachRecordVo"/>
+        where
+        1=1
+        <if test="subjectid != null "> and a.subjectid = #{subjectid}</if>
+        <if test="stunum != null "> and a.stunum = #{stunum}</if>
+        limit 1;
+    </select>
+
+    <select id="selectTeachRecordList" parameterType="top.rangming.gs.dttrr.vo.student.DtTeachRecordQuery"
+            resultType="top.rangming.gs.dttrr.vo.student.DtTeachRecordResponse">
+        SELECT
+        a.id,
+        d.jurname,
+        c.province,
+        c.city,
+        c.district,
+        e.`name` AS districtName,
+        c.schoolname,
+        b.student_name AS studentName,
+        b.sex,
+        b.busitype,
+        b.traintype,
+        b.cardtype,
+        b.idcard,
+        a.subjectid,
+        a.total_time as totalTime,
+        a.exam_validtime as examValidtime,
+        a.reexam_validtime as reexamValidtime,
+        a.lastexam_validtime as lastexamValidtime,
+        a.valid_mileage as validMileage,
+        a.last_traintime as lastTraintime
+        FROM
+        dt_teach_record a
+        LEFT JOIN dt_school c ON a.inscode = c.inscode
+        LEFT JOIN dt_jurisdiction d ON c.jurid = d.jurid
+        LEFT JOIN dt_city e ON c.district = e.`code`
+        LEFT JOIN (SELECT * FROM dt_student WHERE idcard IS NOT NULL) b ON a.stunum = b.stunum
+        <where>
+            <if test="inscode != null  and inscode != ''">and a.inscode = #{inscode}</if>
+            <if test="studentName != null  and studentName != ''">and b.student_name like concat(concat('%',
+                #{studentName}), '%')
+            </if>
+            <if test="schoolname != null  and schoolname != ''"> and c.schoolname like concat(concat('%', #{schoolname}), '%')</if>
+            <if test="idcard != null  and idcard != ''">and b.idcard like concat(concat('%',
+                #{idcard}), '%')
+            </if>
+            <if test="traintype != null  and traintype != ''">and b.traintype = #{traintype}</if>
+            <if test="subjectid != null ">and a.subjectid = #{subjectid}</if>
+            <if test="beginTime != null  and beginTime != ''">and a.last_traintime <![CDATA[ >= ]]> #{beginTime}</if>
+            <if test="endTime != null  and endTime != ''">and a.last_traintime <![CDATA[ <= ]]> #{endTime}</if>
+            <if test="jurids != null and jurids.size() > 0 ">and c.jurid in
+                <foreach item="jurid" collection="jurids" open="(" separator="," close=")">
+                    #{jurid}
+                </foreach>
+            </if>
+            <if test="schoolids != null and schoolids.size() > 0 ">and c.id in
+                <foreach item="schoolid" collection="schoolids" open="(" separator="," close=")">
+                    #{schoolid}
+                </foreach>
+            </if>
+            <if test="district != null  and district != ''"> and c.district = #{district}</if>
+        </where>
+        order by a.last_traintime desc
+    </select>
+
+</mapper>

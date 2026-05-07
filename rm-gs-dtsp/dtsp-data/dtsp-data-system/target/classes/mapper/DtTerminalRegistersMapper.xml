@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dtsp.monitor.data.system.pub.mapper.DtTerminalRegistersMapper">
+    
+    <resultMap type="DtTerminalRegisters" id="DtTerminalRegistersResult">
+        <result property="id"    column="id"    />
+        <result property="mobileNo"    column="mobile_no"    />
+        <result property="provinceId"    column="province_id"    />
+        <result property="cityId"    column="city_id"    />
+        <result property="venderId"    column="vender_id"    />
+        <result property="modelName"    column="model_name"    />
+        <result property="sn"    column="sn"    />
+        <result property="imei"    column="imei"    />
+        <result property="plateColor"    column="plate_color"    />
+        <result property="plateNo"    column="plate_no"    />
+        <result property="createdAt"    column="created_at"    />
+        <result property="updatedAt"    column="updated_at"    />
+        <result property="deletedAt"    column="deleted_at"    />
+    </resultMap>
+
+    <sql id="selectDtTerminalRegistersVo">
+        select id, mobile_no, province_id, city_id, vender_id, model_name, sn, imei, plate_color, plate_no, created_at, updated_at, deleted_at from dt_terminal_registers
+    </sql>
+
+    <select id="selectDtTerminalRegistersList" parameterType="DtTerminalRegisters" resultMap="DtTerminalRegistersResult">
+        <include refid="selectDtTerminalRegistersVo"/>
+        <where>  
+            <if test="mobileNo != null  and mobileNo != ''"> and mobile_no = #{mobileNo}</if>
+            <if test="provinceId != null  and provinceId != ''"> and province_id = #{provinceId}</if>
+            <if test="cityId != null  and cityId != ''"> and city_id = #{cityId}</if>
+            <if test="venderId != null  and venderId != ''"> and vender_id = #{venderId}</if>
+            <if test="modelName != null  and modelName != ''"> and model_name like concat(concat('%', #{modelName}), '%')</if>
+            <if test="sn != null  and sn != ''"> and sn = #{sn}</if>
+            <if test="imei != null  and imei != ''"> and imei = #{imei}</if>
+            <if test="plateColor != null  and plateColor != ''"> and plate_color = #{plateColor}</if>
+            <if test="plateNo != null  and plateNo != ''"> and plate_no = #{plateNo}</if>
+            <if test="createdAt != null "> and created_at = #{createdAt}</if>
+            <if test="updatedAt != null "> and updated_at = #{updatedAt}</if>
+            <if test="deletedAt != null "> and deleted_at = #{deletedAt}</if>
+        </where>
+    </select>
+    
+    <select id="selectDtTerminalRegistersById" parameterType="Long" resultMap="DtTerminalRegistersResult">
+    </select>
+        
+    <insert id="insertDtTerminalRegisters" parameterType="DtTerminalRegisters">
+        insert into dt_terminal_registers
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="mobileNo != null">mobile_no,</if>
+            <if test="provinceId != null">province_id,</if>
+            <if test="cityId != null">city_id,</if>
+            <if test="venderId != null">vender_id,</if>
+            <if test="modelName != null">model_name,</if>
+            <if test="sn != null">sn,</if>
+            <if test="imei != null">imei,</if>
+            <if test="plateColor != null">plate_color,</if>
+            <if test="plateNo != null">plate_no,</if>
+            <if test="createdAt != null">created_at,</if>
+            <if test="updatedAt != null">updated_at,</if>
+            <if test="deletedAt != null">deleted_at,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="mobileNo != null">#{mobileNo},</if>
+            <if test="provinceId != null">#{provinceId},</if>
+            <if test="cityId != null">#{cityId},</if>
+            <if test="venderId != null">#{venderId},</if>
+            <if test="modelName != null">#{modelName},</if>
+            <if test="sn != null">#{sn},</if>
+            <if test="imei != null">#{imei},</if>
+            <if test="plateColor != null">#{plateColor},</if>
+            <if test="plateNo != null">#{plateNo},</if>
+            <if test="createdAt != null">#{createdAt},</if>
+            <if test="updatedAt != null">#{updatedAt},</if>
+            <if test="deletedAt != null">#{deletedAt},</if>
+         </trim>
+    </insert>
+
+    <update id="updateDtTerminalRegisters" parameterType="DtTerminalRegisters">
+        update dt_terminal_registers
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="mobileNo != null">mobile_no = #{mobileNo},</if>
+            <if test="provinceId != null">province_id = #{provinceId},</if>
+            <if test="cityId != null">city_id = #{cityId},</if>
+            <if test="venderId != null">vender_id = #{venderId},</if>
+            <if test="modelName != null">model_name = #{modelName},</if>
+            <if test="sn != null">sn = #{sn},</if>
+            <if test="imei != null">imei = #{imei},</if>
+            <if test="plateColor != null">plate_color = #{plateColor},</if>
+            <if test="plateNo != null">plate_no = #{plateNo},</if>
+            <if test="createdAt != null">created_at = #{createdAt},</if>
+            <if test="updatedAt != null">updated_at = #{updatedAt},</if>
+            <if test="deletedAt != null">deleted_at = #{deletedAt},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteDtTerminalRegistersById" parameterType="Long">
+        delete from dt_terminal_registers where id = #{id}
+    </delete>
+
+    <delete id="deleteDtTerminalRegistersByIds" parameterType="String">
+        delete from dt_terminal_registers where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

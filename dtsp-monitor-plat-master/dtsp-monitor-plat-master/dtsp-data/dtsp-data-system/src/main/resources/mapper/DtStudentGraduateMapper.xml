@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dtsp.monitor.data.system.pub.mapper.DtStudentGraduateMapper">
+
+    <resultMap type="DtStudentGraduate" id="DtStudentGraduateResult">
+        <result property="id"    column="id"    />
+        <result property="inscode"    column="inscode"    />
+        <result property="schoolName"    column="school_name"    />
+        <result property="stunum"    column="stunum"    />
+        <result property="studentName"    column="student_name"    />
+        <result property="autinscode"    column="autinscode"    />
+        <result property="gracertnum"    column="gracertnum"    />
+        <result property="grantdate"    column="grantdate"    />
+        <result property="pdfid"    column="pdfid"    />
+        <result property="esignature"    column="esignature"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="deletedAt"    column="deleted_at"    />
+        <result property="sex"    column="sex"    />
+        <result property="traintype"    column="traintype"    />
+        <result property="idcard"    column="idcard"    />
+        <result property="jurname"    column="jurname"    />
+
+    </resultMap>
+
+    <sql id="selectDtStudentGraduateVo">
+        select id, inscode, school_name, stunum, student_name, autinscode, gracertnum, grantdate, pdfid, esignature, create_time, create_by, update_time, update_by, deleted_at from dt_student_graduate
+    </sql>
+
+    <!--<select id="selectDtStudentGraduateList" parameterType="DtStudentGraduate" resultMap="DtStudentGraduateResult">
+        <include refid="selectDtStudentGraduateVo"/>
+        <where>
+            <if test="inscode != null  and inscode != ''"> and inscode = #{inscode}</if>
+            <if test="schoolName != null  and schoolName != ''"> and school_name like concat(concat('%', #{schoolName}), '%')</if>
+            <if test="stunum != null  and stunum != ''"> and stunum = #{stunum}</if>
+            <if test="studentName != null  and studentName != ''"> and student_name like concat(concat('%', #{studentName}), '%')</if>
+            <if test="autinscode != null  and autinscode != ''"> and autinscode = #{autinscode}</if>
+            <if test="gracertnum != null  and gracertnum != ''"> and gracertnum = #{gracertnum}</if>
+            <if test="grantdate != null  and grantdate != ''"> and grantdate = #{grantdate}</if>
+            <if test="pdfid != null  and pdfid != ''"> and pdfid = #{pdfid}</if>
+            <if test="esignature != null  and esignature != ''"> and esignature = #{esignature}</if>
+            <if test="deletedAt != null "> and deleted_at = #{deletedAt}</if>
+        </where>
+    </select>-->
+
+    <select id="selectDtStudentGraduateList" parameterType="DtStudentGraduate" resultMap="DtStudentGraduateResult">
+        <![CDATA[
+        SELECT
+            g.id,
+            g.school_name,
+            g.student_name,
+            s.sex,
+            s.idcard,
+            s.traintype,
+            g.gracertnum,
+            g.grantdate,
+            g.pdfid,
+            d.jurname
+        FROM
+            dt_student_graduate g
+            JOIN dt_student s ON g.stunum = s.stunum
+            left join dt_school c on g.inscode = c.inscode
+            left join dt_jurisdiction d on c.jurid = d.jurid
+    ]]>
+        <where>
+            <if test="schoolName != null and schoolName != ''">
+                AND g.school_name LIKE CONCAT(CONCAT('%', #{schoolName}), '%')
+            </if>
+            <if test="studentName != null and studentName != ''">
+                AND g.student_name LIKE CONCAT(CONCAT('%', #{studentName}), '%')
+            </if>
+            <if test="traintype != null  and traintype != ''">
+                AND s.traintype = #{traintype}
+            </if>
+            <if test="stunum != null  and stunum != ''">
+                AND g.stunum = #{stunum}
+            </if>
+            <if test="sex != null and sex != ''">
+                AND s.sex = #{sex}
+            </if>
+            <if test="jurids != null and jurids.size() > 0 ">and c.jurid in
+                <foreach item="jurid" collection="jurids" open="(" separator="," close=")">
+                    #{jurid}
+                </foreach>
+            </if>
+            <if test="schoolids != null and schoolids.size() > 0 ">and c.id in
+                <foreach item="schoolid" collection="schoolids" open="(" separator="," close=")">
+                    #{schoolid}
+                </foreach>
+            </if>
+            <if test="district != null  and district != ''"> and c.district = #{district}</if>
+        </where>
+    </select>
+
+
+
+    <select id="selectDtStudentGraduateById" parameterType="Long" resultMap="DtStudentGraduateResult">
+        <![CDATA[
+            SELECT
+                g.school_name,
+                g.student_name,
+                s.sex,
+                s.idcard,
+                s.traintype,
+                g.gracertnum,
+                g.grantdate,
+                g.pdfid,
+                g.id
+            FROM
+                dt_student_graduate g
+                    JOIN dt_student s ON g.stunum = s.stunum
+            WHERE
+                g.id = #{id}
+            ]]>
+    </select>
+
+    <select id="selectDtStudentGraduateDtlById" resultType="com.dtsp.monitor.data.system.pub.domain.DtStudentGraduate">
+    <![CDATA[
+        SELECT
+            g.school_name,
+            g.student_name,
+            s.sex,
+            s.idcard,
+            s.traintype,
+            g.gracertnum,
+            g.grantdate,
+            g.pdfid,
+            g.id
+        FROM
+            dt_student_graduate g
+                JOIN dt_student s ON g.stunum = s.stunum
+        WHERE
+            g.id = #{id}
+        ]]>
+</select>
+
+
+    <insert id="insertDtStudentGraduate" parameterType="DtStudentGraduate">
+        insert into dt_student_graduate
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="inscode != null and inscode != ''">inscode,</if>
+            <if test="schoolName != null and schoolName != ''">school_name,</if>
+            <if test="stunum != null and stunum != ''">stunum,</if>
+            <if test="studentName != null">student_name,</if>
+            <if test="autinscode != null and autinscode != ''">autinscode,</if>
+            <if test="gracertnum != null and gracertnum != ''">gracertnum,</if>
+            <if test="grantdate != null and grantdate != ''">grantdate,</if>
+            <if test="pdfid != null and pdfid != ''">pdfid,</if>
+            <if test="esignature != null and esignature != ''">esignature,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="deletedAt != null">deleted_at,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="inscode != null and inscode != ''">#{inscode},</if>
+            <if test="schoolName != null and schoolName != ''">#{schoolName},</if>
+            <if test="stunum != null and stunum != ''">#{stunum},</if>
+            <if test="studentName != null">#{studentName},</if>
+            <if test="autinscode != null and autinscode != ''">#{autinscode},</if>
+            <if test="gracertnum != null and gracertnum != ''">#{gracertnum},</if>
+            <if test="grantdate != null and grantdate != ''">#{grantdate},</if>
+            <if test="pdfid != null and pdfid != ''">#{pdfid},</if>
+            <if test="esignature != null and esignature != ''">#{esignature},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="deletedAt != null">#{deletedAt},</if>
+        </trim>
+    </insert>
+
+    <update id="updateDtStudentGraduate" parameterType="DtStudentGraduate">
+        update dt_student_graduate
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="inscode != null and inscode != ''">inscode = #{inscode},</if>
+            <if test="schoolName != null and schoolName != ''">school_name = #{schoolName},</if>
+            <if test="stunum != null and stunum != ''">stunum = #{stunum},</if>
+            <if test="studentName != null">student_name = #{studentName},</if>
+            <if test="autinscode != null and autinscode != ''">autinscode = #{autinscode},</if>
+            <if test="gracertnum != null and gracertnum != ''">gracertnum = #{gracertnum},</if>
+            <if test="grantdate != null and grantdate != ''">grantdate = #{grantdate},</if>
+            <if test="pdfid != null and pdfid != ''">pdfid = #{pdfid},</if>
+            <if test="esignature != null and esignature != ''">esignature = #{esignature},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="deletedAt != null">deleted_at = #{deletedAt},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteDtStudentGraduateById" parameterType="Long">
+        delete from dt_student_graduate where id = #{id}
+    </delete>
+
+    <delete id="deleteDtStudentGraduateByIds" parameterType="String">
+        delete from dt_student_graduate where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <select id="calGraduatetCntBetweenTime" resultType="java.lang.Integer">
+        SELECT count(1) FROM dt_student_graduate a
+        left join dt_school c on a.inscode = c.inscode
+        <where>
+            <if test="startTime != null">and a.create_time <![CDATA[ >= ]]> #{startTime}</if>
+            <if test="endTime != null">and a.create_time <![CDATA[ <= ]]> #{endTime}</if>
+            <if test="jurids != null and jurids.size() > 0 ">and c.jurid in
+                <foreach item="jurid" collection="jurids" open="(" separator="," close=")">
+                    #{jurid}
+                </foreach>
+            </if>
+            <if test="schoolids != null and schoolids.size() > 0 ">and c.id in
+                <foreach item="schoolid" collection="schoolids" open="(" separator="," close=")">
+                    #{schoolid}
+                </foreach>
+            </if>
+        </where>
+    </select>
+
+    <select id="selectStudentGraduateById" parameterType="Long"
+            resultType="com.dtsp.monitor.data.system.pub.Vo.StudentGraduateVo">
+        SELECT
+	    a.id,
+	    a.inscode,
+	    b.province,
+	    b.city,
+	    b.district,
+	    e.`name` AS districtName,
+	    b.schoolname,
+	    d.url AS pdfid,
+	    a.student_name AS studentName,
+	    a.gracertnum,
+	    a.grantdate,
+	    a.esignature,
+	    a.create_time AS createTime,
+	    a.stunum,
+	    a.autinscode,
+	    c.idcard
+     FROM
+	  dt_student_graduate a
+     LEFT JOIN dt_school b ON a.inscode = b.inscode
+     LEFT JOIN dt_student c ON a.stunum = c.stunum
+     LEFT JOIN dt_file d ON a.pdfid = d.file_id
+     LEFT JOIN dt_city e ON b.district = e.`code`
+         where a.id = #{id}
+    </select>
+</mapper>

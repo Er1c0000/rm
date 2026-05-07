@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="top.rangming.dt.dt174.dal.mysql.record.TeachRecordMapper">
+
+
+<!--    <select id="getPage" resultType="top.rangming.dt.dt174.controller.admin.record.vo.RecordPageResVO">-->
+<!--        SELECT-->
+<!--        tr.id AS recnum,-->
+<!--        s.schoolname,-->
+<!--        st.student_name AS studentName,-->
+<!--        st.idcard AS cardNumber,-->
+<!--        CASE WHEN st.sex = 1 THEN '男' WHEN st.sex = 2 THEN '女' ELSE '' END AS sex,-->
+<!--        st.traintype,-->
+<!--        tr.subjectid,-->
+<!--        tr.total_time AS totalTime,-->
+<!--        tr.exam_validtime AS examValidtime,-->
+<!--        tr.reexam_validtime AS reexamValidtime,-->
+<!--        tr.lastexam_validtime AS lastexamValidtime,-->
+<!--        tr.valid_mileage AS validMileage,-->
+<!--        tr.last_traintime AS lastTraintime,-->
+<!--        tr.create_time AS createTime,-->
+<!--        tr.update_time AS updateTime-->
+<!--        FROM-->
+<!--        dt_teach_record tr-->
+<!--        LEFT JOIN dt_school s ON tr.inscode = s.inscode-->
+<!--        LEFT JOIN dt_student st ON tr.stunum = st.stunum-->
+<!--        <where>-->
+<!--            <if test="reqVO.schoolname != null and reqVO.schoolname != ''">-->
+<!--                AND s.schoolname LIKE CONCAT('%', #{reqVO.schoolname}, '%')-->
+<!--            </if>-->
+<!--            <if test="reqVO.studentName != null and reqVO.studentName != ''">-->
+<!--                AND st.student_name LIKE CONCAT('%', #{reqVO.studentName}, '%')-->
+<!--            </if>-->
+<!--            <if test="reqVO.idcard != null and reqVO.idcard != ''">-->
+<!--                AND st.idcard = #{reqVO.idcard}-->
+<!--            </if>-->
+<!--            <if test="reqVO.jurid != null">-->
+<!--                AND s.jurid = #{reqVO.jurid}-->
+<!--            </if>-->
+<!--            <if test="reqVO.district != null and reqVO.district != ''">-->
+<!--                AND s.district = #{reqVO.district}-->
+<!--            </if>-->
+<!--            <if test="reqVO.subjectid != null">-->
+<!--                AND tr.subjectid = #{reqVO.subjectid}-->
+<!--            </if>-->
+<!--            <if test="reqVO.traintype != null and reqVO.traintype != ''">-->
+<!--                AND st.traintype = #{reqVO.traintype}-->
+<!--            </if>-->
+<!--            <if test="reqVO.startTime != null and reqVO.startTime != ''">-->
+<!--                AND tr.last_traintime >= #{reqVO.startTime}-->
+<!--            </if>-->
+<!--            <if test="reqVO.endTime != null and reqVO.endTime != ''">-->
+<!--                AND tr.last_traintime &lt;= #{reqVO.endTime}-->
+<!--            </if>-->
+<!--        </where>-->
+<!--        ORDER BY tr.id DESC-->
+<!--    </select>-->
+    <select id="getPage" resultType="top.rangming.dt.dt174.controller.admin.record.vo.RecordPageResVO">
+        SELECT
+        tr.id AS recnum,
+        s.schoolname,
+        st.student_name AS studentName,
+        st.idcard AS cardNumber,
+        CASE WHEN st.sex = 1 THEN '男' WHEN st.sex = 2 THEN '女' ELSE '' END AS sex,
+        st.traintype,
+        tr.subjectid,
+        tr.total_time AS totalTime,
+        tr.exam_validtime AS examValidtime,
+        tr.reexam_validtime AS reexamValidtime,
+        tr.lastexam_validtime AS lastexamValidtime,
+        tr.valid_mileage AS validMileage,
+        tr.last_traintime AS lastTraintime,
+        tr.create_time AS createTime,
+        tr.update_time AS updateTime
+        FROM
+        dt_teach_record tr
+        LEFT JOIN dt_school s ON tr.inscode = s.inscode
+        LEFT JOIN dt_student st ON tr.stunum = st.stunum
+                <where>
+                    <if test="reqVO.schoolname != null and reqVO.schoolname != ''">
+                        AND s.schoolname LIKE CONCAT('%', #{reqVO.schoolname}, '%')
+                    </if>
+                    <if test="reqVO.studentName != null and reqVO.studentName != ''">
+                        AND st.student_name LIKE CONCAT('%', #{reqVO.studentName}, '%')
+                    </if>
+                    <if test="reqVO.idcard != null and reqVO.idcard != ''">
+                        AND st.idcard = #{reqVO.idcard}
+                    </if>
+        <!--            <if test="reqVO.jurid != null">-->
+        <!--                AND s.jurid = #{reqVO.jurid}-->
+        <!--            </if>-->
+        <!--            <if test="reqVO.district != null and reqVO.district != ''">-->
+        <!--                AND s.district = #{reqVO.district}-->
+        <!--            </if>-->
+                    <if test="reqVO.subjectid != null">
+                        AND tr.subjectid = #{reqVO.subjectid}
+                    </if>
+                    <if test="reqVO.traintype != null and reqVO.traintype != ''">
+                        AND st.traintype = #{reqVO.traintype}
+                    </if>
+                    <if test="reqVO.startTime != null and reqVO.startTime != ''">
+                        AND tr.last_traintime >= #{reqVO.startTime}
+                    </if>
+                    <if test="reqVO.endTime != null and reqVO.endTime != ''">
+                        AND tr.last_traintime &lt;= #{reqVO.endTime}
+                    </if>
+                </where>
+        ORDER BY tr.id DESC
+    </select>
+</mapper>

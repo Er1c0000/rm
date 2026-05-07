@@ -1,0 +1,627 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dtsp.monitor.data.system.pub.mapper.DtSchoolMapper">
+    <resultMap type="DtSchool" id="DtSchoolResult">
+        <result property="id" column="id"/>
+        <result property="inscode" column="inscode"/>
+        <result property="province" column="province"/>
+        <result property="city" column="city"/>
+        <result property="district" column="district"/>
+        <result property="schoolname" column="schoolname"/>
+        <result property="shortname" column="shortname"/>
+        <result property="introduce" column="introduce"/>
+        <result property="licnum" column="licnum"/>
+        <result property="licetime" column="licetime"/>
+        <result property="business" column="business"/>
+        <result property="creditcode" column="creditcode"/>
+        <result property="album" column="album"/>
+        <result property="address" column="address"/>
+        <result property="location" column="location"/>
+        <result property="postcode" column="postcode"/>
+        <result property="legal" column="legal"/>
+        <result property="contact" column="contact"/>
+        <result property="phone" column="phone"/>
+        <result property="busiscope" column="busiscope"/>
+        <result property="busistatus" column="busistatus"/>
+        <result property="schoollevel" column="schoollevel"/>
+        <result property="coachnumber" column="coachnumber"/>
+        <result property="grasupvnum" column="grasupvnum"/>
+        <result property="safmngnum" column="safmngnum"/>
+        <result property="tracarnum" column="tracarnum"/>
+        <result property="classroom" column="classroom"/>
+        <result property="thclassroom" column="thclassroom"/>
+        <result property="praticefield" column="praticefield"/>
+        <result property="reputationLevel" column="reputation_level"/>
+        <result property="reputationStatus" column="reputation_status"/>
+        <result property="photos" column="photos"/>
+        <result property="complaintNum" column="complaint_num"/>
+        <result property="complaintAt" column="complaint_at"/>
+        <result property="sort" column="sort"/>
+        <result property="syncStatus" column="sync_status"/>
+        <result property="checkStatus" column="check_status"/>
+        <result property="createTime" column="create_time"/>
+        <result property="createBy" column="create_by"/>
+        <result property="updateTime" column="update_time"/>
+        <result property="updateBy" column="update_by"/>
+        <result property="deleteTime" column="delete_time"/>
+        <result property="blackStatus" column="black_status"/>
+        <result property="provincename" column="provincename"/>
+        <result property="cityname" column="cityname"/>
+        <result property="districtname" column="districtname"/>
+        <result property="photourl" column="photourl"/>
+        <result property="jurid" column="jurid"/>
+        <result property="jurname" column="jurname"/>
+        <result property="devCount" column="devCount"/>
+        <result property="regCount" column="regCount"/>
+        <result property="drivecode" column="drivecode"/>
+        <result property="syncTime"    column="sync_time"    />
+        <result property="checkTime"    column="check_time"    />
+    </resultMap>
+
+    <sql id="selectDtSchoolVo">
+        select a.id, a.inscode, a.province, a.city, a.district, a.schoolname, a.shortname, a.introduce, a.licnum,
+               a.licetime,a.business, a.creditcode, a.album, a.address, a.location, a.postcode, a.legal,
+               a.contact, a.phone, a.busiscope,a.busistatus, a.schoollevel, a.coachnumber, a.grasupvnum,
+               a.safmngnum, a.tracarnum, a.classroom,a.thclassroom,a.praticefield, a.reputation_level,
+               a.reputation_status, a.photos, a.complaint_num, a.complaint_at,a.sort,a.sync_status,
+               a.check_status, a.create_time, a.create_by, a.update_time, a.update_by, a.delete_time,
+               a.black_status,a.jurid,a.drivecode,a.sync_time,a.check_time,
+               b.name as provincename,
+               c.name as cityname,
+               d.name as districtname,
+               e.url as photourl,
+               f.jurname,
+                (select count(0) from dt_device dev where dev.inscode = a.inscode) as devCount
+         from dt_school a
+         left join dt_city b on a.province = b.code and b.citylevel = '1'
+         left join dt_city c on a.city = c.code and c.citylevel = '2'
+         left join dt_city d on a.district = d.code and d.citylevel = '3'
+         left join dt_file e on a.album = e.file_id
+         left join dt_jurisdiction f on a.jurid = f.jurid
+    </sql>
+
+    <sql id="selectDtSchoolStuVo">
+        select a.id, a.inscode, a.province, a.city, a.district, a.schoolname, a.shortname, a.introduce, a.licnum,
+        a.licetime,a.business, a.creditcode, a.album, a.address, a.location, a.postcode, a.legal,
+        a.contact, a.phone, a.busiscope,a.busistatus, a.schoollevel, a.coachnumber, a.grasupvnum,
+        a.safmngnum, a.tracarnum, a.classroom,a.thclassroom,a.praticefield, a.reputation_level,
+        a.reputation_status, a.photos, a.complaint_num, a.complaint_at,a.sort,a.sync_status,
+        a.check_status, a.create_time, a.create_by, a.update_time, a.update_by, a.delete_time,
+        a.black_status,a.jurid,a.drivecode,a.sync_time,a.check_time,
+        b.name as provincename,
+        c.name as cityname,
+        d.name as districtname,
+        e.url as photourl,
+        f.jurname,
+        ( SELECT count( 0 ) FROM dt_student stu where stu.inscode = a.inscode ) AS stuCount ,
+        ( SELECT count( 0 ) FROM dt_teach_recorddtl dtl where dtl.inscode = a.inscode and dtl.subjectid = '1' ) AS subCount1 ,
+        ( SELECT count( 0 ) FROM dt_teach_recorddtl dtl where dtl.inscode = a.inscode and dtl.subjectid = '2' ) AS subCount2 ,
+        ( SELECT count( 0 ) FROM dt_teach_recorddtl dtl where dtl.inscode = a.inscode and dtl.subjectid = '3' ) AS subCount3 ,
+        ( SELECT count( 0 ) FROM dt_teach_recorddtl dtl where dtl.inscode = a.inscode and dtl.subjectid = '4' ) AS subCount4 ,
+        ( SELECT count( 0 ) FROM dt_teach_recorddtl dtl where dtl.inscode = a.inscode and dtl.subjectid = '5' ) AS subCount5
+        from dt_school a
+        left join dt_city b on a.province = b.code and b.citylevel = '1'
+        left join dt_city c on a.city = c.code and c.citylevel = '2'
+        left join dt_city d on a.district = d.code and d.citylevel = '3'
+        left join dt_file e on a.album = e.file_id
+        left join dt_jurisdiction f on a.jurid = f.jurid
+    </sql>
+
+    <select id="selectDtSchoolList" parameterType="DtSchool" resultMap="DtSchoolResult">
+        select a.id, a.inscode, a.province, a.city, a.district, a.schoolname, a.shortname, a.introduce, a.licnum,
+        a.licetime,a.business, a.creditcode, a.album, a.address, a.location, a.postcode, a.legal,
+        a.contact, a.phone, a.busiscope,a.busistatus, a.schoollevel,
+        ( SELECT count( 0 ) FROM dt_coach coach WHERE coach.inscode = a.inscode ) AS coachnumber,
+        ( SELECT count( 0 ) FROM dt_examine ex WHERE ex.inscode = a.inscode ) AS grasupvnum,
+        ( SELECT count( 0 ) FROM dt_security sec WHERE sec.inscode = a.inscode ) AS safmngnum,
+        ( SELECT count( 0 ) FROM dt_car car WHERE car.inscode = a.inscode ) AS tracarnum,
+        a.classroom,a.thclassroom,a.praticefield, a.reputation_level,
+        a.reputation_status, a.photos, a.complaint_num, a.complaint_at,a.sort,a.sync_status,
+        a.check_status, a.create_time, a.create_by, a.update_time, a.update_by, a.delete_time,
+        a.black_status,a.jurid,a.drivecode,a.sync_time,a.check_time,
+        b.name as provincename,
+        c.name as cityname,
+        d.name as districtname,
+        e.url as photourl,
+        f.jurname,
+        (select count(0) from dt_device dev where dev.inscode = a.inscode) as devCount,
+        (select count(0) from dt_regions reg where reg.inscode = a.inscode) as regCount
+        from dt_school a
+        left join dt_city b on a.province = b.code and b.citylevel = '1'
+        left join dt_city c on a.city = c.code and c.citylevel = '2'
+        left join dt_city d on a.district = d.code and d.citylevel = '3'
+        left join dt_file e on a.album = e.file_id
+        left join dt_jurisdiction f on a.jurid = f.jurid
+
+        <where>
+            <if test="inscode != null  and inscode != ''">and a.inscode = #{inscode}</if>
+            <if test="province != null  and province != ''">and a.province = #{province}</if>
+            <if test="city != null  and city != ''">and a.city = #{city}</if>
+            <if test="district != null  and district != ''">and a.district = #{district}</if>
+            <if test="schoolname != null  and schoolname != ''">and a.schoolname like concat(concat('%', #{schoolname}),
+                '%')
+            </if>
+            <if test="shortname != null  and shortname != ''">and a.shortname like concat(concat('%', #{shortname}),
+                '%')
+            </if>
+            <if test="introduce != null  and introduce != ''">and a.introduce = #{introduce}</if>
+            <if test="licnum != null  and licnum != ''">and a.licnum = #{licnum}</if>
+            <if test="licetime != null  and licetime != ''">and a.licetime = #{licetime}</if>
+            <if test="business != null  and business != ''">and a.business = #{business}</if>
+            <if test="creditcode != null  and creditcode != ''">and a.creditcode = #{creditcode}</if>
+            <if test="album != null  and album != ''">and a.album = #{album}</if>
+            <if test="address != null  and address != ''">and a.address = #{address}</if>
+            <if test="location != null  and location != ''">and a.location = #{location}</if>
+            <if test="postcode != null  and postcode != ''">and a.postcode = #{postcode}</if>
+            <if test="legal != null  and legal != ''">and a.legal = #{legal}</if>
+            <if test="contact != null  and contact != ''">and a.contact = #{contact}</if>
+            <if test="phone != null  and phone != ''">and a.phone = #{phone}</if>
+            <if test="busiscope != null  and busiscope != ''">and a.busiscope = #{busiscope}</if>
+            <if test="busistatus != null ">and a.busistatus = #{busistatus}</if>
+            <if test="schoollevel != null ">and a.schoollevel = #{schoollevel}</if>
+            <if test="coachnumber != null  and coachnumber != ''">and a.coachnumber = #{coachnumber}</if>
+            <if test="grasupvnum != null  and grasupvnum != ''">and a.grasupvnum = #{grasupvnum}</if>
+            <if test="safmngnum != null  and safmngnum != ''">and a.safmngnum = #{safmngnum}</if>
+            <if test="tracarnum != null  and tracarnum != ''">and a.tracarnum = #{tracarnum}</if>
+            <if test="classroom != null  and classroom != ''">and a.classroom = #{classroom}</if>
+            <if test="thclassroom != null  and thclassroom != ''">and a.thclassroom = #{thclassroom}</if>
+            <if test="praticefield != null  and praticefield != ''">and a.praticefield = #{praticefield}</if>
+            <if test="reputationLevel != null ">and a.reputation_level = #{reputationLevel}</if>
+            <if test="reputationStatus != null ">and a.reputation_status = #{reputationStatus}</if>
+            <if test="photos != null  and photos != ''">and a.photos = #{photos}</if>
+            <if test="complaintNum != null ">and a.complaint_num = #{complaintNum}</if>
+            <if test="complaintAt != null ">and a.complaint_at = #{complaintAt}</if>
+            <if test="sort != null ">and a.sort = #{sort}</if>
+            <if test="syncStatus != null ">and a.sync_status = #{syncStatus}</if>
+            <if test="checkStatus != null ">and a.check_status = #{checkStatus}</if>
+            <if test="deleteTime != null ">and a.delete_time = #{deleteTime}</if>
+            <if test="blackStatus != null ">and a.black_status = #{blackStatus}</if>
+            <if test="jurid != null ">and a.jurid = #{jurid}</if>
+            <if test="ids != null and ids.length > 0 ">and a.id in
+                <foreach item="id" collection="ids" open="(" separator="," close=")">
+                    #{id}
+                </foreach>
+            </if>
+            <if test="jurids != null and jurids.size() > 0 ">and a.jurid in
+                <foreach item="jurid" collection="jurids" open="(" separator="," close=")">
+                    #{jurid}
+                </foreach>
+            </if>
+            <if test="schoolids != null and schoolids.size() > 0 ">and a.id in
+                <foreach item="schoolid" collection="schoolids" open="(" separator="," close=")">
+                    #{schoolid}
+                </foreach>
+            </if>
+        </where>
+    </select>
+
+    <select id="selectDtSchoolStuList" parameterType="DtSchool" resultType="com.dtsp.monitor.data.system.pub.Vo.student.DtSchoolStuTotalVo">
+        <include refid="selectDtSchoolStuVo"/>
+        <where>
+            <if test="inscode != null  and inscode != ''">and a.inscode = #{inscode}</if>
+            <if test="province != null  and province != ''">and a.province = #{province}</if>
+            <if test="city != null  and city != ''">and a.city = #{city}</if>
+            <if test="district != null  and district != ''">and a.district = #{district}</if>
+            <if test="schoolname != null  and schoolname != ''">and a.schoolname like concat(concat('%', #{schoolname}),
+                '%')
+            </if>
+            <if test="shortname != null  and shortname != ''">and a.shortname like concat(concat('%', #{shortname}),
+                '%')
+            </if>
+            <if test="introduce != null  and introduce != ''">and a.introduce = #{introduce}</if>
+            <if test="licnum != null  and licnum != ''">and a.licnum = #{licnum}</if>
+            <if test="licetime != null  and licetime != ''">and a.licetime = #{licetime}</if>
+            <if test="business != null  and business != ''">and a.business = #{business}</if>
+            <if test="creditcode != null  and creditcode != ''">and a.creditcode = #{creditcode}</if>
+            <if test="album != null  and album != ''">and a.album = #{album}</if>
+            <if test="address != null  and address != ''">and a.address = #{address}</if>
+            <if test="location != null  and location != ''">and a.location = #{location}</if>
+            <if test="postcode != null  and postcode != ''">and a.postcode = #{postcode}</if>
+            <if test="legal != null  and legal != ''">and a.legal = #{legal}</if>
+            <if test="contact != null  and contact != ''">and a.contact = #{contact}</if>
+            <if test="phone != null  and phone != ''">and a.phone = #{phone}</if>
+            <if test="busiscope != null  and busiscope != ''">and a.busiscope = #{busiscope}</if>
+            <if test="busistatus != null ">and a.busistatus = #{busistatus}</if>
+            <if test="schoollevel != null ">and a.schoollevel = #{schoollevel}</if>
+            <if test="coachnumber != null  and coachnumber != ''">and a.coachnumber = #{coachnumber}</if>
+            <if test="grasupvnum != null  and grasupvnum != ''">and a.grasupvnum = #{grasupvnum}</if>
+            <if test="safmngnum != null  and safmngnum != ''">and a.safmngnum = #{safmngnum}</if>
+            <if test="tracarnum != null  and tracarnum != ''">and a.tracarnum = #{tracarnum}</if>
+            <if test="classroom != null  and classroom != ''">and a.classroom = #{classroom}</if>
+            <if test="thclassroom != null  and thclassroom != ''">and a.thclassroom = #{thclassroom}</if>
+            <if test="praticefield != null  and praticefield != ''">and a.praticefield = #{praticefield}</if>
+            <if test="reputationLevel != null ">and a.reputation_level = #{reputationLevel}</if>
+            <if test="reputationStatus != null ">and a.reputation_status = #{reputationStatus}</if>
+            <if test="photos != null  and photos != ''">and a.photos = #{photos}</if>
+            <if test="complaintNum != null ">and a.complaint_num = #{complaintNum}</if>
+            <if test="complaintAt != null ">and a.complaint_at = #{complaintAt}</if>
+            <if test="sort != null ">and a.sort = #{sort}</if>
+            <if test="syncStatus != null ">and a.sync_status = #{syncStatus}</if>
+            <if test="checkStatus != null ">and a.check_status = #{checkStatus}</if>
+            <if test="deleteTime != null ">and a.delete_time = #{deleteTime}</if>
+            <if test="blackStatus != null ">and a.black_status = #{blackStatus}</if>
+            <if test="jurid != null ">and a.jurid = #{jurid}</if>
+            <if test="ids != null and ids.length > 0 ">and a.id in
+                <foreach item="id" collection="ids" open="(" separator="," close=")">
+                    #{id}
+                </foreach>
+            </if>
+            <if test="jurids != null and jurids.size() > 0 ">and a.jurid in
+                <foreach item="jurid" collection="jurids" open="(" separator="," close=")">
+                    #{jurid}
+                </foreach>
+            </if>
+            <if test="schoolids != null and schoolids.size() > 0 ">and a.id in
+                <foreach item="schoolid" collection="schoolids" open="(" separator="," close=")">
+                    #{schoolid}
+                </foreach>
+            </if>
+        </where>
+    </select>
+
+    <insert id="insertDtSchool" parameterType="DtSchool">
+        insert into dt_school
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="inscode != null">inscode,</if>
+            <if test="province != null and province != ''">province,</if>
+            <if test="city != null and city != ''">city,</if>
+            <if test="district != null and district != ''">district,</if>
+            <if test="schoolname != null and schoolname != ''">schoolname,</if>
+            <if test="shortname != null and shortname != ''">shortname,</if>
+            <if test="introduce != null">introduce,</if>
+            <if test="licnum != null and licnum != ''">licnum,</if>
+            <if test="licetime != null and licetime != ''">licetime,</if>
+            <if test="business != null">business,</if>
+            <if test="creditcode != null">creditcode,</if>
+            <if test="album != null">album,</if>
+            <if test="address != null and address != ''">address,</if>
+            <if test="location != null">location,</if>
+            <if test="postcode != null and postcode != ''">postcode,</if>
+            <if test="legal != null and legal != ''">legal,</if>
+            <if test="contact != null and contact != ''">contact,</if>
+            <if test="phone != null and phone != ''">phone,</if>
+            <if test="busiscope != null and busiscope != ''">busiscope,</if>
+            <if test="busistatus != null">busistatus,</if>
+            <if test="schoollevel != null">schoollevel,</if>
+            <if test="coachnumber != null and coachnumber != ''">coachnumber,</if>
+            <if test="grasupvnum != null and grasupvnum != ''">grasupvnum,</if>
+            <if test="safmngnum != null and safmngnum != ''">safmngnum,</if>
+            <if test="tracarnum != null and tracarnum != ''">tracarnum,</if>
+            <if test="classroom != null">classroom,</if>
+            <if test="thclassroom != null">thclassroom,</if>
+            <if test="praticefield != null and praticefield != ''">praticefield,</if>
+            <if test="reputationLevel != null">reputation_level,</if>
+            <if test="reputationStatus != null">reputation_status,</if>
+            <if test="photos != null">photos,</if>
+            <if test="complaintNum != null">complaint_num,</if>
+            <if test="complaintAt != null">complaint_at,</if>
+            <if test="sort != null">sort,</if>
+            <if test="syncStatus != null">sync_status,</if>
+            <if test="checkStatus != null">check_status,</if>
+            create_time,
+            <if test="createBy != null">create_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="deleteTime != null">delete_time,</if>
+            <if test="blackStatus != null">black_status,</if>
+            <if test="drivecode != null">drivecode,</if>
+            <if test="syncTime != null">sync_time,</if>
+            <if test="checkTime != null">check_time,</if>
+            <if test="jurid != null">jurid,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="inscode != null">#{inscode},</if>
+            <if test="province != null and province != ''">#{province},</if>
+            <if test="city != null and city != ''">#{city},</if>
+            <if test="district != null and district != ''">#{district},</if>
+            <if test="schoolname != null and schoolname != ''">#{schoolname},</if>
+            <if test="shortname != null and shortname != ''">#{shortname},</if>
+            <if test="introduce != null">#{introduce},</if>
+            <if test="licnum != null and licnum != ''">#{licnum},</if>
+            <if test="licetime != null and licetime != ''">#{licetime},</if>
+            <if test="business != null">#{business},</if>
+            <if test="creditcode != null">#{creditcode},</if>
+            <if test="album != null">#{album},</if>
+            <if test="address != null and address != ''">#{address},</if>
+            <if test="location != null">#{location},</if>
+            <if test="postcode != null and postcode != ''">#{postcode},</if>
+            <if test="legal != null and legal != ''">#{legal},</if>
+            <if test="contact != null and contact != ''">#{contact},</if>
+            <if test="phone != null and phone != ''">#{phone},</if>
+            <if test="busiscope != null and busiscope != ''">#{busiscope},</if>
+            <if test="busistatus != null">#{busistatus},</if>
+            <if test="schoollevel != null">#{schoollevel},</if>
+            <if test="coachnumber != null and coachnumber != ''">#{coachnumber},</if>
+            <if test="grasupvnum != null and grasupvnum != ''">#{grasupvnum},</if>
+            <if test="safmngnum != null and safmngnum != ''">#{safmngnum},</if>
+            <if test="tracarnum != null and tracarnum != ''">#{tracarnum},</if>
+            <if test="classroom != null">#{classroom},</if>
+            <if test="thclassroom != null">#{thclassroom},</if>
+            <if test="praticefield != null and praticefield != ''">#{praticefield},</if>
+            <if test="reputationLevel != null">#{reputationLevel},</if>
+            <if test="reputationStatus != null">#{reputationStatus},</if>
+            <if test="photos != null">#{photos},</if>
+            <if test="complaintNum != null">#{complaintNum},</if>
+            <if test="complaintAt != null">#{complaintAt},</if>
+            <if test="sort != null">#{sort},</if>
+            <if test="syncStatus != null">#{syncStatus},</if>
+            <if test="checkStatus != null">#{checkStatus},</if>
+            now(),
+            <if test="createBy != null">#{createBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="deleteTime != null">#{deleteTime},</if>
+            <if test="blackStatus != null">#{blackStatus},</if>
+            <if test="syncTime != null">#{syncTime},</if>
+            <if test="checkTime != null">#{checkTime},</if>
+            <if test="jurid != null">#{jurid},</if>
+        </trim>
+    </insert>
+
+    <update id="updateDtSchool" parameterType="DtSchool">
+        update dt_school
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="inscode != null">inscode = #{inscode},</if>
+            <if test="province != null and province != ''">province = #{province},</if>
+            <if test="city != null and city != ''">city = #{city},</if>
+            <if test="district != null and district != ''">district = #{district},</if>
+            <if test="schoolname != null and schoolname != ''">schoolname = #{schoolname},</if>
+            <if test="shortname != null and shortname != ''">shortname = #{shortname},</if>
+            <if test="introduce != null">introduce = #{introduce},</if>
+            <if test="licnum != null and licnum != ''">licnum = #{licnum},</if>
+            <if test="licetime != null and licetime != ''">licetime = #{licetime},</if>
+            <if test="business != null">business = #{business},</if>
+            <if test="creditcode != null">creditcode = #{creditcode},</if>
+            <if test="album != null">album = #{album},</if>
+            <if test="address != null and address != ''">address = #{address},</if>
+            <if test="location != null">location = #{location},</if>
+            <if test="postcode != null and postcode != ''">postcode = #{postcode},</if>
+            <if test="legal != null and legal != ''">legal = #{legal},</if>
+            <if test="contact != null and contact != ''">contact = #{contact},</if>
+            <if test="phone != null and phone != ''">phone = #{phone},</if>
+            <if test="busiscope != null and busiscope != ''">busiscope = #{busiscope},</if>
+            <if test="busistatus != null">busistatus = #{busistatus},</if>
+            <if test="schoollevel != null">schoollevel = #{schoollevel},</if>
+            <if test="coachnumber != null and coachnumber != ''">coachnumber = #{coachnumber},</if>
+            <if test="grasupvnum != null and grasupvnum != ''">grasupvnum = #{grasupvnum},</if>
+            <if test="safmngnum != null and safmngnum != ''">safmngnum = #{safmngnum},</if>
+            <if test="tracarnum != null and tracarnum != ''">tracarnum = #{tracarnum},</if>
+            <if test="classroom != null">classroom = #{classroom},</if>
+            <if test="thclassroom != null">thclassroom = #{thclassroom},</if>
+            <if test="praticefield != null and praticefield != ''">praticefield = #{praticefield},</if>
+            <if test="reputationLevel != null">reputation_level = #{reputationLevel},</if>
+            <if test="reputationStatus != null">reputation_status = #{reputationStatus},</if>
+            <if test="photos != null">photos = #{photos},</if>
+            <if test="complaintNum != null">complaint_num = #{complaintNum},</if>
+            <if test="complaintAt != null">complaint_at = #{complaintAt},</if>
+            <if test="sort != null">sort = #{sort},</if>
+            <if test="syncStatus != null">sync_status = #{syncStatus},</if>
+            <if test="checkStatus != null">check_status = #{checkStatus},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            update_time = now(),
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="deleteTime != null">delete_time = #{deleteTime},</if>
+            <if test="blackStatus != null">black_status = #{blackStatus},</if>
+            <if test="drivecode != null">drivecode = #{drivecode},</if>
+            <if test="syncTime != null">sync_time = #{syncTime},</if>
+            <if test="checkTime != null">check_time = #{checkTime},</if>
+            <if test="jurid != null">jurid = #{jurid},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <select id="selectDtSchoolById" parameterType="Long" resultMap="DtSchoolResult">
+        <include refid="selectDtSchoolVo"/>
+        where a.id = #{id}
+    </select>
+
+    <delete id="deleteDtSchoolById" parameterType="Long">
+        delete from dt_school where id = #{id}
+    </delete>
+
+    <delete id="deleteDtSchoolByIds" parameterType="String">
+        delete from dt_school where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <select id="queryBySchoolName" parameterType="java.lang.String" resultMap="DtSchoolResult">
+        <include refid="selectDtSchoolVo"/>
+        where a.schoolname = #{schoolname,jdbcType=VARCHAR}
+    </select>
+
+    <select id="queryByInscode" parameterType="java.lang.String" resultMap="DtSchoolResult">
+        <include refid="selectDtSchoolVo"/>
+        where a.inscode = #{inscode,jdbcType=VARCHAR}
+    </select>
+
+    <update id="changeSyncStatus" parameterType="map">
+        update dt_school set
+        sync_status = #{syncStatus},
+        sync_time = now()
+        where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </update>
+
+    <update id="changeCheckStatus" parameterType="map">
+        update dt_school set
+        check_status = #{checkStatus},
+        check_time = now()
+        where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </update>
+
+    <update id="changeBlackStatus" parameterType="map">
+        update dt_school set
+        black_status = #{blackStatus},
+        update_time = now()
+        where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </update>
+
+    <update id="changeStatus" parameterType="map">
+        update dt_school set
+        busistatus = #{status},
+        update_time = now()
+        where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </update>
+
+    <select id="calSchoolCnt" resultType="java.lang.Integer">
+       SELECT count(schoolname) FROM dt_school
+        <where>
+            busistatus = 1
+            <if test="jurids != null and jurids.size() > 0 ">and jurid in
+                <foreach item="jurid" collection="jurids" open="(" separator="," close=")">
+                    #{jurid}
+                </foreach>
+            </if>
+            <if test="schoolids != null and schoolids.size() > 0 ">and id in
+                <foreach item="schoolid" collection="schoolids" open="(" separator="," close=")">
+                    #{schoolid}
+                </foreach>
+            </if>
+        </where>
+    </select>
+
+    <select id="selectSchoolidsByUserid" parameterType="map" resultType="Long">
+        SELECT schoolid FROM dt_user_school where user_id = #{userId}
+    </select>
+
+    <select id="querySchoolByDistrict" resultType="com.dtsp.monitor.data.system.pub.Vo.SchoolDistrictVo">
+        SELECT a.inscode,a.schoolname,a.district,b.`name` AS districtName
+        FROM dt_school a
+        LEFT JOIN dt_city b ON a.district = b.`code`
+        <where>
+            a.busistatus = 1
+            <if test="jurids != null and jurids.size() > 0 ">and a.jurid in
+                <foreach item="jurid" collection="jurids" open="(" separator="," close=")">
+                    #{jurid}
+                </foreach>
+            </if>
+            <if test="schoolids != null and schoolids.size() > 0 ">and a.id in
+                <foreach item="schoolid" collection="schoolids" open="(" separator="," close=")">
+                    #{schoolid}
+                </foreach>
+            </if>
+        </where>
+    </select>
+
+
+    <select id="calSchoolCntByDistrict" resultType="com.dtsp.monitor.data.system.pub.Vo.RealCntVo">
+        SELECT district,b.`name` AS districtName,cnt
+        FROM
+        (
+        SELECT
+        district,
+        count(1) AS cnt
+        FROM
+        dt_school
+        GROUP BY
+        district
+        ) a
+        LEFT JOIN dt_city b ON a.district = b.`code`
+        ORDER BY district
+    </select>
+
+    <select id="queryByInscodes" parameterType="String" resultMap="DtSchoolResult">
+        select a.inscode, a.province, a.city,a.district,a.schoolname,
+        b.jurname,
+        c.name as districtname
+        from dt_school a
+        left join dt_jurisdiction b on a.jurid = b.jurid
+        left join dt_city c on a.district = c.code and c.citylevel = '3'
+
+        <where>
+            <if test="inscodes != null and inscodes.size() > 0 ">and a.inscode in
+                <foreach item="inscode" collection="inscodes" open="(" separator="," close=")">
+                    #{inscode}
+                </foreach>
+            </if>
+        </where>
+    </select>
+    <select id="queryBySchoolname" parameterType="String" resultMap="DtSchoolResult">
+        select a.inscode
+        from dt_school a
+        <where>
+            <if test="schoolname != null  and schoolname != ''">and a.schoolname like concat(concat('%', #{schoolname}),
+                '%')
+            </if>
+        </where>
+    </select>
+
+    <select id="selectDtSchoolStatusList" parameterType="DtSchool" resultType="com.dtsp.monitor.data.system.pub.Vo.student.DtSchoolStatusTotalVo">
+        select a.busistatus, count(a.busistatus) as count from
+        dt_school a left join dt_jurisdiction f on a.jurid = f.jurid
+        <where>
+            <if test="jurid != null ">and a.jurid = #{jurid}</if>
+            <if test="ids != null and ids.length > 0 ">and a.id in
+                <foreach item="id" collection="ids" open="(" separator="," close=")">
+                    #{id}
+                </foreach>
+            </if>
+            <if test="jurids != null and jurids.size() > 0 ">and a.jurid in
+                <foreach item="jurid" collection="jurids" open="(" separator="," close=")">
+                    #{jurid}
+                </foreach>
+            </if>
+            <if test="schoolids != null and schoolids.size() > 0 ">and a.id in
+                <foreach item="schoolid" collection="schoolids" open="(" separator="," close=")">
+                    #{schoolid}
+                </foreach>
+            </if>
+        </where>
+        group by busistatus
+    </select>
+
+    <select id="querySchoolUnCheckByDistrict" resultType="java.lang.Long">
+        SELECT count(0) as schoolUnCheck
+        FROM dt_school a
+        LEFT JOIN dt_city b ON a.district = b.`code`
+        <where>
+            a.busistatus = 1 and a.check_status in( 0,3)
+            <if test="jurids != null and jurids.size() > 0 ">and a.jurid in
+                <foreach item="jurid" collection="jurids" open="(" separator="," close=")">
+                    #{jurid}
+                </foreach>
+            </if>
+            <if test="schoolids != null and schoolids.size() > 0 ">and a.id in
+                <foreach item="schoolid" collection="schoolids" open="(" separator="," close=")">
+                    #{schoolid}
+                </foreach>
+            </if>
+        </where>
+    </select>
+
+    <select id="querySchoolCheckByDistrict" resultType="java.lang.Long">
+        SELECT count(0) as schoolCheck
+        FROM dt_school a
+        LEFT JOIN dt_city b ON a.district = b.`code`
+        <where>
+            a.busistatus = 1 and a.check_status in( 1,2) and DATE(a.check_time) = CURDATE()
+            <if test="jurids != null and jurids.size() > 0 ">and a.jurid in
+                <foreach item="jurid" collection="jurids" open="(" separator="," close=")">
+                    #{jurid}
+                </foreach>
+            </if>
+            <if test="schoolids != null and schoolids.size() > 0 ">and a.id in
+                <foreach item="schoolid" collection="schoolids" open="(" separator="," close=")">
+                    #{schoolid}
+                </foreach>
+            </if>
+        </where>
+    </select>
+
+</mapper>

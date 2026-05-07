@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dtsp.monitor.data.system.pub.mapper.DtTransferCoachMapper">
+
+    <resultMap type="DtTransferCoach" id="DtTransferCoachResult">
+        <result property="id"    column="id"    />
+        <result property="transfernum"    column="transfernum"    />
+        <result property="inscode"    column="inscode"    />
+        <result property="schoolName"    column="school_name"    />
+        <result property="insideMark"    column="inside_mark"    />
+        <result property="coachName"    column="coach_name"    />
+        <result property="sex"    column="sex"    />
+        <result property="idcard"    column="idcard"    />
+        <result property="mobile"    column="mobile"    />
+        <result property="address"    column="address"    />
+        <result property="photo"    column="photo"    />
+        <result property="photo1"    column="photo1"    />
+        <result property="photo2"    column="photo2"    />
+        <result property="photo3"    column="photo3"    />
+        <result property="photo4"    column="photo4"    />
+        <result property="fingerprint"    column="fingerprint"    />
+        <result property="drilicenseprint"    column="drilicenseprint"    />
+        <result property="drilicence"    column="drilicence"    />
+        <result property="fstdrilicdate"    column="fstdrilicdate"    />
+        <result property="occupationno"    column="occupationno"    />
+        <result property="occupationlevel"    column="occupationlevel"    />
+        <result property="teachingsubjects"    column="teachingsubjects"    />
+        <result property="dripermitted"    column="dripermitted"    />
+        <result property="teachpermitted"    column="teachpermitted"    />
+        <result property="employstatus"    column="employstatus"    />
+        <result property="hiredate"    column="hiredate"    />
+        <result property="leavedate"    column="leavedate"    />
+        <result property="syncStatus"    column="sync_status"    />
+        <result property="checkStatus"    column="check_status"    />
+        <result property="sourceType"    column="source_type"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="updateBy"    column="update_by"    />
+    </resultMap>
+
+    <sql id="selectDtTransferCoachVo">
+        select id, transfernum, inscode, school_name, inside_mark, coach_name, sex, idcard, mobile, address, photo, photo1, photo2, photo3, photo4, fingerprint, drilicenseprint, drilicence, fstdrilicdate, occupationno, occupationlevel, teachingsubjects, dripermitted, teachpermitted, employstatus, hiredate, leavedate, sync_status, check_status, source_type, create_time, create_by, update_time, update_by from dt_transfer_coach
+    </sql>
+
+    <select id="selectDtTransferCoachList" parameterType="DtTransferCoach" resultMap="DtTransferCoachResult">
+        <include refid="selectDtTransferCoachVo"/>
+        <where>
+            <if test="transfernum != null  and transfernum != ''"> and transfernum = #{transfernum}</if>
+            <if test="inscode != null  and inscode != ''"> and inscode = #{inscode}</if>
+            <if test="insideMark != null  and insideMark != ''"> and inside_mark = #{insideMark}</if>
+            <if test="coachName != null  and coachName != ''"> and coach_name like concat(concat('%', #{coachName}), '%')</if>
+            <if test="sex != null "> and sex = #{sex}</if>
+            <if test="idcard != null  and idcard != ''"> and idcard = #{idcard}</if>
+            <if test="mobile != null  and mobile != ''"> and mobile = #{mobile}</if>
+            <if test="address != null  and address != ''"> and address = #{address}</if>
+            <if test="photo != null  and photo != ''"> and photo = #{photo}</if>
+            <if test="photo1 != null  and photo1 != ''"> and photo1 = #{photo1}</if>
+            <if test="photo2 != null  and photo2 != ''"> and photo2 = #{photo2}</if>
+            <if test="photo3 != null  and photo3 != ''"> and photo3 = #{photo3}</if>
+            <if test="photo4 != null  and photo4 != ''"> and photo4 = #{photo4}</if>
+            <if test="fingerprint != null  and fingerprint != ''"> and fingerprint = #{fingerprint}</if>
+            <if test="drilicenseprint != null  and drilicenseprint != ''"> and drilicenseprint = #{drilicenseprint}</if>
+            <if test="drilicence != null  and drilicence != ''"> and drilicence = #{drilicence}</if>
+            <if test="fstdrilicdate != null  and fstdrilicdate != ''"> and fstdrilicdate = #{fstdrilicdate}</if>
+            <if test="occupationno != null  and occupationno != ''"> and occupationno = #{occupationno}</if>
+            <if test="occupationlevel != null "> and occupationlevel = #{occupationlevel}</if>
+            <if test="teachingsubjects != null  and teachingsubjects != ''"> and teachingsubjects = #{teachingsubjects}</if>
+            <if test="dripermitted != null  and dripermitted != ''"> and dripermitted = #{dripermitted}</if>
+            <if test="teachpermitted != null  and teachpermitted != ''"> and teachpermitted = #{teachpermitted}</if>
+            <if test="employstatus != null "> and employstatus = #{employstatus}</if>
+            <if test="hiredate != null  and hiredate != ''"> and hiredate = #{hiredate}</if>
+            <if test="leavedate != null  and leavedate != ''"> and leavedate = #{leavedate}</if>
+            <if test="syncStatus != null "> and sync_status = #{syncStatus}</if>
+            <if test="checkStatus != null "> and check_status = #{checkStatus}</if>
+            <if test="sourceType != null "> and source_type = #{sourceType}</if>
+            <if test="ids != null and ids.length > 0 ">and id in
+                <foreach item="id" collection="ids" open="(" separator="," close=")">
+                    #{id}
+                </foreach>
+            </if>
+            <if test="jurids != null and jurids.size() > 0 ">and inscode in(
+                select inscode from dt_school where jurid in
+                <foreach item="jurid" collection="jurids" open="(" separator="," close=")">
+                    #{jurid}
+                </foreach>
+                )
+            </if>
+            <if test="schoolids != null and schoolids.size() > 0 ">and inscode in(
+                select inscode from dt_school where id in
+                <foreach item="schoolid" collection="schoolids" open="(" separator="," close=")">
+                    #{schoolid}
+                </foreach>
+                )
+            </if>
+            <if test="inscodes != null and inscodes.size() > 0 ">and inscode in
+                <foreach item="inscode" collection="inscodes" open="(" separator="," close=")">
+                    #{inscode}
+                </foreach>
+            </if>
+        </where>
+    </select>
+
+    <select id="selectDtTransferCoachById" parameterType="Long" resultMap="DtTransferCoachResult">
+    </select>
+
+    <insert id="insertDtTransferCoach" parameterType="DtTransferCoach">
+        insert into dt_transfer_coach
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="transfernum != null">transfernum,</if>
+            <if test="inscode != null and inscode != ''">inscode,</if>
+            <if test="schoolName != null">school_name,</if>
+            <if test="insideMark != null">inside_mark,</if>
+            <if test="coachName != null and coachName != ''">coach_name,</if>
+            <if test="sex != null">sex,</if>
+            <if test="idcard != null and idcard != ''">idcard,</if>
+            <if test="mobile != null and mobile != ''">mobile,</if>
+            <if test="address != null">address,</if>
+            <if test="photo != null">photo,</if>
+            <if test="photo1 != null">photo1,</if>
+            <if test="photo2 != null">photo2,</if>
+            <if test="photo3 != null">photo3,</if>
+            <if test="photo4 != null">photo4,</if>
+            <if test="fingerprint != null">fingerprint,</if>
+            <if test="drilicenseprint != null">drilicenseprint,</if>
+            <if test="drilicence != null and drilicence != ''">drilicence,</if>
+            <if test="fstdrilicdate != null and fstdrilicdate != ''">fstdrilicdate,</if>
+            <if test="occupationno != null">occupationno,</if>
+            <if test="occupationlevel != null">occupationlevel,</if>
+            <if test="teachingsubjects != null">teachingsubjects,</if>
+            <if test="dripermitted != null and dripermitted != ''">dripermitted,</if>
+            <if test="teachpermitted != null and teachpermitted != ''">teachpermitted,</if>
+            <if test="employstatus != null">employstatus,</if>
+            <if test="hiredate != null and hiredate != ''">hiredate,</if>
+            <if test="leavedate != null">leavedate,</if>
+            <if test="syncStatus != null">sync_status,</if>
+            <if test="checkStatus != null">check_status,</if>
+            <if test="sourceType != null">source_type,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="updateBy != null">update_by,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="transfernum != null">#{transfernum},</if>
+            <if test="inscode != null and inscode != ''">#{inscode},</if>
+            <if test="schoolName != null">#{schoolName},</if>
+            <if test="insideMark != null">#{insideMark},</if>
+            <if test="coachName != null and coachName != ''">#{coachName},</if>
+            <if test="sex != null">#{sex},</if>
+            <if test="idcard != null and idcard != ''">#{idcard},</if>
+            <if test="mobile != null and mobile != ''">#{mobile},</if>
+            <if test="address != null">#{address},</if>
+            <if test="photo != null">#{photo},</if>
+            <if test="photo1 != null">#{photo1},</if>
+            <if test="photo2 != null">#{photo2},</if>
+            <if test="photo3 != null">#{photo3},</if>
+            <if test="photo4 != null">#{photo4},</if>
+            <if test="fingerprint != null">#{fingerprint},</if>
+            <if test="drilicenseprint != null">#{drilicenseprint},</if>
+            <if test="drilicence != null and drilicence != ''">#{drilicence},</if>
+            <if test="fstdrilicdate != null and fstdrilicdate != ''">#{fstdrilicdate},</if>
+            <if test="occupationno != null">#{occupationno},</if>
+            <if test="occupationlevel != null">#{occupationlevel},</if>
+            <if test="teachingsubjects != null">#{teachingsubjects},</if>
+            <if test="dripermitted != null and dripermitted != ''">#{dripermitted},</if>
+            <if test="teachpermitted != null and teachpermitted != ''">#{teachpermitted},</if>
+            <if test="employstatus != null">#{employstatus},</if>
+            <if test="hiredate != null and hiredate != ''">#{hiredate},</if>
+            <if test="leavedate != null">#{leavedate},</if>
+            <if test="syncStatus != null">#{syncStatus},</if>
+            <if test="checkStatus != null">#{checkStatus},</if>
+            <if test="sourceType != null">#{sourceType},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+        </trim>
+    </insert>
+
+    <update id="updateDtTransferCoach" parameterType="DtTransferCoach">
+        update dt_transfer_coach
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="transfernum != null">transfernum = #{transfernum},</if>
+            <if test="inscode != null and inscode != ''">inscode = #{inscode},</if>
+            <if test="schoolName != null">school_name = #{schoolName},</if>
+            <if test="insideMark != null">inside_mark = #{insideMark},</if>
+            <if test="coachName != null and coachName != ''">coach_name = #{coachName},</if>
+            <if test="sex != null">sex = #{sex},</if>
+            <if test="idcard != null and idcard != ''">idcard = #{idcard},</if>
+            <if test="mobile != null and mobile != ''">mobile = #{mobile},</if>
+            <if test="address != null">address = #{address},</if>
+            <if test="photo != null">photo = #{photo},</if>
+            <if test="photo1 != null">photo1 = #{photo1},</if>
+            <if test="photo2 != null">photo2 = #{photo2},</if>
+            <if test="photo3 != null">photo3 = #{photo3},</if>
+            <if test="photo4 != null">photo4 = #{photo4},</if>
+            <if test="fingerprint != null">fingerprint = #{fingerprint},</if>
+            <if test="drilicenseprint != null">drilicenseprint = #{drilicenseprint},</if>
+            <if test="drilicence != null and drilicence != ''">drilicence = #{drilicence},</if>
+            <if test="fstdrilicdate != null and fstdrilicdate != ''">fstdrilicdate = #{fstdrilicdate},</if>
+            <if test="occupationno != null">occupationno = #{occupationno},</if>
+            <if test="occupationlevel != null">occupationlevel = #{occupationlevel},</if>
+            <if test="teachingsubjects != null">teachingsubjects = #{teachingsubjects},</if>
+            <if test="dripermitted != null and dripermitted != ''">dripermitted = #{dripermitted},</if>
+            <if test="teachpermitted != null and teachpermitted != ''">teachpermitted = #{teachpermitted},</if>
+            <if test="employstatus != null">employstatus = #{employstatus},</if>
+            <if test="hiredate != null and hiredate != ''">hiredate = #{hiredate},</if>
+            <if test="leavedate != null">leavedate = #{leavedate},</if>
+            <if test="syncStatus != null">sync_status = #{syncStatus},</if>
+            <if test="checkStatus != null">check_status = #{checkStatus},</if>
+            <if test="sourceType != null">source_type = #{sourceType},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteDtTransferCoachById" parameterType="Long">
+        delete from dt_transfer_coach where id = #{id}
+    </delete>
+
+    <delete id="deleteDtTransferCoachByIds" parameterType="String">
+        delete from dt_transfer_coach where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

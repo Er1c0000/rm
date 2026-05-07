@@ -1,0 +1,42 @@
+# Tomcat
+server:
+  port: 6590
+
+
+# Spring
+spring:
+  application:
+    # 应用名称
+    name: dtsp-web-tocc
+  profiles:
+    active: ${DTSP_PROFILES:dev}
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    serialization:
+      write-dates-as-timestamps: false
+  cloud:
+    nacos:
+      discovery:
+        server-addr: ${DTSP_NACOS_URL:118.31.60.41:8848}
+        namespace: ${DTSP_NACOS_NAMESPACE:wyx-dev}
+      config:
+        server-addr: ${DTSP_NACOS_URL:118.31.60.41:8848}
+        namespace: ${DTSP_NACOS_NAMESPACE:wyx-dev}
+        # 配置文件格式
+        file-extension: yaml
+        # 共享配置
+        shared-configs:
+          - data-id: ${DTSP_NACOS_SHARED_CONFIG:dtsp.yaml}
+            # 让扩展配置刷新
+            refresh: true
+        # 常规配置，优先级大于共享配置
+        extension-configs:
+          - data-id: dtsp-web-core.${spring.cloud.nacos.config.file-extension}
+            # 让扩展配置刷新
+            refresh: true
+        # 动态刷新配置信息
+        refresh-enabled: true
+#      username: ${DTSP_NACOS_USERNAME:nacos}
+#      password: ${DTSP_NACOS_PASSWORD:nacos@123}
+  main:
+    allow-bean-definition-overriding: true

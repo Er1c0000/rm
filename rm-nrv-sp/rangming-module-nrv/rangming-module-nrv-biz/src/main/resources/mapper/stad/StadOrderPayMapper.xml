@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="top.rangming.nrv.module.nrv.admin.dal.mysql.stad.StadOrderPayMapper">
+
+
+    <!--    上车坐标-->
+    <select id="selectDepartureByDate" resultType="java.util.HashMap">
+        SELECT
+            CAST(dep_longitude AS DECIMAL) / 1000000 AS lng,
+            CAST(dep_latitude AS DECIMAL) / 1000000 AS lat,
+            COUNT(*) AS count
+        FROM
+        operate_depart
+        WHERE
+            dep_longitude IS NOT NULL AND dep_latitude IS NOT NULL
+          AND SUBSTRING(CAST(dep_time AS CHAR), 1, 8) = #{date}
+        GROUP BY
+        dep_longitude, dep_latitude
+    </select>
+
+<!--    下车坐标-->
+    <select id="selectDestinationByDate" resultType="java.util.HashMap">
+        SELECT
+        CAST(dest_longitude AS DECIMAL) / 1000000 AS lng,
+        CAST(dest_latitude AS DECIMAL) / 1000000 AS lat,
+        COUNT(*) AS count
+        FROM
+        operate_arrive
+        WHERE
+        dest_longitude IS NOT NULL AND dest_latitude IS NOT NULL
+          AND SUBSTRING(CAST(dest_time AS CHAR), 1, 8) = #{date}
+        GROUP BY
+        dest_longitude, dest_latitude
+    </select>
+
+    <!--    上车坐标根据时间段查询-->
+    <select id="selectDepartureByDateRange" resultType="java.util.Map">
+        SELECT
+        CAST(dep_longitude AS DECIMAL) / 1000000 AS lng,
+        CAST(dep_latitude AS DECIMAL) / 1000000 AS lat,
+        COUNT(*) AS count
+        FROM
+        operate_depart
+        WHERE
+        dep_longitude IS NOT NULL AND dep_latitude IS NOT NULL
+          AND dep_time BETWEEN #{startDate} AND #{endDate}
+        GROUP BY
+        dep_longitude, dep_latitude
+    </select>
+    <!--    下车坐标根据时间段查询-->
+    <select id="selectDestinationByDateRange" resultType="java.util.Map">
+        SELECT
+            CAST(dest_longitude AS DECIMAL) / 1000000 AS lng,
+            CAST(dest_latitude AS DECIMAL) / 1000000 AS lat,
+        COUNT(*) AS count
+        FROM
+        operate_arrive
+        WHERE
+        dest_longitude IS NOT NULL AND dest_latitude IS NOT NULL
+          AND dest_time BETWEEN #{startDate} AND #{endDate}
+        GROUP BY
+        dest_longitude, dest_latitude
+    </select>
+
+</mapper>

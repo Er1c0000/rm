@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dtsp.monitor.data.system.pub.mapper.DtTerminalLogoutsMapper">
+    
+    <resultMap type="DtTerminalLogouts" id="DtTerminalLogoutsResult">
+        <result property="id"    column="id"    />
+        <result property="mobileNo"    column="mobile_no"    />
+        <result property="createdAt"    column="created_at"    />
+        <result property="updatedAt"    column="updated_at"    />
+        <result property="deletedAt"    column="deleted_at"    />
+    </resultMap>
+
+    <sql id="selectDtTerminalLogoutsVo">
+        select id, mobile_no, created_at, updated_at, deleted_at from dt_terminal_logouts
+    </sql>
+
+    <select id="selectDtTerminalLogoutsList" parameterType="DtTerminalLogouts" resultMap="DtTerminalLogoutsResult">
+        <include refid="selectDtTerminalLogoutsVo"/>
+        <where>  
+            <if test="mobileNo != null  and mobileNo != ''"> and mobile_no = #{mobileNo}</if>
+            <if test="createdAt != null "> and created_at = #{createdAt}</if>
+            <if test="updatedAt != null "> and updated_at = #{updatedAt}</if>
+            <if test="deletedAt != null "> and deleted_at = #{deletedAt}</if>
+        </where>
+    </select>
+    
+    <select id="selectDtTerminalLogoutsById" parameterType="Long" resultMap="DtTerminalLogoutsResult">
+    </select>
+        
+    <insert id="insertDtTerminalLogouts" parameterType="DtTerminalLogouts">
+        insert into dt_terminal_logouts
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="mobileNo != null">mobile_no,</if>
+            <if test="createdAt != null">created_at,</if>
+            <if test="updatedAt != null">updated_at,</if>
+            <if test="deletedAt != null">deleted_at,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="mobileNo != null">#{mobileNo},</if>
+            <if test="createdAt != null">#{createdAt},</if>
+            <if test="updatedAt != null">#{updatedAt},</if>
+            <if test="deletedAt != null">#{deletedAt},</if>
+         </trim>
+    </insert>
+
+    <update id="updateDtTerminalLogouts" parameterType="DtTerminalLogouts">
+        update dt_terminal_logouts
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="mobileNo != null">mobile_no = #{mobileNo},</if>
+            <if test="createdAt != null">created_at = #{createdAt},</if>
+            <if test="updatedAt != null">updated_at = #{updatedAt},</if>
+            <if test="deletedAt != null">deleted_at = #{deletedAt},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteDtTerminalLogoutsById" parameterType="Long">
+        delete from dt_terminal_logouts where id = #{id}
+    </delete>
+
+    <delete id="deleteDtTerminalLogoutsByIds" parameterType="String">
+        delete from dt_terminal_logouts where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

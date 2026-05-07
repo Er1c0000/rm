@@ -1,0 +1,334 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dtsp.monitor.data.system.pub.mapper.DtTeachSubjectMapper">
+
+    <resultMap type="DtTeachSubject" id="DtTeachSubjectResult">
+        <result property="id"    column="id"    />
+        <result property="inscode"    column="inscode"    />
+        <result property="schoolName"    column="school_name"    />
+        <result property="stunum"    column="stunum"    />
+        <result property="studentName"    column="student_name"    />
+        <result property="idcard"    column="idcard"    />
+        <result property="subject"    column="subject"    />
+        <result property="totaltime"    column="totaltime"    />
+        <result property="vehicletime"    column="vehicletime"    />
+        <result property="classtime"    column="classtime"    />
+        <result property="simulatortime"    column="simulatortime"    />
+        <result property="networktime"    column="networktime"    />
+        <result property="teachtype"    column="teachtype"    />
+        <result property="duration"    column="duration"    />
+        <result property="examresult"    column="examresult"    />
+        <result property="mileage"    column="mileage"    />
+        <result property="pdfid"    column="pdfid"    />
+        <result property="esignature"    column="esignature"    />
+        <result property="rectype"    column="rectype"    />
+        <result property="recArray"    column="rec_array"    />
+        <result property="checkStatus"    column="check_status"    />
+        <result property="checkReasonid"    column="check_reasonid"    />
+        <result property="reasonid"    column="reasonid"    />
+        <result property="isReview"    column="is_review"    />
+        <result property="reviewTime"    column="review_time"    />
+        <result property="reviewBy"    column="review_by"    />
+        <result property="validMileage"    column="valid_mileage"    />
+        <result property="isReport"    column="is_report"    />
+        <result property="valid"    column="valid"    />
+        <result property="validTime"    column="valid_time"    />
+        <result property="needFulTime"    column="need_ful_time"    />
+        <result property="qualifiedDuration"    column="qualified_duration"    />
+        <result property="totalInvalidTime"    column="total_invalid_time"    />
+        <result property="checkedAt"    column="checked_at"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="deletedAt"    column="deleted_at"    />
+    </resultMap>
+
+    <sql id="selectDtTeachSubjectVo">
+        select id, inscode, school_name, stunum, student_name, idcard, subject, totaltime, vehicletime, classtime, simulatortime, networktime, teachtype, duration, examresult, mileage, pdfid, esignature, rectype, rec_array, check_status, check_reasonid, reasonid, is_review, review_time, review_by, valid_mileage, is_report, valid, valid_time, need_ful_time, qualified_duration, total_invalid_time, checked_at, create_time, create_by, update_time, update_by, deleted_at from dt_teach_subject
+    </sql>
+
+    <select id="selectDtTeachSubjectList" parameterType="DtTeachSubject" resultMap="DtTeachSubjectResult">
+        <include refid="selectDtTeachSubjectVo"/>
+        <where>
+            <if test="inscode != null  and inscode != ''"> and inscode = #{inscode}</if>
+            <if test="schoolName != null  and schoolName != ''"> and school_name like concat(concat('%', #{schoolName}), '%')</if>
+            <if test="stunum != null  and stunum != ''"> and stunum = #{stunum}</if>
+            <if test="studentName != null  and studentName != ''"> and student_name like concat(concat('%', #{studentName}), '%')</if>
+            <if test="idcard != null  and idcard != ''"> and idcard = #{idcard}</if>
+            <if test="subject != null "> and subject = #{subject}</if>
+            <if test="totaltime != null "> and totaltime = #{totaltime}</if>
+            <if test="vehicletime != null "> and vehicletime = #{vehicletime}</if>
+            <if test="classtime != null "> and classtime = #{classtime}</if>
+            <if test="simulatortime != null "> and simulatortime = #{simulatortime}</if>
+            <if test="networktime != null "> and networktime = #{networktime}</if>
+            <if test="teachtype != null  and teachtype != ''"> and teachtype = #{teachtype}</if>
+            <if test="duration != null  and duration != ''"> and duration = #{duration}</if>
+            <if test="examresult != null "> and examresult = #{examresult}</if>
+            <if test="mileage != null  and mileage != ''"> and mileage = #{mileage}</if>
+            <if test="pdfid != null  and pdfid != ''"> and pdfid = #{pdfid}</if>
+            <if test="esignature != null  and esignature != ''"> and esignature = #{esignature}</if>
+            <if test="rectype != null  and rectype != ''"> and rectype = #{rectype}</if>
+            <if test="recArray != null  and recArray != ''"> and rec_array = #{recArray}</if>
+            <if test="checkStatus != null "> and check_status = #{checkStatus}</if>
+            <if test="checkReasonid != null  and checkReasonid != ''"> and check_reasonid = #{checkReasonid}</if>
+            <if test="reasonid != null  and reasonid != ''"> and reasonid = #{reasonid}</if>
+            <if test="isReview != null "> and is_review = #{isReview}</if>
+            <if test="reviewTime != null "> and review_time = #{reviewTime}</if>
+            <if test="reviewBy != null  and reviewBy != ''"> and review_by = #{reviewBy}</if>
+            <if test="validMileage != null  and validMileage != ''"> and valid_mileage = #{validMileage}</if>
+            <if test="isReport != null "> and is_report = #{isReport}</if>
+            <if test="valid != null "> and valid = #{valid}</if>
+            <if test="validTime != null  and validTime != ''"> and valid_time = #{validTime}</if>
+            <if test="needFulTime != null  and needFulTime != ''"> and need_ful_time = #{needFulTime}</if>
+            <if test="qualifiedDuration != null  and qualifiedDuration != ''"> and qualified_duration = #{qualifiedDuration}</if>
+            <if test="totalInvalidTime != null  and totalInvalidTime != ''"> and total_invalid_time = #{totalInvalidTime}</if>
+            <if test="checkedAt != null "> and checked_at = #{checkedAt}</if>
+            <if test="deletedAt != null "> and deleted_at = #{deletedAt}</if>
+        </where>
+    </select>
+    
+    <select id="selectDtTeachSubjectById" parameterType="Long" resultMap="DtTeachSubjectResult">
+        <include refid="selectDtTeachSubjectVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertDtTeachSubject" parameterType="DtTeachSubject">
+        insert into dt_teach_subject
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="inscode != null and inscode != ''">inscode,</if>
+            <if test="schoolName != null">school_name,</if>
+            <if test="stunum != null and stunum != ''">stunum,</if>
+            <if test="studentName != null and studentName != ''">student_name,</if>
+            <if test="idcard != null and idcard != ''">idcard,</if>
+            <if test="subject != null">subject,</if>
+            <if test="totaltime != null">totaltime,</if>
+            <if test="vehicletime != null">vehicletime,</if>
+            <if test="classtime != null">classtime,</if>
+            <if test="simulatortime != null">simulatortime,</if>
+            <if test="networktime != null">networktime,</if>
+            <if test="teachtype != null">teachtype,</if>
+            <if test="duration != null and duration != ''">duration,</if>
+            <if test="examresult != null">examresult,</if>
+            <if test="mileage != null">mileage,</if>
+            <if test="pdfid != null">pdfid,</if>
+            <if test="esignature != null">esignature,</if>
+            <if test="rectype != null">rectype,</if>
+            <if test="recArray != null">rec_array,</if>
+            <if test="checkStatus != null">check_status,</if>
+            <if test="checkReasonid != null">check_reasonid,</if>
+            <if test="reasonid != null">reasonid,</if>
+            <if test="isReview != null">is_review,</if>
+            <if test="reviewTime != null">review_time,</if>
+            <if test="reviewBy != null">review_by,</if>
+            <if test="validMileage != null">valid_mileage,</if>
+            <if test="isReport != null">is_report,</if>
+            <if test="valid != null">valid,</if>
+            <if test="validTime != null">valid_time,</if>
+            <if test="needFulTime != null">need_ful_time,</if>
+            <if test="qualifiedDuration != null">qualified_duration,</if>
+            <if test="totalInvalidTime != null">total_invalid_time,</if>
+            <if test="checkedAt != null">checked_at,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="deletedAt != null">deleted_at,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="inscode != null and inscode != ''">#{inscode},</if>
+            <if test="schoolName != null">#{schoolName},</if>
+            <if test="stunum != null and stunum != ''">#{stunum},</if>
+            <if test="studentName != null and studentName != ''">#{studentName},</if>
+            <if test="idcard != null and idcard != ''">#{idcard},</if>
+            <if test="subject != null">#{subject},</if>
+            <if test="totaltime != null">#{totaltime},</if>
+            <if test="vehicletime != null">#{vehicletime},</if>
+            <if test="classtime != null">#{classtime},</if>
+            <if test="simulatortime != null">#{simulatortime},</if>
+            <if test="networktime != null">#{networktime},</if>
+            <if test="teachtype != null">#{teachtype},</if>
+            <if test="duration != null and duration != ''">#{duration},</if>
+            <if test="examresult != null">#{examresult},</if>
+            <if test="mileage != null">#{mileage},</if>
+            <if test="pdfid != null">#{pdfid},</if>
+            <if test="esignature != null">#{esignature},</if>
+            <if test="rectype != null">#{rectype},</if>
+            <if test="recArray != null">#{recArray},</if>
+            <if test="checkStatus != null">#{checkStatus},</if>
+            <if test="checkReasonid != null">#{checkReasonid},</if>
+            <if test="reasonid != null">#{reasonid},</if>
+            <if test="isReview != null">#{isReview},</if>
+            <if test="reviewTime != null">#{reviewTime},</if>
+            <if test="reviewBy != null">#{reviewBy},</if>
+            <if test="validMileage != null">#{validMileage},</if>
+            <if test="isReport != null">#{isReport},</if>
+            <if test="valid != null">#{valid},</if>
+            <if test="validTime != null">#{validTime},</if>
+            <if test="needFulTime != null">#{needFulTime},</if>
+            <if test="qualifiedDuration != null">#{qualifiedDuration},</if>
+            <if test="totalInvalidTime != null">#{totalInvalidTime},</if>
+            <if test="checkedAt != null">#{checkedAt},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="deletedAt != null">#{deletedAt},</if>
+        </trim>
+    </insert>
+
+    <update id="updateDtTeachSubject" parameterType="DtTeachSubject">
+        update dt_teach_subject
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="inscode != null and inscode != ''">inscode = #{inscode},</if>
+            <if test="schoolName != null">school_name = #{schoolName},</if>
+            <if test="stunum != null and stunum != ''">stunum = #{stunum},</if>
+            <if test="studentName != null and studentName != ''">student_name = #{studentName},</if>
+            <if test="idcard != null and idcard != ''">idcard = #{idcard},</if>
+            <if test="subject != null">subject = #{subject},</if>
+            <if test="totaltime != null">totaltime = #{totaltime},</if>
+            <if test="vehicletime != null">vehicletime = #{vehicletime},</if>
+            <if test="classtime != null">classtime = #{classtime},</if>
+            <if test="simulatortime != null">simulatortime = #{simulatortime},</if>
+            <if test="networktime != null">networktime = #{networktime},</if>
+            <if test="teachtype != null">teachtype = #{teachtype},</if>
+            <if test="duration != null and duration != ''">duration = #{duration},</if>
+            <if test="examresult != null">examresult = #{examresult},</if>
+            <if test="mileage != null">mileage = #{mileage},</if>
+            <if test="pdfid != null">pdfid = #{pdfid},</if>
+            <if test="esignature != null">esignature = #{esignature},</if>
+            <if test="rectype != null">rectype = #{rectype},</if>
+            <if test="recArray != null">rec_array = #{recArray},</if>
+            <if test="checkStatus != null">check_status = #{checkStatus},</if>
+            <if test="checkReasonid != null">check_reasonid = #{checkReasonid},</if>
+            <if test="reasonid != null">reasonid = #{reasonid},</if>
+            <if test="isReview != null">is_review = #{isReview},</if>
+            <if test="reviewTime != null">review_time = #{reviewTime},</if>
+            <if test="reviewBy != null">review_by = #{reviewBy},</if>
+            <if test="validMileage != null">valid_mileage = #{validMileage},</if>
+            <if test="isReport != null">is_report = #{isReport},</if>
+            <if test="valid != null">valid = #{valid},</if>
+            <if test="validTime != null">valid_time = #{validTime},</if>
+            <if test="needFulTime != null">need_ful_time = #{needFulTime},</if>
+            <if test="qualifiedDuration != null">qualified_duration = #{qualifiedDuration},</if>
+            <if test="totalInvalidTime != null">total_invalid_time = #{totalInvalidTime},</if>
+            <if test="checkedAt != null">checked_at = #{checkedAt},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="deletedAt != null">deleted_at = #{deletedAt},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteDtTeachSubjectById" parameterType="Long">
+        delete from dt_teach_subject where id = #{id}
+    </delete>
+
+    <delete id="deleteDtTeachSubjectByIds" parameterType="String">
+        delete from dt_teach_subject where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <select id="queryTeachSubject" resultMap="DtTeachSubjectResult">
+        <include refid="selectDtTeachSubjectVo"/>
+        where stunum = #{stunum} and subject = #{subject}
+    </select>
+
+    <update id="changeCheckStatus" parameterType="map">
+        update dt_teach_subject set
+        valid = '1',
+        is_review = #{checkStatus},
+        checked_at = now(),
+        update_time = now(),
+        update_by = #{updateBy}
+        where id in
+        <foreach item="id" collection="ids" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+        and (is_review = '0' or is_review = '2')
+    </update>
+
+    <select id="selectNeedCheckList" parameterType="DtTeachSubject" resultMap="DtTeachSubjectResult">
+        <include refid="selectDtTeachSubjectVo"/>
+        where id in
+        <foreach item="id" collection="ids" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+        and (is_review = '0' or is_review = '2')
+    </select>
+
+    <select id="selectTeachSubjectList" parameterType="com.dtsp.monitor.data.system.pub.Vo.student.DtTeachSubjectQuery"
+            resultType="com.dtsp.monitor.data.system.pub.Vo.student.DtTeachSubjectResponse">
+        SELECT
+        a.id,
+        d.jurname,
+        c.province,
+        c.city,
+        c.district,
+        e.`name` AS districtName,
+        c.schoolname,
+        b.student_name AS studentName,
+        b.sex,
+        b.busitype,
+        b.traintype,
+        b.cardtype,
+        b.idcard,
+        f.url AS avatar,
+        b.busitype,
+        a.teachtype,
+        a.checked_at as checkedTime,
+        a.check_status as checkStatus,
+        a.is_review as isReview,
+        a.is_report as isReport,
+        a.rectype,
+        a.duration,
+        a.check_reasonid as checkReasonid,
+        a.reasonid as reasonid,
+        a.review_time as reviewTime,
+        a.review_by as reviewBy,
+        a.total_invalid_time as totalInvalidTime,
+        a.valid_mileage as validMileage
+        FROM
+        dt_teach_subject a
+        LEFT JOIN dt_student b ON a.stunum = b.stunum
+        LEFT JOIN dt_school c ON b.inscode = c.inscode
+        LEFT JOIN dt_jurisdiction d ON c.jurid = d.jurid
+        LEFT JOIN dt_city e ON c.district = e.`code`
+        LEFT JOIN dt_file f ON b.photo = f.file_id
+        <where>
+            <if test="inscode != null  and inscode != ''">and a.inscode = #{inscode}</if>
+            <if test="schoolname != null  and schoolname != ''"> and c.schoolname like concat(concat('%', #{schoolname}), '%')</if>
+            <!--    <if test="idcard != null  and idcard != ''"> and a.idcard = #{idcard}</if>-->
+            <if test="studentName != null  and studentName != ''">and a.student_name like concat(concat('%',
+                #{studentName}), '%')
+            </if>
+            <if test="idcard != null  and idcard != ''">and a.idcard like concat(concat('%',
+                #{idcard}), '%')
+            </if>
+            <if test="busitype != null "> and b.busitype = #{busitype}</if>
+            <if test="traintype != null  and traintype != ''"> and a.teachtype = #{traintype}</if>
+            <if test="beginTime != null  and beginTime != ''"> and a.checked_at <![CDATA[ >= ]]> #{beginTime}</if>
+            <if test="endTime != null  and endTime != ''"> and a.checked_at <![CDATA[ <= ]]> #{endTime}</if>
+            <if test="jurids != null and jurids.size() > 0 ">and c.jurid in
+                <foreach item="jurid" collection="jurids" open="(" separator="," close=")">
+                    #{jurid}
+                </foreach>
+            </if>
+            <if test="schoolids != null and schoolids.size() > 0 ">and c.id in
+                <foreach item="schoolid" collection="schoolids" open="(" separator="," close=")">
+                    #{schoolid}
+                </foreach>
+            </if>
+            <if test="district != null  and district != ''"> and c.district = #{district}</if>
+        </where>
+        order by a.create_time desc
+    </select>
+</mapper>

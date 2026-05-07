@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="top.rangming.nrv.module.nrv.admin.dal.mysql.progress.ProgressMapper">
+    <!-- 基础结果映射 -->
+    <resultMap id="ProgressResultMap" type="top.rangming.nrv.module.nrv.admin.dal.dataobject.progress.ProgressDO">
+        <result column="order_id" property="orderId"/>
+        <result column="address" property="address"/>
+        <result column="company_id" property="companyId"/>
+        <result column="order_time" property="orderTime"/>
+        <result column="depart_time" property="departTime"/>
+        <result column="departure" property="departure"/>
+        <result column="destination" property="destination"/>
+        <result column="company_name" property="companyName"/>
+        <result column="company_name_alias" property="companyNameAlias"/>
+        <result column="license_id" property="licenseId"/>
+        <result column="vehicle_no" property="vehicleNo"/>
+        <result column="dep_time" property="depTime"/>
+        <result column="dest_time" property="destTime"/>
+        <result column="is_order_create" property="isOrderCreate"/>
+        <result column="is_order_match" property="isOrderMatch"/>
+        <result column="is_order_cancel" property="isOrderCancel"/>
+        <result column="is_operate_depart" property="isOperateDepart"/>
+        <result column="is_operate_arrive" property="isOperateArrive"/>
+        <result column="is_operate_pay" property="isOperatePay"/>
+        <result column="reserved" property="reserved"/>
+        <result column="reserved1" property="reserved1"/>
+    </resultMap>
+
+    <!-- @tenantIgnore -->
+    <!-- 分页查询 -->
+    <select id="selectPage" resultMap="ProgressResultMap">
+        SELECT
+        op.order_id,
+        COALESCE(op.address, oc.address) as address,
+        COALESCE(op.company_id, oc.company_id) as company_id,
+        COALESCE(op.order_time, oc.order_time) as order_time,
+        COALESCE(op.depart_time, oc.depart_time) as depart_time,
+        COALESCE(op.departure, oc.departure) as departure,
+        COALESCE(op.destination, oc.destination) as destination,
+        op.license_id,
+        op.vehicle_no,
+        op.dep_time,
+        op.dest_time,
+        op.is_order_create,
+        op.is_order_match,
+        op.is_order_cancel,
+        op.is_operate_depart,
+        op.is_operate_arrive,
+        op.is_operate_pay,
+        op.reserved,
+        op.reserved1
+        FROM order_progress op
+        LEFT JOIN order_create oc ON op.order_id = oc.order_id
+        <where>
+            <!-- 订单创建相关条件（来自order_create表） -->
+            <if test="pageReqVO.orderId != null and pageReqVO.orderId != ''">
+                AND op.order_id = #{pageReqVO.orderId}
+            </if>
+            <if test="pageReqVO.address != null">
+                AND oc.address = #{pageReqVO.address}
+            </if>
+
+            <if test="pageReqVO.orderTime != null and pageReqVO.orderTime.length == 2">
+                AND COALESCE(op.order_time, oc.order_time) BETWEEN #{pageReqVO.orderTime[0]} AND #{pageReqVO.orderTime[1]}
+            </if>
+
+            <!-- 订单过程相关条件（来自order_progress表） -->
+            <if test="pageReqVO.licenseId != null and pageReqVO.licenseId != ''">
+                AND op.license_id = #{pageReqVO.licenseId}
+            </if>
+            <if test="pageReqVO.vehicleNo != null and pageReqVO.vehicleNo != ''">
+                AND op.vehicle_no = #{pageReqVO.vehicleNo}
+            </if>
+            <if test="pageReqVO.isOrderCreate != null">
+                AND op.is_order_create = #{pageReqVO.isOrderCreate}
+            </if>
+            <if test="pageReqVO.isOrderMatch != null">
+                AND op.is_order_match = #{pageReqVO.isOrderMatch}
+            </if>
+            <if test="pageReqVO.isOrderCancel != null">
+                AND op.is_order_cancel = #{pageReqVO.isOrderCancel}
+            </if>
+            <if test="pageReqVO.isOperateDepart != null">
+                AND op.is_operate_depart = #{pageReqVO.isOperateDepart}
+            </if>
+            <if test="pageReqVO.isOperateArrive != null">
+                AND op.is_operate_arrive = #{pageReqVO.isOperateArrive}
+            </if>
+            <if test="pageReqVO.isOperatePay != null">
+                AND op.is_operate_pay = #{pageReqVO.isOperatePay}
+            </if>
+            AND COALESCE(op.order_time, oc.order_time) IS NOT NULL
+        </where>
+        ORDER BY order_time DESC
+    </select>
+
+    <select id="getByOrderId"
+            resultType="top.rangming.nrv.module.nrv.admin.dal.dataobject.progress.ProgressDO">
+        SELECT
+        op.order_id,
+        <!-- 优先使用order_create表中的数据，如果为空则使用order_progress表的数据 -->
+        COALESCE(oc.address, op.address) as address,
+        COALESCE(oc.company_id, op.company_id) as company_id,
+        COALESCE(oc.order_time, op.order_time) as order_time,
+        COALESCE(oc.depart_time, op.depart_time) as depart_time,
+        COALESCE(oc.departure, op.departure) as departure,
+        COALESCE(oc.destination, op.destination) as destination,
+        bic.company_name as company_name,
+        bic.company_name_alias as company_name_alias,
+        op.license_id,
+        op.vehicle_no,
+        op.dep_time,
+        op.dest_time,
+        op.is_order_create,
+        op.is_order_match,
+        op.is_order_cancel,
+        op.is_operate_depart,
+        op.is_operate_arrive,
+        op.is_operate_pay,
+        op.reserved,
+        op.reserved1
+        FROM order_progress op
+        LEFT JOIN order_create oc ON op.order_id = oc.order_id
+        LEFT JOIN base_info_company bic ON oc.company_id = bic.company_id
+        WHERE op.order_id = #{orderId}
+        ORDER BY op.order_id DESC
+    </select>
+</mapper>

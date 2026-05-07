@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dtsp.monitor.data.system.pub.mapper.DtCheckrecMapper">
+    
+    <resultMap type="DtCheckrec" id="DtCheckrecResult">
+        <result property="applyId"    column="apply_id"    />
+        <result property="enrollId"    column="enroll_id"    />
+        <result property="busiId"    column="busi_id"    />
+        <result property="transtype"    column="transtype"    />
+        <result property="applyDatetime"    column="apply_datetime"    />
+        <result property="applyUserId"    column="apply_user_id"    />
+        <result property="applyUserName"    column="apply_user_name"    />
+        <result property="applyDesc"    column="apply_desc"    />
+        <result property="status"    column="status"    />
+        <result property="chkDatetime"    column="chk_datetime"    />
+        <result property="chkUserId"    column="chk_user_id"    />
+        <result property="chkUserName"    column="chk_user_name"    />
+        <result property="chkDesc"    column="chk_desc"    />
+        <result property="pic"    column="pic"    />
+        <result property="memo1"    column="memo1"    />
+        <result property="memo2"    column="memo2"    />
+        <result property="memo3"    column="memo3"    />
+        <result property="memo4"    column="memo4"    />
+        <result property="memo5"    column="memo5"    />
+        <result property="remark"    column="remark"    />
+        <result property="checktype"    column="checktype"    />
+        <result property="driveId"    column="drive_id"    />
+        <result property="pic2"    column="pic2"    />
+        <result property="picurl"    column="picurl"    />
+        <result property="pic2url"    column="pic2url"    />
+        <result property="jurname"    column="jurname"    />
+        <result property="schoolname"    column="schoolname"    />
+        <result property="idcard"    column="idcard"    />
+        <result property="studentName"    column="studentName"    />
+        <result property="avatar"    column="avatar"    />
+        <result property="traintype"    column="traintype"    />
+    </resultMap>
+
+    <sql id="selectDtCheckrecVo">
+        select a.apply_id, a.enroll_id, a.busi_id, a.transtype, a.apply_datetime, a.apply_user_id,
+               a.apply_user_name, a.apply_desc, a.status, a.chk_datetime, a.chk_user_id, a.chk_user_name,
+               a.chk_desc, a.pic, a.memo1, a.memo2, a.memo3, a.memo4, a.memo5, a.remark, a.checktype,
+               a.drive_id, a.pic2,
+               b.url as picurl,
+               c.url as pic2url,
+               f.jurname,e.schoolname,d.student_name AS studentName,g.url AS avatar,d.idcard,d.traintype
+        from dt_checkrec a
+        left join dt_file b on a.pic = b.file_id
+        left join dt_file c on a.pic2 = c.file_id
+        left join dt_student d on a.busi_id = d.id
+        LEFT JOIN dt_school e ON d.inscode = e.inscode
+        LEFT JOIN dt_jurisdiction f ON e.jurid = f.jurid
+        LEFT JOIN dt_file g ON d.photo = g.file_id
+    </sql>
+
+    <select id="selectDtCheckrecList" parameterType="DtCheckrec" resultMap="DtCheckrecResult">
+        <include refid="selectDtCheckrecVo"/>
+        <where>
+            <if test="enrollId != null  and enrollId != ''"> and a.enroll_id = #{enrollId}</if>
+            <if test="busiId != null  and busiId != ''"> and a.busi_id = #{busiId}</if>
+            <if test="idcard != null  and idcard != ''"> and d.idcard = #{idcard}</if>
+            <if test="transtype != null "> and a.transtype = #{transtype}</if>
+            <if test="applyDatetime != null "> and a.apply_datetime = #{applyDatetime}</if>
+            <if test="applyUserId != null "> and a.apply_user_id = #{applyUserId}</if>
+            <if test="applyUserName != null  and applyUserName != ''"> and a.apply_user_name like concat(concat('%', #{applyUserName}), '%')</if>
+            <if test="studentName != null  and studentName != ''"> and d.student_name like concat(concat('%', #{studentName}), '%')</if>
+            <if test="schoolname != null  and schoolname != ''"> and e.schoolname like concat(concat('%', #{schoolname}), '%')</if>
+            <if test="applyDesc != null  and applyDesc != ''"> and a.apply_desc = #{applyDesc}</if>
+            <if test="status != null "> and a.status = #{status}</if>
+            <if test="chkDatetime != null "> and a.chk_datetime = #{chkDatetime}</if>
+            <if test="chkUserId != null "> and a.chk_user_id = #{chkUserId}</if>
+            <if test="chkUserName != null  and chkUserName != ''"> and a.chk_user_name like concat(concat('%', #{chkUserName}), '%')</if>
+            <if test="chkDesc != null  and chkDesc != ''"> and a.chk_desc = #{chkDesc}</if>
+            <if test="pic != null  and pic != ''"> and a.pic = #{pic}</if>
+            <if test="memo1 != null  and memo1 != ''"> and a.memo1 = #{memo1}</if>
+            <if test="memo2 != null  and memo2 != ''"> and a.memo2 = #{memo2}</if>
+            <if test="memo3 != null  and memo3 != ''"> and a.memo3 = #{memo3}</if>
+            <if test="memo4 != null  and memo4 != ''"> and a.memo4 = #{memo4}</if>
+            <if test="memo5 != null  and memo5 != ''"> and a.memo5 = #{memo5}</if>
+            <if test="checktype != null  and checktype != ''"> and a.checktype = #{checktype}</if>
+            <if test="driveId != null "> and a.drive_id = #{driveId}</if>
+            <if test="pic2 != null  and pic2 != ''"> and a.pic2 = #{pic2}</if>
+            <if test="startApplyTime != null and startApplyTime != ''"><!-- 开始时间检索 -->
+                AND date(a.apply_datetime) &gt;= date(#{startApplyTime,jdbcType=TIMESTAMP})
+            </if>
+            <if test="endApplyTime != null and endApplyTime != ''"><!-- 结束时间检索 -->
+                AND date(a.apply_datetime) &lt;= date(#{endApplyTime,jdbcType=TIMESTAMP})
+            </if>
+            <if test="startCheckTime != null and startCheckTime != ''"><!-- 开始时间检索 -->
+                AND date(a.chk_datetime) &gt;= date(#{startCheckTime,jdbcType=TIMESTAMP})
+            </if>
+            <if test="endCheckTime != null and endCheckTime != ''"><!-- 结束时间检索 -->
+                AND date(a.chk_datetime) &lt;= date(#{endCheckTime,jdbcType=TIMESTAMP})
+            </if>
+            <if test="jurids != null and jurids.size() > 0 ">and f.jurid in
+                <foreach item="jurid" collection="jurids" open="(" separator="," close=")">
+                    #{jurid}
+                </foreach>
+            </if>
+            <if test="schoolids != null and schoolids.size() > 0 ">and e.id in
+                <foreach item="schoolid" collection="schoolids" open="(" separator="," close=")">
+                    #{schoolid}
+                </foreach>
+            </if>
+            <if test="district != null  and district != ''"> and e.district = #{district}</if>
+        </where>
+    </select>
+    
+    <select id="selectDtCheckrecByApplyId" parameterType="Long" resultMap="DtCheckrecResult">
+        <include refid="selectDtCheckrecVo"/>
+        where a.apply_id = #{applyId}
+    </select>
+        
+    <insert id="insertDtCheckrec" parameterType="DtCheckrec">
+        insert into dt_checkrec
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="applyId != null">apply_id,</if>
+            <if test="enrollId != null">enroll_id,</if>
+            <if test="busiId != null">busi_id,</if>
+            <if test="transtype != null">transtype,</if>
+            apply_datetime,
+            <if test="applyUserId != null">apply_user_id,</if>
+            <if test="applyUserName != null">apply_user_name,</if>
+            <if test="applyDesc != null">apply_desc,</if>
+            <if test="status != null">status,</if>
+            <if test="chkDatetime != null">chk_datetime,</if>
+            <if test="chkUserId != null">chk_user_id,</if>
+            <if test="chkUserName != null">chk_user_name,</if>
+            <if test="chkDesc != null">chk_desc,</if>
+            <if test="pic != null">pic,</if>
+            <if test="memo1 != null">memo1,</if>
+            <if test="memo2 != null">memo2,</if>
+            <if test="memo3 != null">memo3,</if>
+            <if test="memo4 != null">memo4,</if>
+            <if test="memo5 != null">memo5,</if>
+            <if test="remark != null">remark,</if>
+            <if test="checktype != null">checktype,</if>
+            <if test="driveId != null">drive_id,</if>
+            <if test="pic2 != null">pic2,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="applyId != null">#{applyId},</if>
+            <if test="enrollId != null">#{enrollId},</if>
+            <if test="busiId != null">#{busiId},</if>
+            <if test="transtype != null">#{transtype},</if>
+            now(),
+            <if test="applyUserId != null">#{applyUserId},</if>
+            <if test="applyUserName != null">#{applyUserName},</if>
+            <if test="applyDesc != null">#{applyDesc},</if>
+            <if test="status != null">#{status},</if>
+            <if test="chkDatetime != null">#{chkDatetime},</if>
+            <if test="chkUserId != null">#{chkUserId},</if>
+            <if test="chkUserName != null">#{chkUserName},</if>
+            <if test="chkDesc != null">#{chkDesc},</if>
+            <if test="pic != null">#{pic},</if>
+            <if test="memo1 != null">#{memo1},</if>
+            <if test="memo2 != null">#{memo2},</if>
+            <if test="memo3 != null">#{memo3},</if>
+            <if test="memo4 != null">#{memo4},</if>
+            <if test="memo5 != null">#{memo5},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="checktype != null">#{checktype},</if>
+            <if test="driveId != null">#{driveId},</if>
+            <if test="pic2 != null">#{pic2},</if>
+         </trim>
+    </insert>
+
+    <update id="updateDtCheckrec" parameterType="DtCheckrec">
+        update dt_checkrec
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="enrollId != null">enroll_id = #{enrollId},</if>
+            <if test="busiId != null">busi_id = #{busiId},</if>
+            <if test="transtype != null">transtype = #{transtype},</if>
+            <if test="applyDatetime != null">apply_datetime = #{applyDatetime},</if>
+            <if test="applyUserId != null">apply_user_id = #{applyUserId},</if>
+            <if test="applyUserName != null">apply_user_name = #{applyUserName},</if>
+            <if test="applyDesc != null">apply_desc = #{applyDesc},</if>
+            <if test="status != null">status = #{status},</if>
+            chk_datetime = now(),
+            <if test="chkUserId != null">chk_user_id = #{chkUserId},</if>
+            <if test="chkUserName != null">chk_user_name = #{chkUserName},</if>
+            <if test="chkDesc != null">chk_desc = #{chkDesc},</if>
+            <if test="pic != null">pic = #{pic},</if>
+            <if test="memo1 != null">memo1 = #{memo1},</if>
+            <if test="memo2 != null">memo2 = #{memo2},</if>
+            <if test="memo3 != null">memo3 = #{memo3},</if>
+            <if test="memo4 != null">memo4 = #{memo4},</if>
+            <if test="memo5 != null">memo5 = #{memo5},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="checktype != null">checktype = #{checktype},</if>
+            <if test="driveId != null">drive_id = #{driveId},</if>
+            <if test="pic2 != null">pic2 = #{pic2},</if>
+        </trim>
+        where apply_id = #{applyId}
+    </update>
+
+    <delete id="deleteDtCheckrecByApplyId" parameterType="Long">
+        delete from dt_checkrec where apply_id = #{applyId}
+    </delete>
+
+    <delete id="deleteDtCheckrecByApplyIds" parameterType="String">
+        delete from dt_checkrec where apply_id in 
+        <foreach item="applyId" collection="array" open="(" separator="," close=")">
+            #{applyId}
+        </foreach>
+    </delete>
+
+    <select id="selectShCheckrecByBusiId" parameterType="map" resultMap="DtCheckrecResult">
+        <include refid="selectDtCheckrecVo"/>
+        where a.busi_id = #{busiId} and a.status = '1'
+    </select>
+</mapper>

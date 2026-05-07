@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org" >
+<head>
+    <th:block th:include="include :: header('新增驾校培训收费标准')" />
+    <th:block th:include="include :: datetimepicker-css" />
+</head>
+<body class="white-bg">
+    <div class="wrapper wrapper-content animated fadeInRight ibox-content">
+        <form class="form-horizontal m" id="form-schoolFeerules-add">
+            <div class="form-group">    
+                <label class="col-sm-3 control-label is-required">驾校统一编号：</label>
+                <div class="col-sm-8">
+                    <input name="inscode" class="form-control" type="text" required>
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label">驾校名称：</label>
+                <div class="col-sm-8">
+                    <input name="schoolName" class="form-control" type="text">
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label is-required">收费标准编号	以培训机构为单位计时平台顺序编号：</label>
+                <div class="col-sm-8">
+                    <input name="seq" class="form-control" type="text" required>
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label is-required">培训车型	下列编码可多选，以英文逗号分隔： A1,A2,A3,B1,B2,C1,C2,C3,C4,C5,D,E,F,M,N,P：</label>
+                <div class="col-sm-8">
+                    <select name="vehicletype" class="form-control m-b" th:with="type=${@dict.getType('dt_school_feerules_vehicletype')}" required>
+                        <option th:each="dict : ${type}" th:text="${dict.dictLabel}" th:value="${dict.dictValue}"></option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label is-required">培训模式	1:定时培训； 2:预约培训； 9:其他：</label>
+                <div class="col-sm-8">
+                    <select name="trainningmode" class="form-control m-b" th:with="type=${@dict.getType('dt_school_feerules_trainningmode')}" required>
+                        <option th:each="dict : ${type}" th:text="${dict.dictLabel}" th:value="${dict.dictValue}"></option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label is-required">培训部分及方式	1:第一部分集中教学； 2:第一部分网络教学； 3:第四部分集中教学； 4:第四部分网络教学； 5:模拟器教学； 6:第二部分普通教学； 7:第二部分智能教学； 8:第三部分普通教学； 9:第三部分智能教学； 99:所有教学方式：</label>
+                <div class="col-sm-8">
+                    <select name="subject" class="form-control m-b" th:with="type=${@dict.getType('dt_school_feerules_subject')}" required>
+                        <option th:each="dict : ${type}" th:text="${dict.dictLabel}" th:value="${dict.dictValue}"></option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label is-required">培训时段	1:普通时段； 2:高峰时段； 3:节假日时段； 9:所有时段：</label>
+                <div class="col-sm-8">
+                    <select name="trainningtime" class="form-control m-b" th:with="type=${@dict.getType('dt_school_feerules_trainningtime')}" required>
+                        <option th:each="dict : ${type}" th:text="${dict.dictLabel}" th:value="${dict.dictValue}"></option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label is-required">收费模式	1:一次性收费； 2:计时收费； 9:其他：</label>
+                <div class="col-sm-8">
+                    <select name="chargemode" class="form-control m-b" th:with="type=${@dict.getType('dt_school_feerules_chargemode')}" required>
+                        <option th:each="dict : ${type}" th:text="${dict.dictLabel}" th:value="${dict.dictValue}"></option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label is-required">付费模式	1:先学后付； 2:先付后学； 9:其他：</label>
+                <div class="col-sm-8">
+                    <select name="paymode" class="form-control m-b" th:with="type=${@dict.getType('dt_school_feerules_paymode')}" required>
+                        <option th:each="dict : ${type}" th:text="${dict.dictLabel}" th:value="${dict.dictValue}"></option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label">服务内容	班型包含的其它服务：</label>
+                <div class="col-sm-8">
+                    <input name="service" class="form-control" type="text">
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label is-required">金额	总价: chargemode=1时； 小时单价: chargemode=2时：</label>
+                <div class="col-sm-8">
+                    <input name="price" class="form-control" type="text" required>
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label">学费 ：</label>
+                <div class="col-sm-8">
+                    <input name="studyFee" class="form-control" type="text">
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label">考试费：</label>
+                <div class="col-sm-8">
+                    <input name="examFee" class="form-control" type="text">
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label">材料费：</label>
+                <div class="col-sm-8">
+                    <input name="materialFee" class="form-control" type="text">
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label">服务杂费：</label>
+                <div class="col-sm-8">
+                    <input name="serviceFee" class="form-control" type="text">
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label is-required">班型名称	具体的班级课程名称：</label>
+                <div class="col-sm-8">
+                    <input name="classcurr" class="form-control" type="text" required>
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label is-required">排序：</label>
+                <div class="col-sm-8">
+                    <input name="sort" class="form-control" type="text" required>
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label is-required">备案状态：0-提交待备案，1申请备案中 2-已备案，3-修改未备案，4-打回待重新备案：</label>
+                <div class="col-sm-8">
+                    <select name="syncStatus" class="form-control m-b" th:with="type=${@dict.getType('dt_school_feerules_sync_status')}" required>
+                        <option th:each="dict : ${type}" th:text="${dict.dictLabel}" th:value="${dict.dictValue}"></option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label">删除时间：</label>
+                <div class="col-sm-8">
+                    <div class="input-group date">
+                        <input name="deletedAt" class="form-control" placeholder="yyyy-MM-dd" type="text">
+                        <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label">删除状态:delstatus  0-正常   1.删除：</label>
+                <div class="col-sm-8">
+                    <div class="radio-box">
+                        <input type="radio" name="delstatus" value="">
+                        <label th:for="delstatus" th:text="未知"></label>
+                    </div>
+                    <span class="help-block m-b-none"><i class="fa fa-info-circle"></i> 代码生成请选择字典属性</span>
+                </div>
+            </div>
+        </form>
+    </div>
+    <th:block th:include="include :: footer" />
+    <th:block th:include="include :: datetimepicker-js" />
+    <script th:inline="javascript">
+        var prefix = ctx + "core/schoolFeerules"
+        $("#form-schoolFeerules-add").validate({
+            focusCleanup: true
+        });
+
+        function submitHandler() {
+            if ($.validate.form()) {
+                $.operate.save(prefix + "/add", $('#form-schoolFeerules-add').serialize());
+            }
+        }
+
+        $("input[name='deletedAt']").datetimepicker({
+            format: "yyyy-mm-dd",
+            minView: "month",
+            autoclose: true
+        });
+    </script>
+</body>
+</html>

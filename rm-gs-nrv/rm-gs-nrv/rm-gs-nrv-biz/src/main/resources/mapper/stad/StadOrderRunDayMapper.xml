@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="top.rangming.nrv.module.nrv.admin.dal.mysql.stad.StadOrderRunDayMapper">
+
+    <select id="selectByDistractCodeAndCompanyIdAndAllowType" resultType="java.util.Map">
+        SELECT
+        show_date AS date,
+        ROUND(AVG(fact_price)/AVG(order_count), 2) AS avg_fact_price,
+        ROUND(AVG(drive_mile)/AVG(order_count), 2) AS avg_fact_mile,
+        ROUND(AVG(drive_time)/AVG(order_count), 2) AS avg_drive_time
+        FROM
+        t_stad_order_operate
+        <where>
+            <!-- 添加近30天的日期筛选条件 -->
+            AND show_date BETWEEN DATE_SUB(CURDATE(), INTERVAL 30 DAY) AND CURDATE()
+
+            <if test="allowType != null and allowType != ''">  <!-- 字符串类型需加空串判断 -->
+                AND company_allow_type = #{allowType}
+            </if>
+            <if test="distractCodes != null and distractCodes != ''">
+                AND address = #{distractCodes}
+            </if>
+            <if test="companyId != null and companyId != ''">
+                AND company_id = #{companyId}
+            </if>
+        </where>
+        GROUP BY
+        show_date
+        ORDER BY
+        show_date
+    </select>
+
+
+    <!--    今日订单排名（按公司）-->
+    <select id="dayOrderRank"
+            resultType="java.util.Map">
+        SELECT
+            b.company_name_alias AS companyName,
+            COUNT(t.order_id) AS orderCount
+        FROM
+            operate_depart t
+                LEFT JOIN base_info_company b ON t.company_id = b.company_id
+        WHERE
+            -- 订单时间大于或等于当天的 00:00:00
+            t.dep_time BETWEEN DATE_FORMAT(NOW(), '%Y%m%d000000')
+                AND DATE_FORMAT(NOW(), '%Y%m%d235959')
+        GROUP BY
+            b.company_name_alias
+        ORDER BY
+            orderCount DESC;
+    </select>
+
+<!--    统计每天的订单总数-->
+    <select id="OrderLastMonth"
+            resultType="java.util.Map">
+        SELECT
+        show_date AS date,
+        SUM(order_count) AS orderCount
+        FROM
+        t_stad_order_operate
+        WHERE
+        show_date BETWEEN DATE_SUB(CURDATE(), INTERVAL 30 DAY) AND CURDATE()
+        GROUP BY
+        show_date
+        ORDER BY
+        show_date
+    </select>
+</mapper>

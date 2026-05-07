@@ -1,0 +1,525 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.dtsp.monitor.data.system.pub.mapper.DtCoachMapper">
+    <resultMap type="com.dtsp.monitor.data.system.pub.domain.DtCoach" id="DtCoachResult">
+        <result property="id" column="id"/>
+        <result property="coachnum" column="coachnum"/>
+        <result property="inscode" column="inscode"/>
+        <result property="schoolName" column="school_name"/>
+        <result property="insideMark" column="inside_mark"/>
+        <result property="name" column="name"/>
+        <result property="sex" column="sex"/>
+        <result property="idcard" column="idcard"/>
+        <result property="mobile" column="mobile"/>
+        <result property="address" column="address"/>
+        <result property="photo" column="photo"/>
+        <result property="photo1" column="photo1"/>
+        <result property="photo2" column="photo2"/>
+        <result property="photo3" column="photo3"/>
+        <result property="photo4" column="photo4"/>
+        <result property="fingerprint" column="fingerprint"/>
+        <result property="drilicenseprint" column="drilicenseprint"/>
+        <result property="drilicence" column="drilicence"/>
+        <result property="fstdrilicdate" column="fstdrilicdate"/>
+        <result property="occupationno" column="occupationno"/>
+        <result property="occupationlevel" column="occupationlevel"/>
+        <result property="teachingsubjects" column="teachingsubjects"/>
+        <result property="dripermitted" column="dripermitted"/>
+        <result property="teachpermitted" column="teachpermitted"/>
+        <result property="employstatus" column="employstatus"/>
+        <result property="hiredate" column="hiredate"/>
+        <result property="leavedate" column="leavedate"/>
+        <result property="reputationLevel" column="reputation_level"/>
+        <result property="reputationStatus" column="reputation_status"/>
+        <result property="complaintNum" column="complaint_num"/>
+        <result property="complaintAt" column="complaint_at"/>
+        <result property="sort" column="sort"/>
+        <result property="syncStatus" column="sync_status"/>
+        <result property="checkStatus" column="check_status"/>
+        <result property="sourceType" column="source_type"/>
+        <result property="createTime" column="create_time"/>
+        <result property="createBy" column="create_by"/>
+        <result property="updateTime" column="update_time"/>
+        <result property="updateBy" column="update_by"/>
+        <result property="deletedAt" column="deleted_at"/>
+        <result property="blackStatus" column="black_status"/>
+        <result property="deleted" column="deleted"/>
+        <result property="photourl" column="photourl"/>
+        <result property="busistatus" column="busistatus"/>
+        <result property="jurname" column="jurname"/>
+        <result property="syncTime"    column="sync_time"    />
+        <result property="checkTime"    column="check_time"    />
+        <result property="age" column="age"/>
+        <result property="hascert" column="hascert"/>
+        <result property="certdate" column="certdate"/>
+        <result property="certificateCode" column="certificate_code"/>
+        <result property="certificateQrCode" column="certificate_qr_code"/>
+        <result property="namePy" column="name_py"/>
+
+    </resultMap>
+
+    <sql id="selectDtCoachVo">
+        select a.id, a.coachnum, a.inscode, a.school_name, a.inside_mark, a.name, a.sex, a.idcard,
+        a.mobile, a.address, a.photo,a.photo1, a.photo2,a.photo3,a.photo4,a.fingerprint,a.drilicenseprint, a.drilicence,
+        a.fstdrilicdate, a.occupationno,
+        a.occupationlevel, a.teachingsubjects, a.dripermitted, a.teachpermitted, a.employstatus,
+        a.hiredate, a.leavedate, a.reputation_level, a.reputation_status, a.complaint_num,
+        a.complaint_at, a.sort, a.sync_status, a.check_status, a.source_type, a.create_time,
+        a.create_by, a.update_time, a.update_by, a.deleted_at, a.black_status, a.deleted,a.busistatus,a.sync_time,a.check_time,
+        a.hascert,a.certdate,a.certificate_code,a.certificate_qr_code,a.name_py, a.certificate_code,
+        b.url as photourl,
+        d.jurname
+        from dt_coach a
+        left join dt_file b on a.photo = b.file_id
+        left join dt_school c on a.inscode = c.inscode
+        left join dt_jurisdiction d on c.jurid = d.jurid
+    </sql>
+
+    <select id="selectDtCoachList" parameterType="com.dtsp.monitor.data.system.pub.domain.DtCoach" resultMap="DtCoachResult">
+        <include refid="selectDtCoachVo"/>
+        <where>
+            and deleted = '0'
+            <if test="coachnum != null  and coachnum != ''">and a.coachnum = #{coachnum}</if>
+            <if test="inscode != null  and inscode != ''">and a.inscode = #{inscode}</if>
+            <if test="schoolName != null  and schoolName != ''">and a.school_name like concat(concat('%',
+                #{schoolName}),
+                '%')
+            </if>
+            <if test="insideMark != null  and insideMark != ''">and a.inside_mark = #{insideMark}</if>
+            <if test="name != null  and name != ''">and a.name like concat(concat('%', #{name}),
+                '%')
+            </if>
+            <if test="namePy != null  and namePy != ''">and a.name_py like concat(concat('%', #{namePy}),
+                '%')
+            </if>
+            <if test="sex != null ">and a.sex = #{sex}</if>
+            <if test="idcard != null  and idcard != ''">and a.idcard = #{idcard}</if>
+            <if test="mobile != null  and mobile != ''">and a.mobile = #{mobile}</if>
+            <if test="address != null  and address != ''">and a.address = #{address}</if>
+            <if test="photo != null  and photo != ''">and a.photo = #{photo}</if>
+            <if test="photo1 != null  and photo1 != ''">and a.photo1 = #{photo1}</if>
+            <if test="photo2 != null  and photo2 != ''">and a.photo2 = #{photo2}</if>
+            <if test="photo3 != null  and photo3 != ''">and a.photo3 = #{photo3}</if>
+            <if test="photo4 != null  and photo4 != ''">and a.photo4 = #{photo4}</if>
+            <if test="fingerprint != null  and fingerprint != ''">and a.fingerprint = #{fingerprint}</if>
+            <if test="drilicenseprint != null  and drilicenseprint != ''">and a.drilicenseprint = #{drilicenseprint}
+            </if>
+            <if test="drilicence != null  and drilicence != ''">and a.drilicence = #{drilicence}</if>
+            <if test="fstdrilicdate != null  and fstdrilicdate != ''">and a.fstdrilicdate = #{fstdrilicdate}</if>
+            <if test="occupationno != null  and occupationno != ''">and a.occupationno = #{occupationno}</if>
+            <if test="occupationlevel != null ">and a.occupationlevel = #{occupationlevel}</if>
+            <if test="teachingsubjects != null  and teachingsubjects != ''">and a.teachingsubjects = #{teachingsubjects}
+            </if>
+            <if test="dripermitted != null  and dripermitted != ''">and a.dripermitted = #{dripermitted}</if>
+            <if test="teachpermitted != null  and teachpermitted != ''">and a.teachpermitted = #{teachpermitted}</if>
+            <if test="employstatus != null ">and a.employstatus = #{employstatus}</if>
+            <if test="hiredate != null  and hiredate != ''">and a.hiredate = #{hiredate}</if>
+            <if test="leavedate != null  and leavedate != ''">and a.leavedate = #{leavedate}</if>
+            <if test="reputationLevel != null ">and a.reputation_level = #{reputationLevel}</if>
+            <if test="reputationStatus != null ">and a.reputation_status = #{reputationStatus}</if>
+            <if test="complaintNum != null ">and a.complaint_num = #{complaintNum}</if>
+            <if test="complaintAt != null ">and a.complaint_at = #{complaintAt}</if>
+            <if test="sort != null ">and a.sort = #{sort}</if>
+            <if test="syncStatus != null ">and a.sync_status = #{syncStatus}</if>
+            <if test="checkStatus != null ">and a.check_status = #{checkStatus}</if>
+            <if test="sourceType != null ">and a.source_type = #{sourceType}</if>
+            <if test="deletedAt != null ">and a.deleted_at = #{deletedAt}</if>
+            <if test="blackStatus != null ">and a.black_status = #{blackStatus}</if>
+            <if test="deleted != null ">and a.deleted = #{deleted}</if>
+            <if test="busistatus != null ">and a.busistatus = #{busistatus}</if>
+            <if test="ids != null and ids.length > 0 ">and a.id in
+                <foreach item="id" collection="ids" open="(" separator="," close=")">
+                    #{id}
+                </foreach>
+            </if>
+            <if test="jurids != null and jurids.size() > 0 ">and c.jurid in
+                <foreach item="jurid" collection="jurids" open="(" separator="," close=")">
+                    #{jurid}
+                </foreach>
+            </if>
+            <if test="schoolids != null and schoolids.size() > 0 ">and c.id in
+                <foreach item="schoolid" collection="schoolids" open="(" separator="," close=")">
+                    #{schoolid}
+                </foreach>
+            </if>
+            <if test="district != null  and district != ''"> and c.district = #{district}</if>
+        </where>
+    </select>
+
+    <select id="queryDtCoachList" parameterType="com.dtsp.monitor.data.system.pub.domain.DtCoach" resultMap="DtCoachResult">
+        select a.id, a.coachnum, a.inscode, a.school_name, a.inside_mark, a.name, a.sex, a.idcard,
+        a.mobile, a.address, a.photo,a.photo1,a.photo2,a.photo3,a.photo4, a.fingerprint,a.drilicenseprint, a.drilicence, a.fstdrilicdate,
+        a.occupationno, (TIMESTAMPDIFF(YEAR, SUBSTRING(a.idcard, 7, 8), CURDATE())) AS age,
+        a.occupationlevel, a.teachingsubjects, a.dripermitted, a.teachpermitted, a.employstatus,
+        a.hiredate, a.leavedate, a.reputation_level, a.reputation_status, a.complaint_num,
+        a.complaint_at, a.sort, a.sync_status, a.check_status, a.source_type, a.create_time,
+        a.create_by, a.update_time, a.update_by, a.deleted_at, a.black_status, a.deleted,a.busistatus,a.sync_time,a.check_time,
+        a.hascert,a.certdate,a.certificate_code,a.certificate_qr_code,a.name_py
+        from dt_coach a
+        <where>
+            and deleted = '0'
+            <if test="coachnum != null  and coachnum != ''">and a.coachnum = #{coachnum}</if>
+            <if test="inscode != null  and inscode != ''">and a.inscode = #{inscode}</if>
+            <if test="schoolName != null  and schoolName != ''">and a.school_name like concat(concat('%',
+                #{schoolName}),
+                '%')
+            </if>
+            <if test="insideMark != null  and insideMark != ''">and a.inside_mark = #{insideMark}</if>
+            <if test="name != null  and name != ''">and (a.name like concat(concat('%', #{name}),'%') or a.name_py like concat(concat('%', #{name}),'%') )
+            </if>
+            <if test="namePy != null  and namePy != ''">and a.name_py like concat(concat('%', #{namePy}),'%')
+            </if>
+            <if test="sex != null ">and a.sex = #{sex}</if>
+            <if test="idcard != null  and idcard != ''">and a.idcard = #{idcard}</if>
+            <if test="ageMin != null  and ageMax != null">and (TIMESTAMPDIFF(YEAR, SUBSTRING(a.idcard, 7, 8), CURDATE())) between #{ageMin} and #{ageMax} </if>
+            <if test="mobile != null  and mobile != ''">and a.mobile like concat(concat('%', #{mobile}),'%')</if>
+            <if test="address != null  and address != ''">and a.address = #{address}</if>
+            <if test="photo != null  and photo != ''">and a.photo = #{photo}</if>
+            <if test="photo1 != null  and photo1 != ''">and a.photo1 = #{photo1}</if>
+            <if test="photo2 != null  and photo2 != ''">and a.photo2 = #{photo2}</if>
+            <if test="photo3 != null  and photo3 != ''">and a.photo3 = #{photo3}</if>
+            <if test="photo4 != null  and photo4 != ''">and a.photo4 = #{photo4}</if>
+            <if test="fingerprint != null  and fingerprint != ''">and a.fingerprint = #{fingerprint}</if>
+            <if test="drilicenseprint != null  and drilicenseprint != ''">and a.drilicenseprint = #{drilicenseprint}
+            </if>
+            <if test="drilicence != null  and drilicence != ''">and a.drilicence = #{drilicence}</if>
+            <if test="fstdrilicdate != null  and fstdrilicdate != ''">and a.fstdrilicdate = #{fstdrilicdate}</if>
+            <if test="occupationno != null  and occupationno != ''">and a.occupationno = #{occupationno}</if>
+            <if test="occupationlevel != null ">and a.occupationlevel = #{occupationlevel}</if>
+            <if test="teachingsubjects != null  and teachingsubjects != ''">and a.teachingsubjects = #{teachingsubjects}
+            </if>
+            <if test="dripermitted != null  and dripermitted != ''">and a.dripermitted = #{dripermitted}</if>
+            <if test="teachpermitted != null  and teachpermitted != ''">and a.teachpermitted = #{teachpermitted}</if>
+            <if test="employstatus != null ">and a.employstatus = #{employstatus}</if>
+            <if test="hiredate != null  and hiredate != ''">and a.hiredate = #{hiredate}</if>
+            <if test="leavedate != null  and leavedate != ''">and a.leavedate = #{leavedate}</if>
+            <if test="reputationLevel != null ">and a.reputation_level = #{reputationLevel}</if>
+            <if test="reputationStatus != null ">and a.reputation_status = #{reputationStatus}</if>
+            <if test="complaintNum != null ">and a.complaint_num = #{complaintNum}</if>
+            <if test="complaintAt != null ">and a.complaint_at = #{complaintAt}</if>
+            <if test="sort != null ">and a.sort = #{sort}</if>
+            <if test="syncStatus != null ">and a.sync_status = #{syncStatus}</if>
+            <if test="checkStatus != null ">and a.check_status = #{checkStatus}</if>
+            <if test="sourceType != null ">and a.source_type = #{sourceType}</if>
+            <if test="deletedAt != null ">and a.deleted_at = #{deletedAt}</if>
+            <if test="blackStatus != null ">and a.black_status = #{blackStatus}</if>
+            <if test="deleted != null ">and a.deleted = #{deleted}</if>
+            <if test="busistatus != null ">and a.busistatus = #{busistatus}</if>
+            <if test="ids != null and ids.length > 0 ">and a.id in
+                <foreach item="id" collection="ids" open="(" separator="," close=")">
+                    #{id}
+                </foreach>
+            </if>
+            <if test="jurids != null and jurids.size() > 0 ">and a.inscode in(
+                select inscode from dt_school where jurid in
+                <foreach item="jurid" collection="jurids" open="(" separator="," close=")">
+                    #{jurid}
+                </foreach>
+                )
+            </if>
+            <if test="schoolids != null and schoolids.size() > 0 ">and a.inscode in(
+                select inscode from dt_school where id in
+                <foreach item="schoolid" collection="schoolids" open="(" separator="," close=")">
+                    #{schoolid}
+                </foreach>
+                )
+            </if>
+            <if test="inscodes != null and inscodes.size() > 0 ">and a.inscode in
+                <foreach item="inscode" collection="inscodes" open="(" separator="," close=")">
+                    #{inscode}
+                </foreach>
+            </if>
+        </where>
+    </select>
+
+    <select id="selectDtCoachById" parameterType="Long" resultMap="DtCoachResult">
+        select a.id, a.coachnum, a.inscode, a.school_name, a.inside_mark, a.name, a.sex, a.idcard,
+        a.mobile, a.address, a.photo,a.photo1,a.photo2,a.photo3,a.photo4, a.fingerprint,a.drilicenseprint, a.drilicence, a.fstdrilicdate,
+        a.occupationno,
+        a.occupationlevel, a.teachingsubjects, a.dripermitted, a.teachpermitted, a.employstatus,
+        a.hiredate, a.leavedate, a.reputation_level, a.reputation_status, a.complaint_num,
+        a.complaint_at, a.sort, a.sync_status, a.check_status, a.source_type, a.create_time,
+        a.create_by, a.update_time, a.update_by, a.deleted_at, a.black_status, a.deleted,a.busistatus,a.sync_time,a.check_time,
+        a.hascert,a.certdate,a.certificate_code,a.certificate_qr_code,a.name_py,
+        d.jurname
+        from dt_coach a
+        left join dt_school c on a.inscode = c.inscode
+        left join dt_jurisdiction d on c.jurid = d.jurid
+        where a.id = #{id}
+    </select>
+
+    <insert id="insertDtCoach" parameterType="com.dtsp.monitor.data.system.pub.domain.DtCoach">
+        insert into dt_coach
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="coachnum != null">coachnum,</if>
+            <if test="inscode != null and inscode != ''">inscode,</if>
+            <if test="schoolName != null">school_name,</if>
+            <if test="insideMark != null">inside_mark,</if>
+            <if test="name != null and name != ''">name,</if>
+            <if test="sex != null">sex,</if>
+            <if test="idcard != null and idcard != ''">idcard,</if>
+            <if test="mobile != null and mobile != ''">mobile,</if>
+            <if test="address != null">address,</if>
+            <if test="photo != null and photo != ''">photo,</if>
+            <if test="photo1 != null and photo1 != ''">photo1,</if>
+            <if test="photo2 != null and photo2 != ''">photo2,</if>
+            <if test="photo3 != null and photo3 != ''">photo3,</if>
+            <if test="photo4 != null and photo4 != ''">photo4,</if>
+            <if test="fingerprint != null">fingerprint,</if>
+            <if test="drilicenseprint != null">drilicenseprint,</if>
+            <if test="drilicence != null and drilicence != ''">drilicence,</if>
+            <if test="fstdrilicdate != null and fstdrilicdate != ''">fstdrilicdate,</if>
+            <if test="occupationno != null">occupationno,</if>
+            <if test="occupationlevel != null">occupationlevel,</if>
+            <if test="teachingsubjects != null">teachingsubjects,</if>
+            <if test="dripermitted != null and dripermitted != ''">dripermitted,</if>
+            <if test="teachpermitted != null and teachpermitted != ''">teachpermitted,</if>
+            <if test="employstatus != null">employstatus,</if>
+            <if test="hiredate != null and hiredate != ''">hiredate,</if>
+            <if test="leavedate != null">leavedate,</if>
+            <if test="reputationLevel != null">reputation_level,</if>
+            <if test="reputationStatus != null">reputation_status,</if>
+            <if test="complaintNum != null">complaint_num,</if>
+            <if test="complaintAt != null">complaint_at,</if>
+            <if test="sort != null">sort,</if>
+            <if test="syncStatus != null">sync_status,</if>
+            <if test="checkStatus != null">check_status,</if>
+            <if test="sourceType != null">source_type,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="deletedAt != null">deleted_at,</if>
+            <if test="blackStatus != null">black_status,</if>
+            <if test="deleted != null">deleted,</if>
+            <if test="busistatus != null">busistatus,</if>
+            <if test="syncTime != null">sync_time,</if>
+            <if test="checkTime != null">check_time,</if>
+            <if test="hascert != null">hascert,</if>
+            <if test="certdate != null">certdate,</if>
+            <if test="certificateCode != null">certificate_code,</if>
+            <if test="certificateQrCode != null">certificate_qr_code,</if>
+            <if test="namePy != null">name_py,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="coachnum != null">#{coachnum},</if>
+            <if test="inscode != null and inscode != ''">#{inscode},</if>
+            <if test="schoolName != null">#{schoolName},</if>
+            <if test="insideMark != null">#{insideMark},</if>
+            <if test="name != null and name != ''">#{name},</if>
+            <if test="sex != null">#{sex},</if>
+            <if test="idcard != null and idcard != ''">#{idcard},</if>
+            <if test="mobile != null and mobile != ''">#{mobile},</if>
+            <if test="address != null">#{address},</if>
+            <if test="photo != null and photo != ''">#{photo},</if>
+            <if test="photo1 != null and photo1 != ''">#{photo1},</if>
+            <if test="photo2 != null and photo2 != ''">#{photo2},</if>
+            <if test="photo3 != null and photo3 != ''">#{photo3},</if>
+            <if test="photo4 != null and photo4 != ''">#{photo4},</if>
+            <if test="fingerprint != null">#{fingerprint},</if>
+            <if test="drilicenseprint != null">#{drilicenseprint},</if>
+            <if test="drilicence != null and drilicence != ''">#{drilicence},</if>
+            <if test="fstdrilicdate != null and fstdrilicdate != ''">#{fstdrilicdate},</if>
+            <if test="occupationno != null">#{occupationno},</if>
+            <if test="occupationlevel != null">#{occupationlevel},</if>
+            <if test="teachingsubjects != null">#{teachingsubjects},</if>
+            <if test="dripermitted != null and dripermitted != ''">#{dripermitted},</if>
+            <if test="teachpermitted != null and teachpermitted != ''">#{teachpermitted},</if>
+            <if test="employstatus != null">#{employstatus},</if>
+            <if test="hiredate != null and hiredate != ''">#{hiredate},</if>
+            <if test="leavedate != null">#{leavedate},</if>
+            <if test="reputationLevel != null">#{reputationLevel},</if>
+            <if test="reputationStatus != null">#{reputationStatus},</if>
+            <if test="complaintNum != null">#{complaintNum},</if>
+            <if test="complaintAt != null">#{complaintAt},</if>
+            <if test="sort != null">#{sort},</if>
+            <if test="syncStatus != null">#{syncStatus},</if>
+            <if test="checkStatus != null">#{checkStatus},</if>
+            <if test="sourceType != null">#{sourceType},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="deletedAt != null">#{deletedAt},</if>
+            <if test="blackStatus != null">#{blackStatus},</if>
+            <if test="deleted != null">#{deleted},</if>
+            <if test="busistatus != null">#{busistatus},</if>
+            <if test="syncTime != null">#{syncTime},</if>
+            <if test="checkTime != null">#{checkTime},</if>
+            <if test="hascert != null">#{hascert},</if>
+            <if test="certdate != null">#{certdate},</if>
+            <if test="certificateCode != null">#{certificateCode},</if>
+            <if test="certificateQrCode != null">#{certificateQrCode},</if>
+            <if test="namePy != null">#{namePy},</if>
+        </trim>
+    </insert>
+
+    <update id="updateDtCoach" parameterType="com.dtsp.monitor.data.system.pub.domain.DtCoach">
+        update dt_coach
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="coachnum != null">coachnum = #{coachnum},</if>
+            <if test="inscode != null and inscode != ''">inscode = #{inscode},</if>
+            <if test="schoolName != null">school_name = #{schoolName},</if>
+            <if test="insideMark != null">inside_mark = #{insideMark},</if>
+            <if test="name != null and name != ''">name = #{name},</if>
+            <if test="sex != null">sex = #{sex},</if>
+            <if test="idcard != null and idcard != ''">idcard = #{idcard},</if>
+            <if test="mobile != null and mobile != ''">mobile = #{mobile},</if>
+            <if test="address != null">address = #{address},</if>
+            <if test="photo != null and photo != ''">photo = #{photo},</if>
+            <if test="photo1 != null and photo1 != '' ">photo1 = #{photo1},</if>
+            <if test="photo2 != null and photo2 != '' ">photo2 = #{photo2},</if>
+            <if test="photo3 != null and photo3 != '' ">photo3 = #{photo3},</if>
+            <if test="photo4 != null and photo4 != '' ">photo4 = #{photo4},</if>
+            <if test="fingerprint != null">fingerprint = #{fingerprint},</if>
+            <if test="drilicenseprint != null">drilicenseprint = #{drilicenseprint},</if>
+            <if test="drilicence != null and drilicence != ''">drilicence = #{drilicence},</if>
+            <if test="fstdrilicdate != null and fstdrilicdate != ''">fstdrilicdate = #{fstdrilicdate},</if>
+            <if test="occupationno != null">occupationno = #{occupationno},</if>
+            <if test="occupationlevel != null">occupationlevel = #{occupationlevel},</if>
+            <if test="teachingsubjects != null">teachingsubjects = #{teachingsubjects},</if>
+            <if test="dripermitted != null and dripermitted != ''">dripermitted = #{dripermitted},</if>
+            <if test="teachpermitted != null and teachpermitted != ''">teachpermitted = #{teachpermitted},</if>
+            <if test="employstatus != null">employstatus = #{employstatus},</if>
+            <if test="hiredate != null and hiredate != ''">hiredate = #{hiredate},</if>
+            <if test="leavedate != null">leavedate = #{leavedate},</if>
+            <if test="reputationLevel != null">reputation_level = #{reputationLevel},</if>
+            <if test="reputationStatus != null">reputation_status = #{reputationStatus},</if>
+            <if test="complaintNum != null">complaint_num = #{complaintNum},</if>
+            <if test="complaintAt != null">complaint_at = #{complaintAt},</if>
+            <if test="sort != null">sort = #{sort},</if>
+            <if test="syncStatus != null">sync_status = #{syncStatus},</if>
+            <if test="checkStatus != null">check_status = #{checkStatus},</if>
+            <if test="sourceType != null">source_type = #{sourceType},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="deletedAt != null">deleted_at = #{deletedAt},</if>
+            <if test="blackStatus != null">black_status = #{blackStatus},</if>
+            <if test="deleted != null">deleted = #{deleted},</if>
+            <if test="busistatus != null">busistatus = #{busistatus},</if>
+            <if test="syncTime != null">sync_time = #{syncTime},</if>
+            <if test="checkTime != null">check_time = #{checkTime},</if>
+            <if test="hascert != null">hascert = #{hascert},</if>
+            <if test="certdate != null">certdate = #{certdate},</if>
+            <if test="certificateCode != null">certificate_code = #{certificateCode},</if>
+            <if test="certificateQrCode != null">certificate_qr_code = #{certificateQrCode},</if>
+            <if test="namePy != null">name_py = #{namePy},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteDtCoachById" parameterType="Long">
+        update dt_coach set deleted = '1' where id = #{id}
+    </delete>
+
+    <delete id="deleteDtCoachByIds" parameterType="String">
+        update dt_coach set deleted = '1' where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <select id="queryByIdcard" resultMap="DtCoachResult" parameterType="java.lang.String">
+        <include refid="selectDtCoachVo"/>
+        where a.idcard = #{idcard,jdbcType=VARCHAR} and a.deleted=0
+    </select>
+
+    <select id="queryByCoachnum" resultMap="DtCoachResult" parameterType="java.lang.String">
+        <include refid="selectDtCoachVo"/>
+        where a.coachnum = #{coachnum,jdbcType=VARCHAR}
+    </select>
+
+    <update id="changeBusistatus" parameterType="com.dtsp.monitor.data.system.pub.domain.DtCoach">
+        update dt_coach set
+        update_time = now(),
+        update_by = #{updateBy},
+        busistatus = #{busistatus}
+        where id = #{id}
+    </update>
+
+    <select id="calCoachCnt" resultType="java.lang.Integer">
+        SELECT count(1) FROM dt_coach a
+        left join dt_school c on a.inscode = c.inscode
+        where a.deleted = '0'
+        <if test="jurids != null and jurids.size() > 0 ">and c.jurid in
+            <foreach item="jurid" collection="jurids" open="(" separator="," close=")">
+                #{jurid}
+            </foreach>
+        </if>
+        <if test="schoolids != null and schoolids.size() > 0 ">and c.id in
+            <foreach item="schoolid" collection="schoolids" open="(" separator="," close=")">
+                #{schoolid}
+            </foreach>
+        </if>
+    </select>
+
+    <select id="queryCoachByDistrict" resultType="com.dtsp.monitor.data.system.pub.Vo.CoachDistrictVo">
+        SELECT a.coachnum,a.name as name,b.district,c.`name` AS districtName
+        FROM dt_coach a
+        LEFT JOIN dt_school b ON a.inscode = b.inscode
+        LEFT JOIN dt_city c ON b.district = c.`code`
+        WHERE a.deleted = '0'
+        <if test="jurids != null and jurids.size() > 0 ">and b.jurid in
+            <foreach item="jurid" collection="jurids" open="(" separator="," close=")">
+                #{jurid}
+            </foreach>
+        </if>
+        <if test="schoolids != null and schoolids.size() > 0 ">and b.id in
+            <foreach item="schoolid" collection="schoolids" open="(" separator="," close=")">
+                #{schoolid}
+            </foreach>
+        </if>
+    </select>
+
+    <select id="selectCoachListByIdcards" parameterType="String" resultMap="DtCoachResult">
+        select a.idcard,a.photo, a.name, a.sex
+        from dt_coach a
+        <where>
+            <if test="idcards != null and idcards.size() > 0 ">and a.idcard in
+                <foreach item="idcard" collection="idcards" open="(" separator="," close=")">
+                    #{idcard}
+                </foreach>
+            </if>
+        </where>
+    </select>
+
+    <select id="queryCoachCheckByDistrict" resultType="java.lang.Long">
+        SELECT count(*) as coachCheck
+        FROM dt_coach a
+        LEFT JOIN dt_school b ON a.inscode = b.inscode
+        LEFT JOIN dt_city c ON b.district = c.`code`
+        WHERE a.deleted = '0' and a.check_status in( 1,2) and DATE(a.check_time) = CURDATE()
+        <if test="jurids != null and jurids.size() > 0 ">and b.jurid in
+            <foreach item="jurid" collection="jurids" open="(" separator="," close=")">
+                #{jurid}
+            </foreach>
+        </if>
+        <if test="schoolids != null and schoolids.size() > 0 ">and b.id in
+            <foreach item="schoolid" collection="schoolids" open="(" separator="," close=")">
+                #{schoolid}
+            </foreach>
+        </if>
+    </select>
+
+    <select id="queryCoachUnCheckByDistrict" resultType="java.lang.Long">
+        SELECT count(*) as coachCheck
+        FROM dt_coach a
+        LEFT JOIN dt_school b ON a.inscode = b.inscode
+        LEFT JOIN dt_city c ON b.district = c.`code`
+        WHERE a.deleted = '0' and a.check_status in( 0,3)
+        <if test="jurids != null and jurids.size() > 0 ">and b.jurid in
+            <foreach item="jurid" collection="jurids" open="(" separator="," close=")">
+                #{jurid}
+            </foreach>
+        </if>
+        <if test="schoolids != null and schoolids.size() > 0 ">and b.id in
+            <foreach item="schoolid" collection="schoolids" open="(" separator="," close=")">
+                #{schoolid}
+            </foreach>
+        </if>
+    </select>
+</mapper>

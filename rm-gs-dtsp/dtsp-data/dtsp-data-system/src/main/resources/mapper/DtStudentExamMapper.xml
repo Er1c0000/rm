@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dtsp.monitor.data.system.pub.mapper.DtStudentExamMapper">
+    
+    <resultMap type="DtStudentExam" id="DtStudentExamResult">
+        <result property="id"    column="id"    />
+        <result property="jurname"    column="jurname"    />
+        <result property="schoolname"    column="schoolname"    />
+        <result property="stuid"    column="stuid"    />
+        <result property="studentName"    column="student_name"    />
+        <result property="idcard"    column="idcard"    />
+        <result property="examsubjectid"    column="examsubjectid"    />
+        <result property="examscore"    column="examscore"    />
+        <result property="examdate"    column="examdate"    />
+        <result property="schoolid"    column="schoolid"    />
+        <result property="createTime"    column="create_time"    />
+    </resultMap>
+
+    <sql id="selectDtStudentExamVo">
+        select a.id, a.stuid, a.examsubjectid, a.examscore, a.examdate, a.schoolid, a.create_time,
+               b.schoolname,c.jurname,
+               d.student_name,d.idcard
+        from dt_student_exam a
+        LEFT JOIN dt_school b ON a.schoolid = b.id
+        LEFT JOIN dt_jurisdiction c ON b.jurid = c.jurid
+        LEFT JOIN dt_student d ON a.stuid = d.id
+    </sql>
+
+    <select id="selectDtStudentExamList" parameterType="DtStudentExam" resultMap="DtStudentExamResult">
+        <include refid="selectDtStudentExamVo"/>
+        <where>
+            <if test="stuid != null "> and a.stuid = #{stuid}</if>
+            <if test="examsubjectid != null "> and a.examsubjectid = #{examsubjectid}</if>
+            <if test="examscore != null "> and a.examscore = #{examscore}</if>
+            <if test="examdate != null  and examdate != ''"> and a.examdate = #{examdate}</if>
+            <if test="schoolid != null "> and a.schoolid = #{schoolid}</if>
+            <if test="studentName != null  and studentName != ''">and d.student_name like concat(concat('%',
+                #{studentName}), '%')
+            </if>
+            <if test="idcard != null  and idcard != ''">and d.idcard like concat(concat('%',
+                #{idcard}), '%')
+            </if>
+            <if test="schoolname != null  and schoolname != ''">and b.schoolname like concat(concat('%', #{schoolname}), '%')</if>
+            <if test="jurids != null and jurids.size() > 0 ">and c.jurid in
+                <foreach item="jurid" collection="jurids" open="(" separator="," close=")">
+                    #{jurid}
+                </foreach>
+            </if>
+            <if test="schoolids != null and schoolids.size() > 0 ">and b.id in
+                <foreach item="schoolid" collection="schoolids" open="(" separator="," close=")">
+                    #{schoolid}
+                </foreach>
+            </if>
+            <if test="district != null  and district != ''"> and b.district = #{district}</if>
+        </where>
+    </select>
+    
+    <select id="selectDtStudentExamById" parameterType="Long" resultMap="DtStudentExamResult">
+        <include refid="selectDtStudentExamVo"/>
+        where a.id = #{id}
+    </select>
+        
+    <insert id="insertDtStudentExam" parameterType="DtStudentExam">
+        insert into dt_student_exam
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="stuid != null">stuid,</if>
+            <if test="examsubjectid != null">examsubjectid,</if>
+            <if test="examscore != null">examscore,</if>
+            <if test="examdate != null">examdate,</if>
+            <if test="schoolid != null">schoolid,</if>
+            create_time,
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="stuid != null">#{stuid},</if>
+            <if test="examsubjectid != null">#{examsubjectid},</if>
+            <if test="examscore != null">#{examscore},</if>
+            <if test="examdate != null">#{examdate},</if>
+            <if test="schoolid != null">#{schoolid},</if>
+            now(),
+         </trim>
+    </insert>
+
+    <update id="updateDtStudentExam" parameterType="DtStudentExam">
+        update dt_student_exam
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="stuid != null">stuid = #{stuid},</if>
+            <if test="examsubjectid != null">examsubjectid = #{examsubjectid},</if>
+            <if test="examscore != null">examscore = #{examscore},</if>
+            <if test="examdate != null">examdate = #{examdate},</if>
+            <if test="schoolid != null">schoolid = #{schoolid},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteDtStudentExamById" parameterType="Long">
+        delete from dt_student_exam where id = #{id}
+    </delete>
+
+    <delete id="deleteDtStudentExamByIds" parameterType="String">
+        delete from dt_student_exam where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

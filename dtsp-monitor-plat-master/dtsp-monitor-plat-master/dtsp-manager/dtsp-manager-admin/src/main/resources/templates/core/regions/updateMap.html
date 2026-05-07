@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org" >
+<head>
+    <th:block th:include="include :: header('教学区域详情')" />
+    <th:block th:include="include :: datetimepicker-css" />
+    <th:block th:include="include :: select2-css" />
+    <th:block th:include="include :: layui-css" />
+    <link th:href="@{/ajax/libs/leaflet-1.9.4/leaflet.css}" rel="stylesheet"/>
+    <link th:href="@{/ajax/libs/Leaflet-label/leaflet.label.css}" rel="stylesheet"/>
+    <link th:href="@{/ajax/libs/Leaflet-draw/leaflet.draw.css}" rel="stylesheet"/>
+</head>
+<style>
+    /* 防止下拉框的下拉列表被隐藏---必须设置--- */
+    .layui-table-cell {
+        overflow: visible;
+    }
+    .layui-table-box {
+        overflow: visible;
+    }
+    .layui-table-body {
+        overflow: visible;
+    }
+    /* 设置下拉框的高度与表格单元相同 */
+    td .layui-form-select {
+        margin-top: -10px;
+        margin-left: -15px;
+        margin-right: -15px;
+    }
+    .bordered-div {
+        border: 1px solid #000; /* 黑色边框 */
+        padding: 10px; /* 内边距 */
+        margin: 10px; /* 外边距 */
+    }
+    .ibox-content {
+        padding: 7px 0px 0px 0px;
+    }
+    .td-bg{
+        background-color: #ebf6fe;
+    }
+    .layui-elem-quote {
+        margin-bottom: -5px;
+        padding: 5px;
+        line-height: 30px;
+        border-left: 5px solid #33A4F3;
+        border-radius: 0 2px 2px 0;
+        background-color: #f2f2f2;
+        font-size: 15px;
+        margin-top: 15px;
+    }
+    .tab-pane{
+        margin-left: -13px;
+    }
+    .img-title{
+        margin: 10px 0 0 20px;
+        line-height: 30px;
+        border-bottom: 1px solid #33a4f0;
+    }
+    .img-title span{
+        display:inline-block;
+        width:24%;
+        text-align:center;
+        line-height:30px;
+    }
+    .show-img-list{
+        width:100%;
+        margin-left:0;
+        margin-right:0;
+        margin-bottom:5px;
+        float:none;
+    }
+    .show-img-list img{
+        width:20%;
+        margin-top:1.5%;
+        margin-left:2.5%;
+        margin-right:2%;
+    }
+</style>
+<style>
+    html, body {
+        margin: 0;
+        padding: 0;
+    }
+
+    #map {
+        height: calc(100% - 50px);
+        width: 95%;
+    / / background: white;
+        position: absolute;
+    }
+
+    .scrollable-div {
+        height: 300px; /* Set the height of the div */
+        overflow-y: scroll; /* Enable vertical scrolling */
+    }
+</style>
+<body class="gray-bg">
+<div class="wrapper wrapper-content animated fadeIn">
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="tabs-container">
+                <div class="tab-content">
+                    <!-- 基础资料信息 -->
+                    <div id="tab-1" class="tab-pane active">
+                        <form class="form-horizontal m" id="form-regions-map-edit" th:object="${dtRegions}">
+                            <input name="id" th:field="*{id}" type="hidden">
+                            <input id="seq" name="seq" th:field="*{seq}" type="hidden">
+                            <div class="panel-body">
+                                <blockquote class="layui-elem-quote">基础资料信息</blockquote>
+                                <div class="wrapper wrapper-content animated fadeInRight ibox-content ">
+                                    <table class="table table-bordered">
+                                        <tr class="row">
+                                            <td class="col-md-3 td-bg">教学区域编号</td>
+                                            <td class="col-md-3" th:text="*{seq}"></td>
+                                            <td class="col-md-3 td-bg">机构名称</td>
+                                            <td class="col-md-3" th:text="*{schoolName}"></td>
+                                        </tr>
+                                        <tr class="row">
+                                            <td class="col-md-3 td-bg">教学区域名称</td>
+                                            <td class="col-md-3" th:text="*{regionsName}"></td>
+                                            <td class="col-md-3 td-bg">教学区域地址</td>
+                                            <td class="col-md-3" th:text="*{address}"></td>
+                                        </tr>
+                                        <tr class="row">
+                                            <td class="col-md-3 td-bg">教学区域面积</td>
+                                            <td class="col-md-3" th:text="*{area}"></td>
+                                            <td class="col-md-3 td-bg">使用类型</td>
+                                            <td class="col-md-3">
+                                                <div th:text="${@dict.getLabel('dt_regions_type', dtRegions.type)}">
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr class="row">
+                                            <td class="col-md-3 td-bg">培训车型</td>
+                                            <td class="col-md-3" th:text="*{vehicletype}"></td>
+                                            <!--<td class="col-md-3 td-bg">多边形坐标序列</td>
+                                            <td class="col-md-3" th:text="*{polygon}"></td>-->
+                                            <td class="col-md-3 td-bg">可容纳车辆数</td>
+                                            <td class="col-md-3" th:text="*{totalvehnum}"></td>
+                                        </tr>
+                                        <tr class="row">
+                                            <td class="col-md-3 td-bg">场地类型</td>
+                                            <td class="col-md-3">
+                                                <div th:text="${@dict.getLabel('dt_regions_sitetype', dtRegions.siteType)}">
+                                                </div>
+                                            </td>
+                                            <td class="col-md-3 td-bg">已投放车辆数</td>
+                                            <td class="col-md-3" th:text="*{curvehnum}"></td>
+                                        </tr>
+                                        <tr class="row">
+                                            <td class="col-md-3 td-bg">备案时间</td>
+                                            <td class="col-md-3" th:text="*{syncTime}"></td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="form-group" style="display: none">
+                                <label class="col-sm-3 control-label">多边形坐标序列：</label>
+                                <div class="col-sm-8">
+                                    <input id="polygon" name="polygon" th:field="*{polygon}" class="form-control" type="text">
+                                    <span class="help-block m-b-none"><i class="fa fa-info-circle"></i> 经度1，纬度1；经度2，纬度2；经度3，纬度3； ……</span>
+                                </div>
+                            </div>
+                            <div class="panel-body">
+                                <blockquote class="layui-elem-quote">教学区域围栏信息</blockquote>
+                                <div style="width: 100%;height: 300px">
+                                    <div id="map"></div>
+                                </div>
+                            </div>
+
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<th:block th:include="include :: footer" />
+<th:block th:include="include :: datetimepicker-js" />
+<th:block th:include="include :: leaflet-js"/>
+<th:block th:include="include :: select2-js" />
+
+<script th:inline="javascript">
+
+    var longitude ;
+    var latitude ;
+    var count = 0;
+
+    var prefix = ctx + "core/regions";
+    let map;
+
+    var center = [];
+
+    var polygon = [[${dtRegions.polygon}]];
+
+    function submitHandler() {
+        var regions = [];
+        var polygons = [];
+        map.eachLayer(function(layer) {
+            if (layer instanceof L.Polygon) {
+                polygons.push(layer);
+            }
+        });
+        polygons.forEach(function(polygon) {
+            var latLngs = polygon.getLatLngs();
+            regions.push(latLngs);
+        });
+        if(regions.length == 0){
+            $.modal.alertWarning("请维护教学区域")
+            return;
+        }
+        if(regions.length > 1){
+            $.modal.alertWarning("目前不支持多区域维护")
+            return;
+        }
+
+        var latlng = regions[0][0];
+        console.log(latlng);
+        var latlngstr = "";
+        for (let k = 0; k < latlng.length; k++) {
+            var point = coordtransform.gcj02towgs84(latlng[k].lng,latlng[k].lat);
+            if(k == latlng.length-1){
+                latlngstr += point[0] + "," + point[1];
+            }else{
+                latlngstr += point[0] + "," + point[1] + ";";
+            }
+        }
+        //console.log('latlngstr', latlngstr);
+        $("#polygon").val(latlngstr);
+        //console.log(JSON.stringify(regions));
+        /*for (let k = 0; k < regions.length; k++) {
+            console.log(regions[k].lat);
+        }*/
+        var data = $('#form-regions-map-edit').serializeArray();
+        if ($.validate.form()) {
+            $.operate.save(prefix + "/editmap", data);
+        }
+    }
+    $(function () {
+        initMap();
+    });
+
+
+    function initMap() {
+        if(polygon != null && polygon != ""){
+            let phrases = polygon.split(";");
+            for (let i = 0; i < phrases.length; i++) {
+                let latlng = phrases[i].split(",");
+                var point = coordtransform.wgs84togcj02(latlng[0],latlng[1]);
+                //var point = wgs84togcj02(latlng[0],latlng[1]);
+                if(i == 0){
+                    center.push(point[1])
+                    center.push(point[0])
+                }
+            }
+        }else{
+            var centerrPoint = [longitude, latitude];
+            var point = coordtransform.wgs84togcj02(centerrPoint[0],centerrPoint[1]);
+
+            if(latitude == "" || latitude == null ){
+                center.push(28.210929888163534);
+            }else{
+                center.push(point[1])
+            }
+            if(longitude == "" || longitude == null ){
+                center.push(113.03375249707044);
+            }else{
+                center.push(point[0])
+            }
+        }
+
+        map = L.map("map", {
+            zoom: 16,
+            minZoom: 12,
+            maxZoom: 18,
+            //默认中心
+            center: center,
+        });
+
+       L.tileLayer.arcServerTileLoad(mapUrl+'/map/{z}/{y}/{x}.png', {
+            attribution: '© OpenStreetMap contributors',
+        }).addTo(map);
+        drawFuc();
+    }
+
+    function drawFuc() {
+        var ispolygon = true;
+        var isedit = false;
+
+        let drawnItems = new L.FeatureGroup();
+        var data = [];
+        if(polygon != null && polygon != ""){
+            ispolygon = false;
+            isedit = true;
+        }
+        if(polygon != null && polygon != ""){
+            let phrases = polygon.split(";");
+            for (let i = 0; i < phrases.length; i++) {
+                var para = {};
+                let latlng = phrases[i].split(",");
+                //var point = latlng;
+                var point = coordtransform.wgs84togcj02(latlng[0],latlng[1]);
+                if(i == 0){
+                    center.push(point[0])
+                    center.push(point[1])
+                }
+                para.lng = point[0];
+                para.lat = point[1];
+                data.push(para);
+            }
+        }
+        console.log(data);
+        if(data.length > 1 ){
+            L.polygon(data, {color: 'red'}).addTo(drawnItems);
+        }
+
+        /********初始化电子围栏end**********/
+
+        map.addLayer(drawnItems);
+
+
+        //添加绘制控件
+        let drawControl = new L.Control.Draw({
+            draw: {
+                polyline: false, //绘制线
+                polygon: true,  //绘制多边形
+                rectangle: false, //绘制矩形
+                circle: false,//绘制圆
+                marker: false,   //绘制标注
+                circlemarker: false, //绘制圆形标注
+            },
+            edit: {
+                featureGroup: drawnItems, //绘制图层
+                edit: true,   //图形编辑控件
+                remove: true, //图形删除控件
+            }
+        });
+
+        //添加绘制控件
+        map.addControl(drawControl);
+        // 线段提示
+        L.drawLocal.draw = {
+            toolbar: {
+                actions: {
+                    // title: '取消绘图',
+                    text: '取消绘图'
+                },
+                finish: {
+                    // title: '完成绘图',
+                    text: '完成绘图'
+                },
+                undo: {
+                    // title: '删除最后绘制的点',//'Delete last point drawn',
+                    text: '删除最后绘制的点',//'Delete last point'
+                },
+                buttons: {
+                    polyline: '绘制一个多段线',//'Draw a polyline',
+                    polygon: '绘制一个多边形',//'Draw a polygon',
+                    rectangle: '绘制一个矩形',//'Draw a rectangle',
+                    circle: '绘制一个圆',//'Draw a circle',
+                    marker: '绘制一个标记',//'Draw a marker',
+                    circlemarker: '绘制一个圆形标记',//'Draw a circlemarker'
+                }
+            },
+            handlers: {
+                circle: {
+                    tooltip: {
+                        start: '单击并拖动以绘制圆',//'Click and drag to draw circle.'
+                    },
+                },
+                simpleshape: {
+                    tooltip: {
+                        end: '释放鼠标完成绘图',//'Release mouse to finish drawing.'
+                    }
+                },
+                rectangle: {
+                    tooltip: {
+                        start: '单击并拖动以绘制矩形',//'Click and drag to draw rectangle.'
+                    }
+                },
+                polyline: {
+                    tooltip: {
+                        start: '单击开始绘制线',//'Click to start drawing line.',
+                        cont: '单击以继续绘制线',//'Click to continue drawing line.',
+                        end: '单击“最后一点”以结束线',//'Click last point to finish line.'
+                    }
+                },
+                polygon: {
+                    tooltip: {
+                        start: '单击开始绘制形状',//'Click to start drawing shape.',
+                        cont: '单击继续绘制形状',//'Click to continue drawing shape.',
+                        end: '单击第一个点关闭此形状',//'Click first point to close this shape.'
+                    }
+                },
+                marker: {
+                    tooltip: {
+                        start: '单击“地图”以放置标记',//'Click and drag to draw circle.'
+                    },
+                },
+                circlemarker: {
+                    tooltip: {
+                        start: '单击“地图”以放置圆标记',//'Click map to place circle marker.'
+                    }
+                },
+            },
+
+        }
+        L.drawLocal.edit = {
+            toolbar: {
+                actions: {
+                    save: {
+                        // title: '保存更改',//'Save changes',
+                        text: '保存',//'Save'
+                    },
+                    cancel: {
+                        // title: '取消编辑，放弃所有更改',//'Cancel editing, discards all changes',
+                        text: '取消',//'Cancel'
+                    },
+                    clearAll: {
+                        // title: '清除所有图层',//'Clear all layers',
+                        text: '清除所有',//'Clear All'
+                    }
+                },
+                buttons: {
+                    edit: '编辑图层',//'Edit layers',
+                    editDisabled: '无可编辑的图层',//'No layers to edit',
+                    remove: '删除图层',//'Delete layers',
+                    removeDisabled: '无可删除的图层',//'No layers to delete'
+                }
+            },
+            handlers: {
+                edit: {
+                    tooltip: {
+                        text: '拖动控制柄或标记以编辑要素',//'Drag handles or markers to edit features.',
+                        subtext: '单击“取消”撤消更改',//'Click cancel to undo changes.'
+                    }
+                },
+                remove: {
+                    tooltip: {
+                        text: '单击要删除的要素',//'Click on a feature to remove.'
+                    }
+                }
+            }
+        }
+
+        //编辑事件
+        /*map.on(L.Draw.Event.EDITED, function (e) {
+            console.log('ejs', e);
+            var layers = e.layers;
+            layers.eachLayer(function (layer) {
+                // 输出图形的类型和坐标
+                console.log(layer.constructor.name + ":");
+                if (layer instanceof L.Marker) {
+                    // 对于标记，输出它的位置
+                    console.log(layer.getLatLng());
+                } else if (layer instanceof L.Polyline || layer instanceof L.Polygon) {
+                    // 对于线或多边形，遍历所有的点
+                    var latlngs = layer.getLatLngs();
+                    latlngs.forEach(function (latlng) {
+                        console.log("坐标数："+latlng.length);
+                        var latlngstr = "";
+
+
+                        for (let k = 0; k < latlng.length; k++) {
+                            var point = coordtransform.gcj02towgs84(latlng[k].lng,latlng[k].lat);
+                            if(k == latlng.length-1){
+                                latlngstr += point[0] + "," + point[1];
+                            }else{
+                                latlngstr += point[0] + "," + point[1] + ";";
+                            }
+                        }
+                        $("#polygon").val(latlngstr);
+                    });
+                }
+            });
+        });*/
+        //绘制事件
+        map.on(L.Draw.Event.CREATED, function (e) {
+            console.log('ejs', e);
+            let type = e.layerType;
+            //获取绘制图层
+            let drawlayer = e.layer;
+            //console.log('type', type, 'drawlayer', drawlayer);
+            //console.log('坐标：', drawlayer.editing.latlngs)
+            /*$.each(drawlayer.editing.latlngs, function (i, item) {
+                //console.log('item', item)
+                for (let j = 0; j < item.length; j++) {
+                    var latlng = item[j];
+                    var latlngstr = "";
+                    for (let k = 0; k < latlng.length; k++) {
+                        var point = coordtransform.gcj02towgs84(latlng[k].lng,latlng[k].lat);
+                        if(k == latlng.length-1){
+                            latlngstr += point[0] + "," + point[1];
+                        }else{
+                            latlngstr += point[0] + "," + point[1] + ";";
+                        }
+                    }
+                    //console.log('latlngstr', latlngstr);
+                    $("#polygon").val(latlngstr);
+                    /!*$("#longitude").val(latlngs[0].lng);
+                    $("#latitude").val(latlngs[0].lat);*!/
+                }
+            })*/
+
+            if (type === 'marker') {
+                /*L.icon({
+                    iconUrl: require("@/assets/leaflet/person1.png"),
+                    iconSize: [50, 50],
+                })*/
+                //drawlayer.bindPopup('A popup!').openPopup();
+                drawlayer.bindTooltip('这是一个点!').openTooltip();
+                /*drawlayer.bindTooltip('这是一个点!');
+                drawlayer.on('click', function() {
+                    drawlayer.openTooltip(); // 切换标签的可见性
+                });*/
+            }
+
+            drawnItems.addLayer(drawlayer);
+        });
+
+    }
+
+    function showImage(id) {
+        var obj = document.getElementById(id);
+        /*$.modal.openPhoto(obj.src,0.8);*/
+        if(obj.src != ""){
+            layer.open({
+                type: 1,
+                title: false,
+                closeBtn: 0,
+                area: ['800px', '600px'],
+                //skin: 'layui-layer-nobg', //没有背景色
+                shadeClose: true,
+                content: '<img style="width: 100%;height: auto" src="'+obj.src+'"/>'
+            });
+        }
+
+    }
+</script>
+</body>
+</html>

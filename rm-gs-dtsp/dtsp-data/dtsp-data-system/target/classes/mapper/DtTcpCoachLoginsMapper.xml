@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dtsp.monitor.data.system.pub.mapper.DtTcpCoachLoginsMapper">
+    
+    <resultMap type="DtTcpCoachLogins" id="DtTcpCoachLoginsResult">
+        <result property="id"    column="id"    />
+        <result property="mobileNo"    column="mobile_no"    />
+        <result property="terminalNo"    column="terminal_no"    />
+        <result property="coachNo"    column="coach_no"    />
+        <result property="coachIdentity"    column="coach_identity"    />
+        <result property="carType"    column="car_type"    />
+        <result property="loginType"    column="login_type"    />
+        <result property="createdAt"    column="created_at"    />
+        <result property="deletedAt"    column="deleted_at"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="updateBy"    column="update_by"    />
+    </resultMap>
+
+    <sql id="selectDtTcpCoachLoginsVo">
+        select id, mobile_no, terminal_no, coach_no, coach_identity, car_type, login_type, created_at, deleted_at, create_time, create_by, update_time, update_by from dt_tcp_coach_logins
+    </sql>
+
+    <select id="selectDtTcpCoachLoginsList" parameterType="DtTcpCoachLogins" resultMap="DtTcpCoachLoginsResult">
+        <include refid="selectDtTcpCoachLoginsVo"/>
+        <where>  
+            <if test="mobileNo != null  and mobileNo != ''"> and mobile_no = #{mobileNo}</if>
+            <if test="terminalNo != null  and terminalNo != ''"> and terminal_no = #{terminalNo}</if>
+            <if test="coachNo != null  and coachNo != ''"> and coach_no = #{coachNo}</if>
+            <if test="coachIdentity != null  and coachIdentity != ''"> and coach_identity = #{coachIdentity}</if>
+            <if test="carType != null  and carType != ''"> and car_type = #{carType}</if>
+            <if test="loginType != null "> and login_type = #{loginType}</if>
+            <if test="createdAt != null "> and created_at = #{createdAt}</if>
+            <if test="deletedAt != null "> and deleted_at = #{deletedAt}</if>
+        </where>
+    </select>
+    
+    <select id="selectDtTcpCoachLoginsById" parameterType="Long" resultMap="DtTcpCoachLoginsResult">
+        <include refid="selectDtTcpCoachLoginsVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertDtTcpCoachLogins" parameterType="DtTcpCoachLogins">
+        insert into dt_tcp_coach_logins
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="mobileNo != null">mobile_no,</if>
+            <if test="terminalNo != null">terminal_no,</if>
+            <if test="coachNo != null">coach_no,</if>
+            <if test="coachIdentity != null">coach_identity,</if>
+            <if test="carType != null">car_type,</if>
+            <if test="loginType != null">login_type,</if>
+            <if test="createdAt != null">created_at,</if>
+            <if test="deletedAt != null">deleted_at,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="updateBy != null">update_by,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="mobileNo != null">#{mobileNo},</if>
+            <if test="terminalNo != null">#{terminalNo},</if>
+            <if test="coachNo != null">#{coachNo},</if>
+            <if test="coachIdentity != null">#{coachIdentity},</if>
+            <if test="carType != null">#{carType},</if>
+            <if test="loginType != null">#{loginType},</if>
+            <if test="createdAt != null">#{createdAt},</if>
+            <if test="deletedAt != null">#{deletedAt},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+         </trim>
+    </insert>
+
+    <update id="updateDtTcpCoachLogins" parameterType="DtTcpCoachLogins">
+        update dt_tcp_coach_logins
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="mobileNo != null">mobile_no = #{mobileNo},</if>
+            <if test="terminalNo != null">terminal_no = #{terminalNo},</if>
+            <if test="coachNo != null">coach_no = #{coachNo},</if>
+            <if test="coachIdentity != null">coach_identity = #{coachIdentity},</if>
+            <if test="carType != null">car_type = #{carType},</if>
+            <if test="loginType != null">login_type = #{loginType},</if>
+            <if test="createdAt != null">created_at = #{createdAt},</if>
+            <if test="deletedAt != null">deleted_at = #{deletedAt},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteDtTcpCoachLoginsById" parameterType="Long">
+        delete from dt_tcp_coach_logins where id = #{id}
+    </delete>
+
+    <delete id="deleteDtTcpCoachLoginsByIds" parameterType="String">
+        delete from dt_tcp_coach_logins where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

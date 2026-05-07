@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dtsp.monitor.data.system.pub.mapper.DtSchoolChgMapper">
+
+    <resultMap type="DtSchoolChg" id="DtSchoolChgResult">
+        <result property="id"    column="id"    />
+        <result property="inscode"    column="inscode"    />
+        <result property="schoolname"    column="schoolname"    />
+        <result property="shortname"    column="shortname"    />
+        <result property="chgTime"    column="chg_time"    />
+        <result property="oldData"    column="old_data"    />
+        <result property="newData"    column="new_data"    />
+        <result property="sourcesType"    column="sources_type"    />
+        <result property="updateBy"    column="update_by"    />
+    </resultMap>
+
+    <sql id="selectDtSchoolChgVo">
+        select a.id, a.inscode, a.chg_time, a.old_data, a.new_data, a.sources_type, a.update_by,
+               b.schoolname,b.shortname
+        from dt_school_chg a
+        left join dt_school b on a.inscode = b.inscode
+    </sql>
+
+    <select id="selectDtSchoolChgList" parameterType="DtSchoolChg" resultMap="DtSchoolChgResult">
+        <include refid="selectDtSchoolChgVo"/>
+        <where>
+            <if test="inscode != null  and inscode != ''"> and a.inscode = #{inscode}</if>
+            <if test="chgTime != null "> and a.chg_time = #{chgTime}</if>
+            <if test="oldData != null  and oldData != ''"> and a.old_data = #{oldData}</if>
+            <if test="newData != null  and newData != ''"> and a.new_data = #{newData}</if>
+            <if test="sourcesType != null "> and a.sources_type = #{sourcesType}</if>
+        </where>
+        order by a.id desc
+    </select>
+
+    <select id="selectDtSchoolChgById" parameterType="Long" resultMap="DtSchoolChgResult">
+        <include refid="selectDtSchoolChgVo"/>
+        where a.id = #{id}
+    </select>
+
+    <insert id="insertDtSchoolChg" parameterType="DtSchoolChg">
+        insert into dt_school_chg
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="inscode != null and inscode != ''">inscode,</if>
+            <if test="chgTime != null">chg_time,</if>
+            <if test="oldData != null and oldData != ''">old_data,</if>
+            <if test="newData != null and newData != ''">new_data,</if>
+            <if test="sourcesType != null">sources_type,</if>
+            <if test="updateBy != null">update_by,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="inscode != null and inscode != ''">#{inscode},</if>
+            <if test="chgTime != null">#{chgTime},</if>
+            <if test="oldData != null and oldData != ''">#{oldData},</if>
+            <if test="newData != null and newData != ''">#{newData},</if>
+            <if test="sourcesType != null">#{sourcesType},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+        </trim>
+    </insert>
+
+    <update id="updateDtSchoolChg" parameterType="DtSchoolChg">
+        update dt_school_chg
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="inscode != null and inscode != ''">inscode = #{inscode},</if>
+            <if test="chgTime != null">chg_time = #{chgTime},</if>
+            <if test="oldData != null and oldData != ''">old_data = #{oldData},</if>
+            <if test="newData != null and newData != ''">new_data = #{newData},</if>
+            <if test="sourcesType != null">sources_type = #{sourcesType},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteDtSchoolChgById" parameterType="Long">
+        delete from dt_school_chg where id = #{id}
+    </delete>
+
+    <delete id="deleteDtSchoolChgByIds" parameterType="String">
+        delete from dt_school_chg where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org" xmlns:shiro="http://www.pollix.at/thymeleaf/shiro">
+<head>
+    <th:block th:include="include :: header('学员电子教学日志详情列表')"/>
+</head>
+<body class="gray-bg">
+<div class="container-div">
+    <div class="row">
+        <div class="col-sm-12 search-collapse">
+            <form id="formId" th:object="${teachRecord}">
+                <div class="select-list">
+                    <input id="subjectid" name="subjectid" th:field="*{subjectid}" type="hidden">
+                    <input id="stunum" name="stunum" th:field="*{stunum}" type="hidden">
+                    <ul>
+                        <li class="select-time">
+                            <label>培训日期： </label>
+                            <input type="text" class="time-input" id="beginTime" placeholder="开始时间" name="beginTime"/>
+                            <span>-</span>
+                            <input type="text" class="time-input" id="endTime" placeholder="结束时间" name="endTime"/>
+                        </li>
+                        <li>
+                            <label>申诉状态：</label>
+                            <input type="text" name="inscode"/>
+                        </li>
+                        <li>
+                            <label>业务类型：</label>
+                            <input type="text" name="inscode"/>
+                        </li>
+                        <li>
+                            <label>学时类型：</label>
+                            <select id="classCode" name="classCode"
+                                    th:with="type=${@dict.getType('dt_teach_subject_rectype')}">
+                                <option value="">所有</option>
+                                <option th:each="dict : ${type}" th:text="${dict.dictLabel}"
+                                        th:value="${dict.dictValue}"></option>
+                            </select>
+                        </li>
+                        <li>
+                            <a class="btn btn-primary btn-rounded btn-sm" onclick="$.table.search()"><i
+                                    class="fa fa-search"></i>&nbsp;查询</a>
+                            <a class="btn btn-warning btn-rounded btn-sm" onclick="$.form.reset()"><i
+                                    class="fa fa-refresh"></i>&nbsp;清空</a>
+                        </li>
+                    </ul>
+                </div>
+            </form>
+        </div>
+
+        <div class="btn-group-sm" id="toolbar" role="group">
+            <!--<a class="btn btn-success" onclick="$.operate.add()" shiro:hasPermission="core:teachRecorddtl:add">
+                <i class="fa fa-plus"></i> 添加
+            </a>
+            <a class="btn btn-primary single disabled" onclick="$.operate.edit()" shiro:hasPermission="core:teachRecorddtl:edit">
+                <i class="fa fa-edit"></i> 修改
+            </a>
+            <a class="btn btn-danger multiple disabled" onclick="$.operate.removeAll()" shiro:hasPermission="core:teachRecorddtl:remove">
+                <i class="fa fa-remove"></i> 删除
+            </a>-->
+            <a class="btn btn-warning" onclick="$.table.exportExcel()" shiro:hasPermission="core:teachRecorddtl:export">
+                <i class="fa fa-download"></i> 导出
+            </a>
+        </div>
+        <div class="col-sm-12 select-table table-striped text-nowrap">
+            <table id="bootstrap-table"></table>
+        </div>
+    </div>
+</div>
+<th:block th:include="include :: footer"/>
+<script th:inline="javascript">
+    /*var subjectid = [[${subjectid}]]*/
+    var editFlag = [[${@permission.hasPermi('core:teachRecorddtl:edit')}]];
+    var checkDtlFalg = [[${@permission.hasPermi('core:teachRecorddtl:checkDtl')}]];
+    var reCheckDtlFalg = [[${@permission.hasPermi('core:teachRecorddtl:reCheckDtl')}]];
+    var removeFlag = [[${@permission.hasPermi('core:teachRecorddtl:remove')}]];
+    var subjectidDatas = [[${@dict.getType('dt_teach_record_subjectid')}]];
+    var classCodeDatas = [[${@dict.getType('dt_common_class')}]];
+    var prefix = ctx + "core/teachRecorddtl";
+    $(function () {
+        var options = {
+            url: prefix + "/list",
+            createUrl: prefix + "/add",
+            updateUrl: prefix + "/edit/{id}",
+            removeUrl: prefix + "/remove",
+            exportUrl: prefix + "/export",
+            queryParams: queryParams,
+            modalName: "学员电子教学日志详情",
+            columns: [
+                {
+                    field: 'id',
+                    title: '自增id',
+                    visible: false
+                },
+                {
+                    title: '序号',
+                    formatter: function (value, row, index) {
+                        return $.table.serialNumber(index);
+                    }
+                },
+                {
+                    field: 'schoolname',
+                    title: '所属驾培机构'
+                },
+                {
+                    field: 'coachName',
+                    title: '教练员',
+                },
+                {
+                    field: 'classId',
+                    title: '课堂ID',
+                },
+                {
+                    field: 'studentName',
+                    title: '学员',
+                },
+                {
+                    field: 'subjectid',
+                    title: '培训部分',
+                    formatter: function (value, row, index) {
+                        return $.table.selectDictLabel(subjectidDatas, value);
+                    }
+                },
+                {
+                    field: 'starttime',
+                    title: '培训开始时间',
+                },
+                {
+                    field: 'endtime',
+                    title: '培训结束时间',
+                },
+                {
+                    field: 'sDuration',
+                    title: '培训时长',
+                },
+                {
+                    field: 'examValidtime',
+                    title: '初审有效时长',
+                },
+                {
+                    field: 'reexamValidtime',
+                    title: '复审有效时长',
+                },
+                {
+                    field: 'lastexamValidtime',
+                    title: '终审有效时长',
+                },
+                {
+                    field: 'validMileage',
+                    title: '有效里程',
+                },
+                {
+                    field: 'reasonid',
+                    title: '日志原因',
+                },
+                {
+                    field: 'classCode',
+                    title: '学时类型',
+                    formatter: function (value, row, index) {
+                        return $.table.selectDictLabel(classCodeDatas, value);
+                    }
+                },
+                {
+                    field: 'platname',
+                    title: '平台名称',
+                },
+                {
+                    field: 'busiType',
+                    title: '业务类型',
+                },
+                {
+                    title: '操作',
+                    align: 'center',
+                    formatter: function (value, row, index) {
+                        var actions = [];
+                        /*actions.push('<a class="btn btn-success btn-xs ' + editFlag + '" href="javascript:void(0)" onclick="$.operate.edit(\'' + row.id + '\')"><i class="fa fa-edit"></i>编辑</a> ');
+                        actions.push('<a class="btn btn-danger btn-xs ' + removeFlag + '" href="javascript:void(0)" onclick="$.operate.remove(\'' + row.id + '\')"><i class="fa fa-remove"></i>删除</a>');
+                        */
+                        actions.push('<a class="btn btn-primary btn-xs" href="javascript:void(0)" onclick="dtl(\'' + row.id + '\')">详情</a> ');
+                        if(!row.examValidtime || row.examValidtime == 0){
+                            actions.push('<a class="btn btn-success btn-xs ' + checkDtlFalg + '" href="javascript:void(0)" onclick="checkDtl(\'' + row.id + '\')"><i class="fa fa-edit"></i>复审</a> ');
+                        }
+                        if((!row.reexamValidtime || row.reexamValidtime == 0) && (!row.examValidtime || row.examValidtime == 0)){
+                            actions.push('<a class="btn btn-success btn-xs ' + reCheckDtlFalg + '" href="javascript:void(0)" onclick="reCheckDtl(\'' + row.id + '\')"><i class="fa fa-edit"></i>终审</a> ');
+                        }
+                        return actions.join('');
+                    }
+                }]
+        };
+        $.table.init(options);
+    });
+
+    function queryParams(params) {
+        var search = $.table.queryParams(params);
+        search.stunum = $("#stunum").val();
+        search.subjectid = $("#subjectid").val();
+        return search;
+    }
+
+    function dtl(id) {
+        var url = prefix + '/detail/' + id;
+        $.modal.openTab("电子教学日志明细", url, $(window).width(), $(window).height());
+    }
+
+    function checkDtl(id){
+        $.modal.confirm("确认审核通过吗？", function() {
+            $.operate.post(prefix + "/checkDtl/"+id, {});
+        })
+    }
+
+    function reCheckDtl(id){
+        $.modal.confirm("确认审核通过吗？", function() {
+             $.operate.post(prefix + "/reCheckDtl/"+id, {});
+        })
+    }
+
+</script>
+</body>
+</html>

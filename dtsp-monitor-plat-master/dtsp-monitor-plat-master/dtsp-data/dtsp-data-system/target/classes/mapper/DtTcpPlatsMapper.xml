@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dtsp.monitor.data.system.pub.mapper.DtTcpPlatsMapper">
+    
+    <resultMap type="DtTcpPlats" id="DtTcpPlatsResult">
+        <result property="id"    column="id"    />
+        <result property="platNum"    column="plat_num"    />
+        <result property="password"    column="password"    />
+        <result property="joinCode"    column="join_code"    />
+        <result property="ip"    column="ip"    />
+        <result property="tcp"    column="tcp"    />
+        <result property="tcpStatus"    column="tcp_status"    />
+        <result property="delStatus"    column="del_status"    />
+        <result property="deletedAt"    column="deleted_at"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="updateBy"    column="update_by"    />
+    </resultMap>
+
+    <sql id="selectDtTcpPlatsVo">
+        select id, plat_num, password, join_code, ip, tcp, tcp_status, del_status, deleted_at, create_time, create_by, update_time, update_by from dt_tcp_plats
+    </sql>
+
+    <select id="selectDtTcpPlatsList" parameterType="DtTcpPlats" resultMap="DtTcpPlatsResult">
+        <include refid="selectDtTcpPlatsVo"/>
+        <where>  
+            <if test="platNum != null  and platNum != ''"> and plat_num = #{platNum}</if>
+            <if test="password != null  and password != ''"> and password = #{password}</if>
+            <if test="joinCode != null "> and join_code = #{joinCode}</if>
+            <if test="ip != null  and ip != ''"> and ip = #{ip}</if>
+            <if test="tcp != null  and tcp != ''"> and tcp = #{tcp}</if>
+            <if test="tcpStatus != null "> and tcp_status = #{tcpStatus}</if>
+            <if test="delStatus != null "> and del_status = #{delStatus}</if>
+            <if test="deletedAt != null "> and deleted_at = #{deletedAt}</if>
+        </where>
+    </select>
+    
+    <select id="selectDtTcpPlatsById" parameterType="Long" resultMap="DtTcpPlatsResult">
+    </select>
+        
+    <insert id="insertDtTcpPlats" parameterType="DtTcpPlats">
+        insert into dt_tcp_plats
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="platNum != null and platNum != ''">plat_num,</if>
+            <if test="password != null and password != ''">password,</if>
+            <if test="joinCode != null">join_code,</if>
+            <if test="ip != null">ip,</if>
+            <if test="tcp != null">tcp,</if>
+            <if test="tcpStatus != null">tcp_status,</if>
+            <if test="delStatus != null">del_status,</if>
+            <if test="deletedAt != null">deleted_at,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="updateBy != null">update_by,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="platNum != null and platNum != ''">#{platNum},</if>
+            <if test="password != null and password != ''">#{password},</if>
+            <if test="joinCode != null">#{joinCode},</if>
+            <if test="ip != null">#{ip},</if>
+            <if test="tcp != null">#{tcp},</if>
+            <if test="tcpStatus != null">#{tcpStatus},</if>
+            <if test="delStatus != null">#{delStatus},</if>
+            <if test="deletedAt != null">#{deletedAt},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+         </trim>
+    </insert>
+
+    <update id="updateDtTcpPlats" parameterType="DtTcpPlats">
+        update dt_tcp_plats
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="platNum != null and platNum != ''">plat_num = #{platNum},</if>
+            <if test="password != null and password != ''">password = #{password},</if>
+            <if test="joinCode != null">join_code = #{joinCode},</if>
+            <if test="ip != null">ip = #{ip},</if>
+            <if test="tcp != null">tcp = #{tcp},</if>
+            <if test="tcpStatus != null">tcp_status = #{tcpStatus},</if>
+            <if test="delStatus != null">del_status = #{delStatus},</if>
+            <if test="deletedAt != null">deleted_at = #{deletedAt},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteDtTcpPlatsById" parameterType="Long">
+        delete from dt_tcp_plats where id = #{id}
+    </delete>
+
+    <delete id="deleteDtTcpPlatsByIds" parameterType="String">
+        delete from dt_tcp_plats where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

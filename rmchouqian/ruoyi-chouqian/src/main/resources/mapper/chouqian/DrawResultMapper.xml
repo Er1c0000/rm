@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.chouqian.mapper.DrawResultMapper">
+    
+    <resultMap type="DrawResult" id="DrawResultResult">
+        <result property="id"    column="id"    />
+        <result property="projectId"    column="project_id"    />
+        <result property="projectName"    column="project_name"    />
+        <result property="userId"    column="user_id"    />
+        <result property="drawTime"    column="draw_time"    />
+        <result property="isSupplement"    column="is_supplement"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="delFlag"    column="del_flag"    />
+        <result property="drawCount"    column="draw_count"    />
+        <result property="drawCandidate"    column="draw_candidate"    />
+    </resultMap>
+
+    <sql id="selectDrawResultVo">
+        select id, project_id, project_name, user_id, draw_time, is_supplement, create_by, create_time, del_flag, draw_count, draw_candidate from draw_result
+    </sql>
+
+    <select id="selectDrawResultList" parameterType="DrawResult" resultMap="DrawResultResult">
+        <include refid="selectDrawResultVo"/>
+        <where>  
+            <if test="projectId != null  and projectId != ''"> and project_id = #{projectId}</if>
+            <if test="projectName != null  and projectName != ''"> and project_name like concat('%', #{projectName}, '%')</if>
+            <if test="userId != null "> and user_id = #{userId}</if>
+            <if test="drawTime != null "> and draw_time = #{drawTime}</if>
+            <if test="isSupplement != null "> and is_supplement = #{isSupplement}</if>
+            <if test="createBy != null  and createBy != ''"> and create_by = #{createBy}</if>
+            <if test="createTime != null "> and create_time = #{createTime}</if>
+            <if test="delFlag != null "> and del_flag = #{delFlag}</if>
+            <if test="drawCount != null "> and draw_count = #{drawCount}</if>
+            <if test="drawCandidate != null  and drawCandidate != ''"> and draw_candidate = #{drawCandidate}</if>
+        </where>
+    </select>
+    
+    <select id="selectDrawResultById" parameterType="Long" resultMap="DrawResultResult">
+        <include refid="selectDrawResultVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertDrawResult" parameterType="DrawResult" useGeneratedKeys="true" keyProperty="id">
+        insert into draw_result
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="projectId != null">project_id,</if>
+            <if test="projectName != null">project_name,</if>
+            <if test="userId != null">user_id,</if>
+            <if test="drawTime != null">draw_time,</if>
+            <if test="isSupplement != null">is_supplement,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="delFlag != null">del_flag,</if>
+            <if test="drawCount != null">draw_count,</if>
+            <if test="drawCandidate != null">draw_candidate,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="projectId != null">#{projectId},</if>
+            <if test="projectName != null">#{projectName},</if>
+            <if test="userId != null">#{userId},</if>
+            <if test="drawTime != null">#{drawTime},</if>
+            <if test="isSupplement != null">#{isSupplement},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="delFlag != null">#{delFlag},</if>
+            <if test="drawCount != null">#{drawCount},</if>
+            <if test="drawCandidate != null">#{drawCandidate},</if>
+         </trim>
+    </insert>
+
+    <update id="updateDrawResult" parameterType="DrawResult">
+        update draw_result
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="projectId != null">project_id = #{projectId},</if>
+            <if test="projectName != null">project_name = #{projectName},</if>
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="drawTime != null">draw_time = #{drawTime},</if>
+            <if test="isSupplement != null">is_supplement = #{isSupplement},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="delFlag != null">del_flag = #{delFlag},</if>
+            <if test="drawCount != null">draw_count = #{drawCount},</if>
+            <if test="drawCandidate != null">draw_candidate = #{drawCandidate},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteDrawResultById" parameterType="Long">
+        delete from draw_result where id = #{id}
+    </delete>
+
+    <delete id="deleteDrawResultByIds" parameterType="String">
+        delete from draw_result where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

@@ -1,0 +1,348 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="top.rangming.nrv.module.nrv.admin.dal.mysql.calculate.CalculateStadMapper">
+
+<!-- 从业人员基础数据统计-->
+    <insert id="insertDriverInfoStatistics">
+        INSERT INTO
+            rm_gs_nrv171.t_stad_base_driver_info (
+            show_date,
+            address,
+            type,
+            age18_24_count,
+            age25_34_count,
+            age35_44_count,
+            age45_54_count,
+            age55_count,
+            taxi_count,
+            no_taxi_count,
+            sex_man_count,
+            sex_woman_count,
+            driver_count,
+            create_time)
+        SELECT * FROM (
+                          -- 按许可类型统计（type=5和type=8）
+                          SELECT DATE_FORMAT(DATE_SUB(NOW(), INTERVAL 1 DAY), '%Y%m') AS show_date,
+                                 t1.address,
+                                 CASE
+                                     WHEN t2.has_qualification = 1 THEN 5
+                                     ELSE 8
+                                     END                                               AS type,
+                                 SUM(CASE
+                                         WHEN age_data.calculated_age BETWEEN 18 AND 24 THEN 1
+                                         ELSE 0 END)                                   AS age18_24_count,
+                                 SUM(CASE
+                                         WHEN age_data.calculated_age BETWEEN 25 AND 34 THEN 1
+                                         ELSE 0 END)                                   AS age25_34_count,
+                                 SUM(CASE
+                                         WHEN age_data.calculated_age BETWEEN 35 AND 44 THEN 1
+                                         ELSE 0 END)                                   AS age35_44_count,
+                                 SUM(CASE
+                                         WHEN age_data.calculated_age BETWEEN 45 AND 54 THEN 1
+                                         ELSE 0 END)                                   AS age45_54_count,
+                                 SUM(CASE
+                                         WHEN age_data.calculated_age >= 55 THEN 1
+                                         ELSE 0 END)                                   AS age55_count,
+                                 SUM(CASE WHEN t1.taxi_driver = 1 THEN 1 ELSE 0 END)   AS taxi_count,
+                                 SUM(CASE WHEN t1.taxi_driver != 1 OR t1.taxi_driver IS NULL THEN 1 ELSE 0
+                                     END)                                              AS no_taxi_count,
+                                 SUM(CASE WHEN t1.driver_gender = '1' THEN 1 ELSE 0 END) AS sex_man_count,
+                                 SUM(CASE WHEN t1.driver_gender = '2' THEN 1 ELSE 0 END) AS sex_woman_count,
+                                 COUNT(*)                                              AS driver_count,
+                                 NOW()                                                 AS create_time
+                          FROM nrv_old.base_info_driver t1
+                                   LEFT JOIN rm_gs_nrv171.nrv_driver_compare_license t2
+                                             ON t1.license_id = t2.license_no
+                                   INNER JOIN (SELECT license_id,
+                                                      TIMESTAMPDIFF(YEAR, CASE
+                                                                              WHEN LENGTH(driver_birthday) = 8
+                                                                                  THEN STR_TO_DATE(driver_birthday, '%Y%m%d')
+                                                                              WHEN LENGTH(driver_birthday) = 14
+                                                                                  THEN STR_TO_DATE(driver_birthday, '%Y%m%d%H%i%s')
+                                                                              ELSE NULL
+                                                                              END,
+                                                                          CURDATE()) AS calculated_age
+                                               FROM nrv_old.base_info_driver
+                                               WHERE state = 0) AS age_data
+                                              ON t1.license_id = age_data.license_id
+                          WHERE t1.state = 0
+                          GROUP BY t1.address,
+                                   CASE
+                                       WHEN t2.has_qualification = 1 THEN 5
+                                       ELSE 8
+                                       END
+
+                          UNION ALL
+
+                          -- 所有车辆统计（type=3）
+                          SELECT DATE_FORMAT(NOW(), '%Y%m') AS show_date,
+                                 t1.address,
+                                 3                                                     AS type,
+                                 SUM(CASE
+                                         WHEN age_data.calculated_age BETWEEN 18 AND 24 THEN 1
+                                         ELSE 0 END)                                   AS age18_24_count,
+                                 SUM(CASE
+                                         WHEN age_data.calculated_age BETWEEN 25 AND 34 THEN 1
+                                         ELSE 0 END)                                   AS age25_34_count,
+                                 SUM(CASE
+                                         WHEN age_data.calculated_age BETWEEN 35 AND 44 THEN 1
+                                         ELSE 0 END)                                   AS age35_44_count,
+                                 SUM(CASE
+                                         WHEN age_data.calculated_age BETWEEN 45 AND 54 THEN 1
+                                         ELSE 0 END)                                   AS age45_54_count,
+                                 SUM(CASE
+                                         WHEN age_data.calculated_age >= 55 THEN 1
+                                         ELSE 0 END)                                   AS age55_count,
+                                 SUM(CASE WHEN t1.taxi_driver = 1 THEN 1 ELSE 0 END)   AS taxi_count,
+                                 SUM(CASE WHEN t1.taxi_driver != 1 OR t1.taxi_driver IS NULL THEN 1 ELSE 0
+                                     END)                                              AS no_taxi_count,
+                                 SUM(CASE WHEN t1.driver_gender = '1' THEN 1 ELSE 0 END) AS sex_man_count,
+                                 SUM(CASE WHEN t1.driver_gender = '2' THEN 1 ELSE 0 END) AS sex_woman_count,
+                                 COUNT(*)                                              AS driver_count,
+                                 NOW()                                                 AS create_time
+                          FROM nrv_old.base_info_driver t1
+                                   LEFT JOIN rm_gs_nrv171.nrv_driver_compare_license t2
+                                             ON t1.license_id = t2.license_no
+                                   INNER JOIN (SELECT license_id,
+                                                      TIMESTAMPDIFF(YEAR, CASE
+                                                                              WHEN LENGTH(driver_birthday) = 8
+                                                                                  THEN STR_TO_DATE(driver_birthday, '%Y%m%d')
+                                                                              WHEN LENGTH(driver_birthday) = 14
+                                                                                  THEN STR_TO_DATE(driver_birthday, '%Y%m%d%H%i%s')
+                                                                              ELSE NULL
+                                                                              END,
+                                                                          CURDATE()) AS calculated_age
+                                               FROM nrv_old.base_info_driver
+                                               WHERE state = 0) AS age_data
+                                              ON t1.license_id = age_data.license_id
+                          WHERE t1.state = 0
+                          GROUP BY t1.address
+                      ) AS combined_results
+            ON DUPLICATE KEY UPDATE
+                                 age18_24_count = VALUES(age18_24_count),
+                                 age25_34_count = VALUES(age25_34_count),
+                                 age35_44_count = VALUES(age35_44_count),
+                                 age45_54_count = VALUES(age45_54_count),
+                                 age55_count = VALUES(age55_count),
+                                 taxi_count = VALUES(taxi_count),
+                                 no_taxi_count = VALUES(no_taxi_count),
+                                 sex_man_count = VALUES(sex_man_count),
+                                 sex_woman_count = VALUES(sex_woman_count),
+                                 driver_count = VALUES(driver_count),
+                                 create_time = VALUES(create_time)
+    </insert>
+
+
+    <!-- 营运车辆基础数据统计-->
+    <insert id="insertVehicleInfoStatistics">
+        INSERT INTO
+            rm_gs_nrv171.t_stad_base_vehicle_info (
+            show_date,
+            address,
+            type,
+            a_count,
+            e_count,
+            c_count,
+            o_count,
+            q_count,
+            fuel_count,
+            new_energy_count,
+            age0,
+            age1_2,
+            age2_3,
+            age3_4,
+            age4,
+            create_time)
+        SELECT * FROM (
+                          -- 按许可类型统计（type=4和type=7）
+                          SELECT DATE_FORMAT(DATE_SUB(NOW(), INTERVAL 1 DAY), '%Y%m') AS show_date,
+                                 t1.address,
+                                 CASE
+                                     WHEN t2.has_qualification = 1 THEN 4
+                                     ELSE 7
+                                     END                                               AS type,
+                                 SUM(CASE WHEN t1.fuel_type = 'A' THEN 1 ELSE 0 END)   AS a_count,
+                                 SUM(CASE WHEN t1.fuel_type = 'E' THEN 1 ELSE 0 END)   AS e_count,
+                                 SUM(CASE WHEN t1.fuel_type = 'C' THEN 1 ELSE 0 END)   AS c_count,
+                                 SUM(CASE WHEN t1.fuel_type = 'O' THEN 1 ELSE 0 END)   AS o_count,
+                                 SUM(CASE WHEN t1.fuel_type NOT IN ('A', 'E', 'C', 'O') OR t1.fuel_type IS NULL THEN 1 ELSE 0 END) AS q_count,
+                                 SUM(CASE WHEN t1.fuel_type IN ('A', 'C') THEN 1 ELSE 0 END) AS fuel_count,
+                                 SUM(CASE WHEN t1.fuel_type IN ('E', 'O') THEN 1 ELSE 0 END) AS new_energy_count,
+                                 SUM(CASE WHEN TIMESTAMPDIFF(YEAR, FROM_UNIXTIME(t1.certify_date_b), CURDATE()) &lt; 1 THEN 1 ELSE 0 END) AS age0,
+                                 SUM(CASE WHEN TIMESTAMPDIFF(YEAR, FROM_UNIXTIME(t1.certify_date_b), CURDATE()) &gt;= 1
+                                     AND TIMESTAMPDIFF(YEAR, FROM_UNIXTIME(t1.certify_date_b), CURDATE()) &lt; 2 THEN 1 ELSE 0 END) AS age1_2,
+                                 SUM(CASE WHEN TIMESTAMPDIFF(YEAR, FROM_UNIXTIME(t1.certify_date_b), CURDATE()) &gt;= 2
+                                     AND TIMESTAMPDIFF(YEAR, FROM_UNIXTIME(t1.certify_date_b), CURDATE()) &lt; 3 THEN 1 ELSE 0 END) AS age2_3,
+                                 SUM(CASE WHEN TIMESTAMPDIFF(YEAR, FROM_UNIXTIME(t1.certify_date_b), CURDATE()) &gt;= 3
+                                     AND TIMESTAMPDIFF(YEAR, FROM_UNIXTIME(t1.certify_date_b), CURDATE()) &lt; 4 THEN 1 ELSE 0 END) AS age3_4,
+                                 SUM(CASE WHEN TIMESTAMPDIFF(YEAR, FROM_UNIXTIME(t1.certify_date_b), CURDATE()) &gt;= 4 THEN 1 ELSE 0 END) AS age4,
+                                 NOW()                                                 AS create_time
+                          FROM nrv_old.base_info_vehicle t1
+                                   LEFT JOIN rm_gs_nrv171.nrv_vehicle_compare_no t2
+                                             ON t1.vehicle_no = t2.vehicle_no
+                          WHERE t1.state = 0
+                          GROUP BY t1.address,
+                                   CASE
+                                       WHEN t2.has_qualification = 1 THEN 4
+                                       ELSE 7
+                                       END
+
+                          UNION ALL
+
+                          -- 所有车辆统计（type=2）
+                          SELECT DATE_FORMAT(DATE_SUB(NOW(), INTERVAL 1 DAY), '%Y%m') AS show_date,
+                                 t1.address,
+                                 2                                                     AS type,
+                                 SUM(CASE WHEN t1.fuel_type = 'A' THEN 1 ELSE 0 END)   AS a_count,
+                                 SUM(CASE WHEN t1.fuel_type = 'E' THEN 1 ELSE 0 END)   AS e_count,
+                                 SUM(CASE WHEN t1.fuel_type = 'C' THEN 1 ELSE 0 END)   AS c_count,
+                                 SUM(CASE WHEN t1.fuel_type = 'O' THEN 1 ELSE 0 END)   AS o_count,
+                                 SUM(CASE WHEN t1.fuel_type NOT IN ('A', 'E', 'C', 'O') OR t1.fuel_type IS NULL THEN 1 ELSE 0 END) AS q_count,
+                                 SUM(CASE WHEN t1.fuel_type IN ('A', 'C') THEN 1 ELSE 0 END) AS fuel_count,
+                                 SUM(CASE WHEN t1.fuel_type IN ('E', 'O') THEN 1 ELSE 0 END) AS new_energy_count,
+                                 SUM(CASE WHEN TIMESTAMPDIFF(YEAR, FROM_UNIXTIME(t1.certify_date_b), CURDATE()) &lt; 1 THEN 1 ELSE 0 END) AS age0,
+                                 SUM(CASE WHEN TIMESTAMPDIFF(YEAR, FROM_UNIXTIME(t1.certify_date_b), CURDATE()) &gt;= 1
+                                     AND TIMESTAMPDIFF(YEAR, FROM_UNIXTIME(t1.certify_date_b), CURDATE()) &lt; 2 THEN 1 ELSE 0 END) AS age1_2,
+                                 SUM(CASE WHEN TIMESTAMPDIFF(YEAR, FROM_UNIXTIME(t1.certify_date_b), CURDATE()) &gt;= 2
+                                     AND TIMESTAMPDIFF(YEAR, FROM_UNIXTIME(t1.certify_date_b), CURDATE()) &lt; 3 THEN 1 ELSE 0 END) AS age2_3,
+                                 SUM(CASE WHEN TIMESTAMPDIFF(YEAR, FROM_UNIXTIME(t1.certify_date_b), CURDATE()) &gt;= 3
+                                     AND TIMESTAMPDIFF(YEAR, FROM_UNIXTIME(t1.certify_date_b), CURDATE()) &lt; 4 THEN 1 ELSE 0 END) AS age3_4,
+                                 SUM(CASE WHEN TIMESTAMPDIFF(YEAR, FROM_UNIXTIME(t1.certify_date_b), CURDATE()) &gt;= 4 THEN 1 ELSE 0 END) AS age4,
+                                 NOW()                                                 AS create_time
+                          FROM nrv_old.base_info_vehicle t1
+                                   LEFT JOIN rm_gs_nrv171.nrv_vehicle_compare_no t2
+                                             ON t1.vehicle_no = t2.vehicle_no
+                          WHERE t1.state = 0
+                          GROUP BY t1.address
+                      ) AS combined_results
+            ON DUPLICATE KEY UPDATE
+                                 a_count = VALUES(a_count),
+                                 e_count = VALUES(e_count),
+                                 c_count = VALUES(c_count),
+                                 o_count = VALUES(o_count),
+                                 q_count = VALUES(q_count),
+                                 fuel_count = VALUES(fuel_count),
+                                 new_energy_count = VALUES(new_energy_count),
+                                 age0 = VALUES(age0),
+                                 age1_2 = VALUES(age1_2),
+                                 age2_3 = VALUES(age2_3),
+                                 age3_4 = VALUES(age3_4),
+                                 age4 = VALUES(age4),
+                                 create_time = VALUES(create_time)
+    </insert>
+
+
+
+
+<!--    营运车辆品牌数据统计-->
+    <insert id="insertVehicleBrandInfoStatistics">
+        INSERT INTO
+            rm_gs_nrv171.t_stad_base_vehicle_brand_info (
+            show_date,
+            address,
+            type,
+            company_id,
+            brand_name,
+            brand_count,
+            create_time)
+        SELECT * FROM (
+                          -- 按许可类型统计（type=4和type=7）
+                          SELECT DATE_FORMAT(DATE_SUB(NOW(), INTERVAL 1 DAY), '%Y%m') AS show_date,
+                                 t1.address,
+                                 CASE
+                                     WHEN t2.has_qualification = 1 THEN 4
+                                     ELSE 7
+                                     END                                               AS type,
+                                 t1.company_id,
+                                 t1.brand                                              AS brand_name,
+                                 COUNT(*)                                              AS brand_count,
+                                 NOW()                                                 AS create_time
+                          FROM nrv_old.base_info_vehicle t1
+                                   LEFT JOIN rm_gs_nrv171.nrv_vehicle_compare_no t2
+                                             ON t1.vehicle_no = t2.vehicle_no
+                          WHERE t1.state = 0
+                          GROUP BY t1.address,
+                                   CASE
+                                       WHEN t2.has_qualification = 1 THEN 4
+                                       ELSE 7
+                                       END,
+                                   t1.company_id,
+                                   t1.brand
+
+                          UNION ALL
+
+                          -- 所有车辆统计（type=2）
+                          SELECT DATE_FORMAT(DATE_SUB(NOW(), INTERVAL 1 DAY), '%Y%m') AS show_date,
+                                 t1.address,
+                                 2                                                     AS type,
+                                 t1.company_id,
+                                 t1.brand                                              AS brand_name,
+                                 COUNT(*)                                              AS brand_count,
+                                 NOW()                                                 AS create_time
+                          FROM nrv_old.base_info_vehicle t1
+                                   LEFT JOIN rm_gs_nrv171.nrv_vehicle_compare_no t2
+                                             ON t1.vehicle_no = t2.vehicle_no
+                          WHERE t1.state = 0
+                          GROUP BY t1.address,
+                                   t1.company_id,
+                                   t1.brand
+                      ) AS combined_results
+            ON DUPLICATE KEY UPDATE
+                                 brand_count = VALUES(brand_count),
+                                 create_time = VALUES(create_time)
+    </insert>
+
+    <!--    企业营运数据统计-->
+    <insert id="insertCompanyRunStatistics">
+        INSERT INTO
+            rm_gs_nrv171.t_stad_operate_pay_day (
+            show_date,
+            company_id,
+            company_name,
+            address,
+            all_order_count,
+            all_fact_price,
+            create_time)
+        SELECT
+            DATE_FORMAT(DATE_SUB(NOW(), INTERVAL 1 DAY), '%Y%m%d') AS show_date,
+            t1.company_id,
+            t2.company_name_alias AS company_name,
+            t1.on_area AS address,
+            COUNT(*) AS all_order_count,
+            SUM(t1.fact_price) AS all_fact_price,
+            NOW() AS create_time
+        FROM nrv_old.operate_pay t1
+                 LEFT JOIN nrv_old.base_info_company t2
+                           ON t1.company_id = t2.company_id
+        WHERE
+            DATE_FORMAT(STR_TO_DATE(t1.pay_time, '%Y%m%d%H%i%s'), '%Y%m%d') = DATE_FORMAT(DATE_SUB(NOW(), INTERVAL 1 DAY), '%Y%m%d')
+        GROUP BY t1.company_id, t2.company_name_alias, t1.on_area
+            ON DUPLICATE KEY UPDATE
+                                 all_order_count = VALUES(all_order_count),
+                                 all_fact_price = VALUES(all_fact_price),
+                                 create_time = VALUES(create_time)
+    </insert>
+
+    <!--    车辆营运数据统计-->
+    <insert id="insertVehicleRunDayStatistics"></insert>
+    <!--    车辆营运数据统计-->
+    <insert id="insertVehicleRunMonthStatistics"></insert>
+    <!--    驾驶员营运日数据统计-->
+    <insert id="insertDriverRunDayStatistics"></insert>
+    <!--    驾驶员营运月数据统计-->
+    <insert id="insertDriverRunMonthStatistics"></insert>
+    <!--    订单营运日数据统计-->
+    <insert id="insertOrderRunDayStatistics"></insert>
+    <!--    订单营运月数据统计-->
+    <insert id="insertOrderRunMonthStatistics"></insert>
+    <!--    营运数据日分布统计-->
+    <insert id="insertOperateDistributionDayStatistics"></insert>
+    <!--    营运数据月分布统计-->
+    <insert id="insertOperateDistributionMonthStatistics"></insert>
+    <!--    驾驶员营收统计-->
+    <insert id="insertDriverRevenueStatistics"></insert>
+    <!--    车辆营收统计-->
+    <insert id="insertVehicleRevenueStatistics"></insert>
+</mapper>

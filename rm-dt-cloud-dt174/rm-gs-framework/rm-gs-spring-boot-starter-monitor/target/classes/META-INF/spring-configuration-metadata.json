@@ -1,0 +1,11 @@
+{
+  "groups": [
+    {
+      "name": "rangming.tracer",
+      "type": "top.rangming.dt.framework.tracer.config.TracerProperties",
+      "sourceType": "top.rangming.dt.framework.tracer.config.TracerProperties"
+    }
+  ],
+  "properties": [],
+  "hints": []
+}

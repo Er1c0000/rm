@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org" xmlns:shiro="http://www.pollix.at/thymeleaf/shiro">
+<head>
+    <th:block th:include="include :: header('学员列表')"/>
+    <th:block th:include="include :: layout-latest-css"/>
+    <th:block th:include="include :: ztree-css"/>
+</head>
+<body class="gray-bg">
+<div class="container-div">
+    <div class="row">
+        <div class="col-sm-12 search-collapse">
+            <form id="formId">
+                <div class="select-list">
+                    <ul>、
+                        <li style="width: 280px">
+                            <label>管辖机构：</label>
+                            <input id="treeId" name="jurid" type="hidden"/>
+                            <input class="form-control" type="text" onclick="selectJurisdictionTree()" id="treeName" readonly="true">
+                        </li>
+                        <li>
+                            <label>机构名称：</label>
+                            <input type="text" name="schoolname" placeholder="驾校机构全称"/>
+                        </li>
+                        <!--<li>
+                            <label>机构名称：</label>
+                            <select id="inscode" name="inscode" class="form-control m-b">
+                                <option value="">-请选择-</option>
+                                <option th:each="school:${schools}" th:value="${school.inscode}"
+                                        th:text="${school.schoolname}"></option>
+                            </select>
+                        </li>-->
+                        <li>
+                            <label>证件号：</label>
+                            <input type="text" name="idcard"/>
+                        </li>
+                        <li>
+                            <label>姓名：</label>
+                            <input type="text" name="studentName"/>
+                        </li>
+                        <li>
+                            <label>业务类型：</label>
+                            <select name="busitype" th:with="type=${@dict.getType('dt_student_busitype')}">
+                                <option value="">所有</option>
+                                <option th:each="dict : ${type}" th:text="${dict.dictLabel}"
+                                        th:value="${dict.dictValue}"></option>
+                            </select>
+                        </li>
+                        <li>
+                            <label>培训车型：</label>
+                            <select name="traintype" th:with="type=${@dict.getType('dt_student_traintype')}">
+                                <option value="">所有</option>
+                                <option th:each="dict : ${type}" th:text="${dict.dictLabel}"
+                                        th:value="${dict.dictValue}"></option>
+                            </select>
+                        </li>
+                        <li class="select-time">
+                            <label>报名日期： </label>
+                            <input type="text" class="time-input" data-format="yyyyMMdd" id="beginTime" placeholder="开始时间" name="beginTime"/>
+                            <span>-</span>
+                            <input type="text" class="time-input" data-format="yyyyMMdd" id="endTime" placeholder="结束时间" name="endTime"/>
+                        </li>
+                        <li>
+                            <label>状态：</label>
+                            <select name="status" th:with="type=${@dict.getType('dt_student_status')}">
+                                <option value="">所有</option>
+                                <option th:each="dict : ${type}" th:text="${dict.dictLabel}"
+                                        th:value="${dict.dictValue}"></option>
+                            </select>
+                        </li>
+                        <li>
+                            <label>备案状态：</label>
+                            <select name="syncStatus" th:with="type=${@dict.getType('dt_common_syncstatus')}">
+                                <option value="">所有</option>
+                                <option th:each="dict : ${type}" th:text="${dict.dictLabel}" th:value="${dict.dictValue}"></option>
+                            </select>
+                        </li>
+                        <li>
+                            <a class="btn btn-primary btn-rounded btn-sm" onclick="$.table.search()"><i
+                                    class="fa fa-search"></i>&nbsp;查询</a>
+                            <a class="btn btn-warning btn-rounded btn-sm" onclick="$.form.reset()"><i
+                                    class="fa fa-refresh"></i>&nbsp;清空</a>
+                        </li>
+                    </ul>
+                </div>
+            </form>
+        </div>
+
+        <div class="btn-group-sm" id="toolbar" role="group">
+            <!-- <a class="btn btn-success" onclick="$.operate.add()" shiro:hasPermission="core:student:add">
+                 <i class="fa fa-plus"></i> 添加
+             </a>
+             <a class="btn btn-primary single disabled" onclick="$.operate.edit()"
+                shiro:hasPermission="core:student:edit">
+                 <i class="fa fa-edit"></i> 修改
+             </a>
+             <a class="btn btn-danger multiple disabled" onclick="$.operate.removeAll()"
+                shiro:hasPermission="core:student:remove">
+                 <i class="fa fa-remove"></i> 删除
+             </a>-->
+            <a class="btn btn-primary multiple disabled" onclick="passAll()" shiro:hasPermission="core:student:changeSyncStatus">
+                <i class="fa fa-edit"></i> 批量备案
+            </a>
+            <a class="btn btn-danger multiple disabled" onclick="turnDownAll()" shiro:hasPermission="core:student:changeSyncStatus">
+                <i class="fa fa-remove"></i> 批量驳回
+            </a>
+            <a class="btn btn-warning" onclick="$.table.exportExcel()" shiro:hasPermission="core:student:export">
+                <i class="fa fa-download"></i> 导出
+            </a>
+        </div>
+        <div class="col-sm-12 select-table table-striped text-nowrap">
+            <table id="bootstrap-table"></table>
+        </div>
+    </div>
+</div>
+<th:block th:include="include :: footer"/>
+<th:block th:include="include :: layout-latest-js"/>
+<th:block th:include="include :: ztree-js"/>
+<script>
+    var end, start;
+    $(function () {
+        var startdate = new Date();
+        startdate.setDate(startdate.getDate() - 30);
+        var year = startdate.getFullYear();
+        var month = startdate.getMonth() + 1;
+        var day = startdate.getDate();
+        start = year + "" + (month < 10 ? "0" + month : month) + "" + (day < 10 ? "0" + day : day);
+
+        var enddate = new Date();
+
+        var endyear = enddate.getFullYear();
+        var endmonth = enddate.getMonth() + 1;
+        var endday = enddate.getDate();
+        end = endyear + "" + (endmonth < 10 ? "0" + endmonth : endmonth) + "" + (endday < 10 ? "0" + endday : endday);
+        //last = (year-1) + "0101";
+        $("#beginTime").val(start);
+        $("#endTime").val(end);
+    });
+</script>
+<script th:inline="javascript">
+    var editFlag = [[${@permission.hasPermi('core:student:edit')}]];
+    var removeFlag = [[${@permission.hasPermi('core:student:remove')}]];
+
+    var syncFlag = [[${@permission.hasPermi('core:student:sync')}]];
+
+
+    var cardtypes = [[${@dict.getType('dt_student_cardtype')}]];
+    var sexs = [[${@dict.getType('dt_common_sex')}]];
+    var busitypes = [[${@dict.getType('dt_student_busitype')}]];
+    var types = [[${@dict.getType('dt_student_type')}]];
+    var statuss = [[${@dict.getType('dt_student_status')}]];
+    var syncstatuss = [[${@dict.getType('dt_common_syncstatus')}]];
+    var sourcestypes = [[${@dict.getType('dt_student_sourcestype')}]];
+    var prefix = ctx + "core/student";
+
+    $(function () {
+        var options = {
+            url: prefix + "/list",
+            createUrl: prefix + "/add",
+            updateUrl: prefix + "/edit/{id}",
+            detailUrl: prefix + "/detail/{id}",
+            removeUrl: prefix + "/remove",
+            exportUrl: prefix + "/export",
+            modalName: "学员",
+            columns: [
+                {
+                    checkbox: true
+                },
+                {
+                    field: 'id',
+                    title: '序号',
+                    visible: false
+                },
+                {
+                    title: '序号',
+                    formatter: function (value, row, index) {
+                        return $.table.serialNumber(index);
+                    }
+                },
+                {
+                    field: 'districtName',
+                    title: '地市'
+                },
+                {
+                    field: 'jurname',
+                    title: '管辖机构'
+                },
+                {
+                    field: 'schoolname',
+                    title: '驾校机构全称'
+                },
+                {
+                    field: 'avatar',
+                    title: '头像',
+                    formatter: function (value, row, index) {
+                        return $.table.imageView(value);
+                    }
+                },
+                {
+                    field: 'studentName',
+                    title: '姓名'
+                },
+                {
+                    field: 'sex',
+                    title: '性别',
+                    formatter: function (value, row, index) {
+                        return $.table.selectDictLabel(sexs, value);
+                    }
+                },
+                {
+                    field: 'busitype',
+                    title: '业务类型',
+                    formatter: function (value, row, index) {
+                        return $.table.selectDictLabel(busitypes, value);
+                    }
+                },
+                {
+                    field: 'traintype',
+                    title: '培训车型'
+                },
+                {
+                    field: 'cardtype',
+                    title: '证件类型',
+                    formatter: function (value, row, index) {
+                        return $.table.selectDictLabel(cardtypes, value);
+                    }
+                },
+                {
+                    field: 'idcard',
+                    title: '证件号'
+                },
+                {
+                    field: 'status',
+                    title: '学员状态',
+                    formatter: function (value, row, index) {
+                        return $.table.selectDictLabel(statuss, value);
+                    }
+                },
+                {
+                    field: 'syncStatus',
+                    title: '备案状态',
+                    formatter: function(value, row, index) {
+                        return $.table.selectDictLabel(syncstatuss, value);
+                    },
+                    visible: true
+                },
+                {
+                    field: 'applydate',
+                    title: '报名时间'
+                },
+                {
+                    field: 'checkName',
+                    title: '审核人'
+                },
+                {
+                    field: 'checkTime',
+                    title: '审核时间'
+                },
+                {
+                    field: 'schoolName',
+                    title: '平台名称'
+                },
+                {
+                    title: '操作',
+                    align: 'center',
+                    formatter: function (value, row, index) {
+                        var actions = [];
+                        actions.push('<a class="btn btn-primary btn-xs ' + editFlag + '" href="javascript:void(0)" onclick="dtl(\'' + row.id + '\')">详情</a> ');
+                        /*  actions.push('<a class="btn btn-primary btn-xs ' + editFlag + '" href="javascript:void(0)" onclick="check(\'' + row.id + '\')">审核</a> ');
+                          actions.push('<a class="btn btn-primary btn-xs ' + editFlag + '" href="javascript:void(0)" onclick="cancel(\'' + row.id + '\')">解除备案</a> ');
+                        */
+                        var more = [];
+                        if(row.syncStatus == '0' || row.syncStatus == '1' || row.syncStatus == '3'){
+                            more.push("<a class='btn btn-default btn-xs " + syncFlag + "' href='javascript:void(0)' onclick='changeSyncStatus(" + row.id + ",2)'>备案通过</a> <div style='height: 3px'></div>");
+                            more.push("<a class='btn btn-default btn-xs " + syncFlag + "' href='javascript:void(0)' onclick='changeSyncStatus(" + row.id + ",4)'>驳回备案</a> <div style='height: 3px'></div>");
+                        }
+                        actions.push('<a tabindex="0" class="btn btn-info btn-xs" role="button" data-container="body" data-placement="auto" data-toggle="popover" data-html="true" data-trigger="hover" data-content="' + more.join('') + '"><i class="fa fa-chevron-circle-right"></i>更多操作</a>');
+
+                        return actions.join('');
+                    }
+                }]
+        };
+        $.table.init(options);
+        //queryDeptTree();
+    });
+    //点击之后放大图片
+    window.operateEvents = {
+        'click .view': function (e, value, row, index) {
+            var url = value;
+            layer.open({
+                type: 1,
+                title: false,
+                closeBtn: 0,
+                area: ['300px', '450px'],
+                skin: 'layui-layer-nobg', //没有背景色
+                shadeClose: true,
+                content: '<img style="width: 100%;height: auto" src="' + url + '"/>'
+            });
+        },
+    };
+
+    /*管辖机构*/
+    function selectJurisdictionTree() {
+        var options = {
+            title: '管辖机构',
+            width: "380",
+            url: ctx + "core/jurisdiction/selectJurisdictionTree/" + $("#treeId").val(),
+            callBack: doSubmitTree
+        };
+        $.modal.openOptions(options);
+    }
+
+    function doSubmitTree(index, layero){
+        var body = $.modal.getChildFrame(index);
+        $("#treeId").val(body.find('#treeId').val());
+        $("#treeName").val(body.find('#treeName').val());
+        $.modal.close(index);
+    }
+
+    function dtl(id) {
+        var url = prefix + '/detail/' + id;
+        $.modal.openTab("学员报名信息详情", url, $(window).width(), $(window).height());
+    }
+
+    function check(id) {
+        var url = prefix + '/check/' + id;
+        $.modal.open("审核", url);
+    }
+
+    function cancel(id) {
+        var url = prefix + '/cancel/' + id;
+        $.modal.open("解除备案", url);
+    }
+
+    function passAll() {
+        var rows = $.common.isEmpty(table.options.uniqueId) ? $.table
+            .selectFirstColumns() : $.table
+            .selectColumns(table.options.uniqueId);
+        if (rows.length == 0) {
+            $.modal.alertWarning("请至少选择一条记录");
+            return;
+        }
+        $.modal.confirm("确认要备案通过吗?", function() {
+            var url = prefix+"/changeSyncStatus";
+            var data = {
+                "ids" : rows.join(),
+                "syncStatus" : '2',
+                "reason" : ''
+            };
+            $.operate.submit(url, "post", "json", data);
+        });
+    }
+    function turnDownAll() {
+        var rows = $.common.isEmpty(table.options.uniqueId) ? $.table
+            .selectFirstColumns() : $.table
+            .selectColumns(table.options.uniqueId);
+        if (rows.length == 0) {
+            $.modal.alertWarning("请至少选择一条记录");
+            return;
+        }
+        var options = {
+            title: '驳回备案',
+            width: "800",
+            height:"400",
+            url: ctx + "/common/reason/" + rows.join() + "/4",
+            callBack: doSubmit
+        };
+        $.modal.openOptions(options);
+
+    }
+    function doSubmit(index, layero){
+        var body = $.modal.getChildFrame(index);
+        var ids = body.find('#ids').val();
+        var status = body.find('#status').val();
+        var reason = body.find('#reason').val();
+        var str = "";
+        if(status == "2"){
+            str = "备案通过";
+        }else{
+            str = "驳回备案";
+        }
+        $.modal.confirm("确认要"+str+"吗?", function() {
+            var url = prefix+"/changeSyncStatus";
+            var data = {
+                "ids" : ids,
+                "syncStatus" : status,
+                "reason" : reason
+            };
+            $.operate.submit(url, "post", "json", data);
+            $.modal.close(index);
+        });
+    }
+    function changeSyncStatus(id,syncStatus) {
+        var str = "";
+        if(syncStatus == "2"){
+            str = "备案通过";
+            $.modal.confirm("确认要"+str+"吗?", function() {
+                var url = prefix+"/changeSyncStatus";
+                var data = {
+                    "ids" : id,
+                    "syncStatus" : syncStatus,
+                    "reason" : ''
+                };
+                $.operate.submit(url, "post", "json", data);
+            });
+        }else{
+            str = "驳回备案";
+            var options = {
+                title: str,
+                width: "800",
+                height:"400",
+                url: ctx + "/common/reason/" + id + "/"+syncStatus,
+                callBack: doSubmitSync
+            };
+            $.modal.openOptions(options);
+        }
+
+
+    }
+    function doSubmitSync(index, layero){
+        var body = $.modal.getChildFrame(index);
+        var ids = body.find('#ids').val();
+        var status = body.find('#status').val();
+        var reason = body.find('#reason').val();
+        var str = "";
+        if(status == "2"){
+            str = "备案通过";
+        }else{
+            str = "驳回备案";
+        }
+        $.modal.confirm("确认要"+str+"吗?", function() {
+            var url = prefix+"/changeSyncStatus";
+            var data = {
+                "ids" : ids,
+                "syncStatus" : status,
+                "reason" : reason
+            };
+            $.operate.submit(url, "post", "json", data);
+            $.modal.close(index);
+        });
+    }
+</script>
+</body>
+</html>

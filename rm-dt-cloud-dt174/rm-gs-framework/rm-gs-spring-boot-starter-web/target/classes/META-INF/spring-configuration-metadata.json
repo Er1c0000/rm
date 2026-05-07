@@ -1,0 +1,127 @@
+{
+  "groups": [
+    {
+      "name": "rangming.swagger",
+      "type": "top.rangming.dt.framework.swagger.config.SwaggerProperties",
+      "sourceType": "top.rangming.dt.framework.swagger.config.SwaggerProperties"
+    },
+    {
+      "name": "rangming.web",
+      "type": "top.rangming.dt.framework.web.config.WebProperties",
+      "sourceType": "top.rangming.dt.framework.web.config.WebProperties"
+    },
+    {
+      "name": "rangming.web.admin-api",
+      "type": "top.rangming.dt.framework.web.config.WebProperties$Api",
+      "sourceType": "top.rangming.dt.framework.web.config.WebProperties"
+    },
+    {
+      "name": "rangming.web.admin-ui",
+      "type": "top.rangming.dt.framework.web.config.WebProperties$Ui",
+      "sourceType": "top.rangming.dt.framework.web.config.WebProperties"
+    },
+    {
+      "name": "rangming.web.app-api",
+      "type": "top.rangming.dt.framework.web.config.WebProperties$Api",
+      "sourceType": "top.rangming.dt.framework.web.config.WebProperties"
+    },
+    {
+      "name": "rangming.xss",
+      "type": "top.rangming.dt.framework.xss.config.XssProperties",
+      "sourceType": "top.rangming.dt.framework.xss.config.XssProperties"
+    }
+  ],
+  "properties": [
+    {
+      "name": "rangming.swagger.author",
+      "type": "java.lang.String",
+      "description": "作者",
+      "sourceType": "top.rangming.dt.framework.swagger.config.SwaggerProperties"
+    },
+    {
+      "name": "rangming.swagger.description",
+      "type": "java.lang.String",
+      "description": "描述",
+      "sourceType": "top.rangming.dt.framework.swagger.config.SwaggerProperties"
+    },
+    {
+      "name": "rangming.swagger.email",
+      "type": "java.lang.String",
+      "description": "email",
+      "sourceType": "top.rangming.dt.framework.swagger.config.SwaggerProperties"
+    },
+    {
+      "name": "rangming.swagger.license",
+      "type": "java.lang.String",
+      "description": "license",
+      "sourceType": "top.rangming.dt.framework.swagger.config.SwaggerProperties"
+    },
+    {
+      "name": "rangming.swagger.license-url",
+      "type": "java.lang.String",
+      "description": "license-url",
+      "sourceType": "top.rangming.dt.framework.swagger.config.SwaggerProperties"
+    },
+    {
+      "name": "rangming.swagger.title",
+      "type": "java.lang.String",
+      "description": "标题",
+      "sourceType": "top.rangming.dt.framework.swagger.config.SwaggerProperties"
+    },
+    {
+      "name": "rangming.swagger.url",
+      "type": "java.lang.String",
+      "description": "url",
+      "sourceType": "top.rangming.dt.framework.swagger.config.SwaggerProperties"
+    },
+    {
+      "name": "rangming.swagger.version",
+      "type": "java.lang.String",
+      "description": "版本",
+      "sourceType": "top.rangming.dt.framework.swagger.config.SwaggerProperties"
+    },
+    {
+      "name": "rangming.web.admin-api.controller",
+      "type": "java.lang.String",
+      "description": "Controller 所在包的 Ant 路径规则 主要目的是，给该 Controller 设置指定的 {@link #prefix}",
+      "sourceType": "top.rangming.dt.framework.web.config.WebProperties$Api"
+    },
+    {
+      "name": "rangming.web.admin-api.prefix",
+      "type": "java.lang.String",
+      "description": "API 前缀，实现所有 Controller 提供的 RESTFul API 的统一前缀 意义：通过该前缀，避免 Swagger、Actuator 意外通过 Nginx 暴露出来给外部，带来安全性问题      这样，Nginx 只需要配置转发到 \/api\/* 的所有接口即可。 @see RangmingWebAutoConfiguration#configurePathMatch(PathMatchConfigurer)",
+      "sourceType": "top.rangming.dt.framework.web.config.WebProperties$Api"
+    },
+    {
+      "name": "rangming.web.admin-ui.url",
+      "type": "java.lang.String",
+      "description": "访问地址",
+      "sourceType": "top.rangming.dt.framework.web.config.WebProperties$Ui"
+    },
+    {
+      "name": "rangming.web.app-api.controller",
+      "type": "java.lang.String",
+      "description": "Controller 所在包的 Ant 路径规则 主要目的是，给该 Controller 设置指定的 {@link #prefix}",
+      "sourceType": "top.rangming.dt.framework.web.config.WebProperties$Api"
+    },
+    {
+      "name": "rangming.web.app-api.prefix",
+      "type": "java.lang.String",
+      "description": "API 前缀，实现所有 Controller 提供的 RESTFul API 的统一前缀 意义：通过该前缀，避免 Swagger、Actuator 意外通过 Nginx 暴露出来给外部，带来安全性问题      这样，Nginx 只需要配置转发到 \/api\/* 的所有接口即可。 @see RangmingWebAutoConfiguration#configurePathMatch(PathMatchConfigurer)",
+      "sourceType": "top.rangming.dt.framework.web.config.WebProperties$Api"
+    },
+    {
+      "name": "rangming.xss.enable",
+      "type": "java.lang.Boolean",
+      "description": "是否开启，默认为 true",
+      "sourceType": "top.rangming.dt.framework.xss.config.XssProperties"
+    },
+    {
+      "name": "rangming.xss.exclude-urls",
+      "type": "java.util.List<java.lang.String>",
+      "description": "需要排除的 URL，默认为空",
+      "sourceType": "top.rangming.dt.framework.xss.config.XssProperties"
+    }
+  ],
+  "hints": []
+}

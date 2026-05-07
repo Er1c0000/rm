@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <th:block th:include="include :: header('详情')"/>
+    <link th:href="@{/ajax/libs/leaflet-1.9.4/leaflet.css}" rel="stylesheet"/>
+    <link th:href="@{/ajax/libs/Leaflet-draw/leaflet.draw.css}" rel="stylesheet"/>
+</head>
+<body class="gray-bg">
+<div class="wrapper wrapper-content animated fadeIn">
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="tabs-container">
+                <ul class="nav nav-tabs" id="myTab">
+                    <li class="active"><a data-toggle="tab" href="#tab-1" aria-expanded="true">培训日志明细</a>
+                    </li>
+                    <li class=""><a data-toggle="tab" href="#tab-2" aria-expanded="false">培训过程明细</a>
+                    </li>
+                </ul>
+                <div class="tab-content">
+                    <div id="tab-1" class="tab-pane active">
+                        <form class="form-horizontal m" id="form-student-edit" th:object="${dtStudent}">
+                            <div class="panel-body">
+                                <blockquote class="layui-elem-quote">学员信息</blockquote>
+                                <div class="wrapper wrapper-content animated fadeInRight ibox-content">
+                                    <input name="id" th:field="*{id}" type="hidden">
+                                    <table class="table table-bordered">
+                                        <tr class="row">
+                                            <td class="col-md-3 td-bg">学员姓名</td>
+                                            <td class="col-md-3">[[${dtStudent.studentName}]]</td>
+                                            <td class="col-md-3 td-bg">学员编号</td>
+                                            <td class="col-md-3">[[${dtStudent.stunum}]]</td>
+                                            <td rowspan="6"><img class="img-lg"
+                                                                 th:src="(${#strings.isEmpty(dtStudent.avatar)}) ? @{/img/profile.jpg} : @{${dtStudent.avatar}}">
+                                            </td>
+                                        </tr>
+                                        <tr class="row">
+                                            <td class="col-md-3 td-bg">性别</td>
+                                            <td class="col-md-3">
+                                                <div
+                                                        th:text="${@dict.getLabel('dt_common_sex', dtStudent.sex)}">
+                                                </div>
+                                            </td>
+                                            <td class="col-md-3 td-bg">证件号码</td>
+                                            <td class="col-md-3">[[${dtStudent.idcard}]]</td>
+                                        </tr>
+                                        <tr class="row">
+                                            <td class="col-md-3 td-bg">培训车型</td>
+                                            <td class="col-md-3">[[${dtStudent.traintype}]]</td>
+                                            <td class="col-md-3 td-bg">所需学时</td>
+                                            <td class="col-md-3"></td>
+                                        </tr>
+                                        <tr class="row">
+                                            <td class="col-md-3 td-bg">驾培机构名称</td>
+                                            <td class="col-md-3" colspan="3">[[${dtStudent.schoolName}]]</td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="panel-body">
+                                <blockquote class="layui-elem-quote">总学时情况(计时平台统计)</blockquote>
+                                <div class="wrapper wrapper-content animated fadeInRight ibox-content">
+                                    <table class="table table-bordered">
+                                        <tr class="row">
+                                            <td class="col-md-3 td-bg">总累计学时</td>
+                                            <td class="col-md-3">[[${recorddtl.sTotal}]]</td>
+                                            </td>
+                                            <td class="col-md-3 td-bg"></td>
+                                            <td class="col-md-3"></td>
+                                        </tr>
+                                        <tr class="row">
+                                            <td class="col-md-3 td-bg">法律法规相关知识累计学时</td>
+                                            <td class="col-md-3">[[${recorddtl.sPart1}]]</td>
+                                            </td>
+                                            <td class="col-md-3 td-bg">基础和场地驾驶累计学时</td>
+                                            <td class="col-md-3">[[${recorddtl.sPart2}]]</td>
+                                            </td>
+                                        </tr>
+                                        <tr class="row">
+                                            <td class="col-md-3 td-bg">道路驾驶累计学时</td>
+                                            <td class="col-md-3">[[${recorddtl.sPart3}]]</td>
+                                            </td>
+                                            <td class="col-md-3 td-bg">安全文明驾驶常识累计学时</td>
+                                            <td class="col-md-3">[[${recorddtl.sPart4}]]</td>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="panel-body">
+                                <blockquote class="layui-elem-quote">日志概览(计时平台上传)</blockquote>
+                                <form class="form-horizontal m" id="form-recorddtl-edit" th:object="${recorddtl}">
+                                    <input name="classId" th:field="*{classId}" type="hidden">
+                                    <input name="subjectid" th:field="*{subjectid}" type="hidden">
+                                    <div class="wrapper wrapper-content animated fadeInRight ibox-content">
+                                        <table class="table table-bordered">
+                                            <tr class="row">
+                                                <td class="col-md-3 td-bg">本次培训教学项目</td>
+                                                <td class="col-md-3">
+                                                    <div
+                                                            th:text="${@dict.getLabel('dt_teach_record_subjectid', recorddtl.subjectid)}">
+                                                    </div>
+                                                </td>
+                                                <td class="col-md-3 td-bg">日志编号</td>
+                                                <td class="col-md-3">[[${recorddtl.classId}]]</td>
+                                            </tr>
+                                            <tr class="row">
+                                                <td class="col-md-3 td-bg">培训日期</td>
+                                                <td class="col-md-3">[[${recorddtl.trainDate}]]</td>
+                                                <td class="col-md-3 td-bg">课程方式</td>
+                                                <td class="col-md-3">
+                                                    <div
+                                                            th:text="${@dict.getLabel('dt_common_class', recorddtl.classCode)}">
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <tr class="row">
+                                                <td class="col-md-3 td-bg">教练员</td>
+                                                <td class="col-md-3">[[${recorddtl.coachName}]]</td>
+                                                <td class="col-md-3 td-bg">教练车牌号</td>
+                                                <td class="col-md-3">[[${recorddtl.licnum}]]</td>
+                                            </tr>
+                                            <tr class="row">
+                                                <td class="col-md-3 td-bg">培训时段</td>
+                                                <td class="col-md-3">[[${recorddtl.trainStage}]]</td>
+                                                <td class="col-md-3 td-bg">本次培训时长(min)</td>
+                                                <td class="col-md-3">[[${recorddtl.duration}]]</td>
+                                            </tr>
+                                            <tr class="row">
+                                                <td class="col-md-3 td-bg">日志上传时间</td>
+                                                <td class="col-md-3">[[${recorddtl.starttime}]]</td>
+                                                <td class="col-md-3 td-bg">本次培训行驶里程(km)</td>
+                                                <td class="col-md-3">[[${recorddtl.mileage}]]</td>
+                                            </tr>
+                                            <tr class="row">
+                                                <td class="col-md-3 td-bg">日志终审时间</td>
+                                                <td class="col-md-3"></td>
+                                                <td class="col-md-3 td-bg">是否人工处理</td>
+                                                <td class="col-md-3"></td>
+                                            </tr>
+                                        </table>
+                                    </div>
+                                </form>
+                            </div>
+                            <div class="panel-body">
+                                <blockquote class="layui-elem-quote">培训图片</blockquote>
+                                <div class="col-sm-4">
+                                    <div>
+                                        <img th:src="(${#strings.isEmpty(recorddtl.photo1Url)}) ? @{/img/profile.jpg} : @{${recorddtl.photo1Url}}">
+                                    </div>
+                                    <div class="log_bottom_details" style="text-align: center">
+                                        <p><span>登录照片</span></p>
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-4">
+                                    <div>
+                                        <img th:src="(${#strings.isEmpty(recorddtl.photo2Url)}) ? @{/img/profile.jpg} : @{${recorddtl.photo2Url}}">
+                                    </div>
+                                    <div class="log_bottom_details" style="text-align: center">
+                                        <p><span>随机照片</span></p>
+                                    </div>
+                                </div>
+                                <div class="col-sm-4">
+                                    <div>
+                                        <img th:src="(${#strings.isEmpty(recorddtl.photo3Url)}) ? @{/img/profile.jpg} : @{${recorddtl.photo3Url}}">
+                                    </div>
+                                    <div class="log_bottom_details" style="text-align: center">
+                                        <p><span>登出照片</span></p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="panel-body">
+                                <blockquote class="layui-elem-quote">审核结果(省级监管平台)</blockquote>
+                                <div class="wrapper wrapper-content animated fadeInRight ibox-content">
+                                    <table class="table table-bordered">
+                                        <tr class="row">
+                                            <td class="col-md-3 td-bg">初审合格学时</td>
+                                            <td class="col-md-3">[[${recorddtl.sExamValidtime}]]</td>
+                                            <td class="col-md-3 td-bg">初审不合格学时原因</td>
+                                            <td class="col-md-3">[[${recorddtl.reasonid}]]</td>
+                                        </tr>
+                                        <tr class="row">
+                                            <td class="col-md-3 td-bg">复审合格学时</td>
+                                            <td class="col-md-3">[[${recorddtl.sReexamValidtime}]]</td>
+                                            <td class="col-md-3 td-bg">复审不合格学时原因</td>
+                                            <td class="col-md-3"></td>
+                                        </tr>
+                                        <tr class="row">
+                                            <td class="col-md-3 td-bg">终审有效学时</td>
+                                            <td class="col-md-3">[[${recorddtl.sLastexamValidtime}]]</td>
+                                            <td class="col-md-3 td-bg">有效里程</td>
+                                            <td class="col-md-3">[[${recorddtl.validMileage}]]</td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                    <div id="tab-2" class="tab-pane">
+                        <div class="panel-body">
+                            <table class="table table-bordered">
+                                <!-- <tr class="row">
+                                     <td rowspan="2" class="col-md-6">
+                                         <img height="100" width="90"
+                                              th:src="(${#strings.isEmpty(dtStudent.avatar)}) ? @{/img/profile.jpg} : @{${dtStudent.avatar}}">
+                                     </td>
+                                     <td class="col-md-6">学员图片详情
+                                     </td>
+                                 </tr>
+                                 <tr class="row">
+                                     <td class="col-md-6">学员:[[${dtStudent.studentName}]]
+                                     </td>
+                                 </tr>
+                                 <tr class="row">
+                                     <td class="col-md-12">
+                                         <div>
+                                             <img height="100" width="90"
+                                                  th:src="(${#strings.isEmpty(recorddtl.photo3Url)}) ? @{/img/profile.jpg} : @{${recorddtl.photo3Url}}">
+                                             <div class="m-t-xs font-bold">类型：签退照片</div>
+                                             <div class="m-t-xs font-bold">时间：2024-07-22 07:41:37</div>
+                                         </div>
+                                     </td>
+                                 </tr>-->
+                                <tr>
+                                    <td>培训过程轨迹信息</td>
+                                    <td>培训过程图片信息</td>
+                                </tr>
+                                <tr>
+                                    <td style="width:80%">
+                                        <div style="width: 100%;height: 400px">
+                                            <!--
+                                            <div style="position: absolute;top: 15px;right: 15px;z-index: 401;">
+                                                <button type="button" onclick="start();">电子轨迹</button>
+                                                <button type="button" onclick="starting();">电子轨迹回放</button>
+                                            </div>
+                                            -->
+                                            <div id="map"></div>
+                                        </div>
+                                    </td>
+                                    <td style="width:20%">
+                                        <ul class="train_log_img" id="trainimg">
+                                            <li>
+                                                <div class="log_left_img">
+                                                    <img style="width: 120px;margin-top: 10px;border: 1px solid #ddd;"
+                                                         th:src="(${#strings.isEmpty(dtStudent.avatar)}) ? @{/img/profile.jpg} : @{${dtStudent.avatar}}">
+                                                </div>
+                                                <div class="log_right_details" id="LAY_demo" style="margin-top: 10px;">
+                                                    <a href="javascript:void(0);" class="layui-btn" onclick="openImgAll()">学员图片详情</a>
+                                                    <p>学员：[[${dtStudent.studentName}]]</p>
+                                                    <p id="stuPosi" style="display: none;">
+                                                        定位：<a onclick="showStuPosi()"><img th:src="@{/img/location.png}" style="width: 20px;height: 20px;" /></a>
+                                                    </p>
+                                                </div>
+                                            </li>
+                                            <li th:each="trainimg : ${trainimgs}">
+                                                <div class="log_top_img" th:title="${trainimg.ptime}">
+                                                    <img style="float: left;"
+                                                         th:src="(${#strings.isEmpty(trainimg.photourl)}) ? @{/img/profile.jpg} : @{${trainimg.photourl}}">
+                                                </div>
+                                                <div class="log_bottom_details">
+                                                    <p>时间：<span th:text="${trainimg.ptime}">2024-08-12 08:18:03</span></p>
+                                                </div>
+                                            </li>
+                                            <li>
+
+
+                                            </li>
+
+                                        </ul>
+                                    </td>
+
+                                </tr>
+                            </table>
+
+                        </div>
+                        <div class="col-xs-12 select-table table-striped">
+                            <table id="bootstrap-table1"></table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<th:block th:include="include :: footer"/>
+<th:block th:include="include :: leaflet-js"/>
+<script th:inline="javascript">
+    var editFlag = [[${@permission.hasPermi('core:student:edit')}]];
+    var removeFlag = [[${@permission.hasPermi('core:student:remove')}]];
+    var cardtypes = [[${@dict.getType('dt_student_cardtype')}]];
+    var sexs = [[${@dict.getType('dt_common_sex')}]];
+    var busitypes = [[${@dict.getType('dt_student_busitype')}]];
+    var types = [[${@dict.getType('dt_student_type')}]];
+    var statuss = [[${@dict.getType('dt_student_status')}]];
+    var syncstatuss = [[${@dict.getType('dt_common_syncstatus')}]];
+    var sourcestypes = [[${@dict.getType('dt_student_sourcestype')}]];
+    var prefix = ctx + "core/teachRecorddtl";
+    let map;
+    var poitList = [[${poitList}]];
+    var jurisdiction = [[${jurisdiction}]];
+    console.log('jurisdiction->',jurisdiction);
+    $(function () {
+        var options = {
+            id: "bootstrap-table1",
+            formId: "form1",
+            toolbar: "toolbar1",
+            search: false,                         // 是否显示搜索框功能
+            showSearch: false,
+            showRefresh: false,
+            showColumns: false,
+            showToggle: false,
+            url: prefix + "/detailProcess/",
+            queryParams: queryParams,
+            modalName: "电子教学日志审核",
+            columns: [
+                {
+                    field: 'id',
+                    title: '自增id',
+                    visible: false
+                },
+                {
+                    title: '序号',
+                    formatter: function (value, row, index) {
+                        return $.table.serialNumber(index, 'bootstrap-table1');
+                    }
+                },
+                {
+                    field: 'recordTime',
+                    title: '记录时间'
+                },
+                {
+                    field: 'imei',
+                    title: 'IMEI号或MAC地址',
+                },
+                {
+                    field: 'licnum',
+                    title: '教练车牌号',
+                },
+                {
+                    field: 'subjcode',
+                    title: '培训课程',
+                },
+                {
+                    field: 'maxspeed',
+                    title: '最大速度(m/h)',
+                },
+                {
+                    field: 'engineSpeed',
+                    title: '发动机转速(r/min)',
+                },
+                {
+                    field: 'driveSpeed',
+                    title: '行驶记录速度(m/h)',
+                },
+                {
+                    field: 'mileage',
+                    title: '行驶距离(m)',
+                },
+                {
+                    field: 'checkStatus',
+                    title: '是否有效',
+                },
+                {
+                    field: 'reason',
+                    title: '初审不合格原因',
+                },
+                {
+                    field: 'reason',
+                    title: '复审不合格原因',
+                },
+                {
+                    field: 'checkStatus',
+                    title: '终审结果',
+                },
+                {
+                    field: 'reasonid',
+                    title: '定位',
+                },
+                {
+                    field: 'reasonid',
+                    title: '照片',
+                }
+            ]
+        };
+        $.table.init(options);
+
+
+        // 页面加载完成后执行
+        window.onload = function () {
+            var code = '1'; // 假设这是从某处获取的码值
+            var translatedText = sexs[code];
+            document.getElementById('sex').innerText = translatedText;
+        };
+
+
+        //tab切换操纵
+        $('#myTab a').on('click', function (e) {
+            e.preventDefault();
+            $(this).tab('show');
+            var tab_name = this.hash;
+            // 基于标签名称加载内容
+            if (tab_name == '#tab-2') {
+                //避免重复加载地图
+                if (!map) {
+                    initMap();
+                }
+            }
+        });
+    });
+
+    function queryParams(params) {
+        var search = $.table.queryParams(params);
+        search.classId = $("#classId").val();
+        search.subjectid = $("#subjectid").val();
+        return search;
+    }
+
+     var pointMarker = [];
+        $.each(poitList, function (index, item) {
+            //console.log('item->', item);
+            var point = coordtransform.wgs84togcj02(item.lng, item.lat);
+            //console.log('point->', point);
+            pointMarker.push({
+                lat: point[1],
+                lng: point[0]
+            });
+        });
+
+    function initMap() {
+        map = L.map("map", {
+            zoom: 18,
+            minZoom: 12,
+            maxZoom: 18,
+            //默认中心
+            center: pointMarker[pointMarker.length - 1],
+            attributionControl: false, // 移除右下角leaflet标识
+            crs: L.CRS.EPSG3857
+        });
+
+        L.tileLayer.arcServerTileLoad(mapUrl+'/map/{z}/{y}/{x}.png', {
+            attribution: 'Ateam'
+        }).addTo(map);
+
+        drawFuc();
+    }
+
+    function drawFuc() {
+        let drawnItems = new L.FeatureGroup();
+        map.addLayer(drawnItems);
+        var polygonOptions = {
+            weight: 1,
+            opacity: 0.8
+        };
+        /********初始化电子围栏start**********/
+         //console.log('jurisdiction->', jurisdiction);
+        $.each(jurisdiction, function (index, item) {
+            console.log('item->', item);
+            var initialPolygon = []
+            $.each(item.poit.split(';'), function (i, v) {
+                console.log('v->', v);
+                var p = v.split(',');
+                var point = coordtransform.wgs84togcj02(p[0], p[1]);
+                console.log('point->', point);
+                initialPolygon.push({
+                    lng: point[0],
+                    lat: point[1]
+                })
+            })
+            console.log('initialPolygon->', initialPolygon);
+            L.polygon(initialPolygon).addTo(drawnItems);
+            //L.marker(initialPolygon[0]).bindTooltip(item.name).addTo(map).openTooltip();
+        });
+
+        /********初始化电子围栏end**********/
+
+
+         //console.log('pointMarker->', pointMarker);
+         var marker = pointMarker[pointMarker.length - 1];
+         console.log('marker->', marker);
+         L.marker(marker).bindTooltip('终点').addTo(map).openTooltip();
+         //创建播放器对象并添加至地图
+         let track = new L.TrackPlayer(pointMarker, polygonOptions).addTo(map);
+         //console.log('track->',track);
+    }
+
+
+
+    //定义沿着轨迹移动的Icon
+    let markerIcon = L.icon({
+        iconSize: [27, 54],
+        iconUrl: ctx + "img/car.png",
+        iconAnchor: [13.5, 27],
+    });
+
+</script>
+<style>
+    html, body {
+        margin: 0;
+        padding: 0;
+    }
+
+    #map {
+        //height: calc(100% - 50px);
+        //width: 95%;
+        //background: white;
+        //position: absolute;
+        width: 77%;
+        position: absolute;
+        height: 78%;
+    }
+
+    .scrollable-div {
+        height: 300px; /* Set the height of the div */
+        overflow-y: scroll; /* Enable vertical scrolling */
+    }
+
+    .bordered-div {
+        border: 1px solid #000; /* 黑色边框 */
+        padding: 10px; /* 内边距 */
+        margin: 10px; /* 外边距 */
+    }
+
+    .ibox-content {
+        padding: 7px 0px 0px 0px;
+    }
+
+    .td-bg {
+        background-color: #ebf6fe;
+    }
+
+    .layui-elem-quote {
+        margin-bottom: -5px;
+        padding: 5px;
+        line-height: 30px;
+        border-left: 5px solid #33A4F3;
+        border-radius: 0 2px 2px 0;
+        background-color: #f2f2f2;
+        font-size: 15px;
+        margin-top: 15px;
+    }
+
+    .tab-pane {
+        margin-left: -13px;
+    }
+
+    .img-title {
+        margin: 10px 0 0 20px;
+        line-height: 30px;
+        border-bottom: 1px solid #33a4f0;
+    }
+
+    .img-title span {
+        display: inline-block;
+        width: 24%;
+        text-align: center;
+        line-height: 30px;
+    }
+
+    .show-img-list {
+        width: 100%;
+        margin-left: 0;
+        margin-right: 0;
+        margin-bottom: 5px;
+        float: none;
+    }
+
+    .show-img-list img {
+        width: 20%;
+        margin-top: 1.5%;
+        margin-left: 2.5%;
+        margin-right: 2%;
+    }
+
+    ul {
+        display: block;
+        list-style-type: disc;
+        margin-block-start: 1em;
+        margin-block-end: 1em;
+        margin-inline-start: 0px;
+        margin-inline-end: 0px;
+        padding-inline-start: 0px;
+        unicode-bidi: isolate;
+    }
+
+    /*第一张图片*/
+    .train_log_img {
+        width: 100%;
+        height: 400px;
+        overflow: auto;
+        margin-bottom: 0px;
+        margin-top: -10px;
+    }
+
+    .train_log_img li {
+        margin: 10px 0;
+        border: 1px solid #eeeeee;
+        width: 100%;
+        overflow: auto;
+    }
+
+    .train_log_img li .log_left_img {
+        float: left;
+        width: 50%;
+        height: 170px;
+        padding: 0 15px;
+    }
+
+    .train_log_img li .log_right_details {
+        float: right;
+        width: 40%;
+        overflow: hidden;
+    }
+
+    .train_log_img li .log_right_details a:hover, .train_log_img li .log_right_details a:focus {
+        color: #fff;
+        text-decoration: none;
+    }
+
+    .train_log_img li .log_right_details a {
+        padding: 0 5px;
+        border-radius: 2px;
+    }
+
+    .train_log_img li .log_right_details p {
+        line-height: 40px;
+        margin: 0 0 0 5px;
+        font-size: 12px;
+    }
+
+    .train_log_img li img {
+        height: 150px;
+        width: 100%;
+    }
+
+    /*第二张图片*/
+    .train_log_img .log_top_img {
+        width: 100%;
+        height: 170px;
+    }
+
+    .train_log_img .log_bottom_details {
+
+    }
+
+    .train_log_img .log_bottom_details p {
+        float: left;
+        margin-left: 5px;
+        font-size: 12px;
+    }
+
+    .train_log_img .log_top_img li　img {
+        width: 100%;
+        margin-left: 0px;
+    }
+
+    .ri_wr_img {
+        width: 20px;
+        height: 20px;
+        overflow: hidden;
+        margin: 10px;
+        cursor: pointer;
+    }
+
+    li {
+        list-style: none;
+        text-align: -webkit-match-parent;
+    }
+</style>
+</body>
+</html>

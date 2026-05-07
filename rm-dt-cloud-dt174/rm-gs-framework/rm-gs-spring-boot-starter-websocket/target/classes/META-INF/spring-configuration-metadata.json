@@ -1,0 +1,24 @@
+{
+  "groups": [
+    {
+      "name": "rangming.websocket",
+      "type": "top.rangming.dt.framework.websocket.config.WebSocketProperties",
+      "sourceType": "top.rangming.dt.framework.websocket.config.WebSocketProperties"
+    }
+  ],
+  "properties": [
+    {
+      "name": "rangming.websocket.path",
+      "type": "java.lang.String",
+      "description": "WebSocket 的连接路径",
+      "sourceType": "top.rangming.dt.framework.websocket.config.WebSocketProperties"
+    },
+    {
+      "name": "rangming.websocket.sender-type",
+      "type": "java.lang.String",
+      "description": "消息发送器的类型 可选值：local、redis、rocketmq、kafka、rabbitmq",
+      "sourceType": "top.rangming.dt.framework.websocket.config.WebSocketProperties"
+    }
+  ],
+  "hints": []
+}

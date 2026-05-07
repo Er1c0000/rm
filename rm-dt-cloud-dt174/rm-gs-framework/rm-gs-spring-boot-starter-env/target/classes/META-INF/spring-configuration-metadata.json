@@ -1,0 +1,18 @@
+{
+  "groups": [
+    {
+      "name": "rangming.env",
+      "type": "top.rangming.dt.framework.env.config.EnvProperties",
+      "sourceType": "top.rangming.dt.framework.env.config.EnvProperties"
+    }
+  ],
+  "properties": [
+    {
+      "name": "rangming.env.tag",
+      "type": "java.lang.String",
+      "description": "环境标签",
+      "sourceType": "top.rangming.dt.framework.env.config.EnvProperties"
+    }
+  ],
+  "hints": []
+}

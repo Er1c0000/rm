@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="top.rangming.nrv.module.nrv.admin.dal.mysql.ops.BaseInfoVehicleMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="top.rangming.nrv.module.nrv.admin.dal.dataobject.ops.BaseInfoVehicle">
+        <id column="id" property="id"/>
+        <result column="company_id" property="companyId"/>
+        <result column="address" property="address"/>
+        <result column="vehicle_no" property="vehicleNo"/>
+        <result column="plate_color" property="plateColor"/>
+        <result column="seats" property="seats"/>
+        <result column="brand" property="brand"/>
+        <result column="model" property="model"/>
+        <result column="vehicle_type" property="vehicleType"/>
+        <result column="owner_name" property="ownerName"/>
+        <result column="vehicle_color" property="vehicleColor"/>
+        <result column="engine_id" property="engineId"/>
+        <result column="vin" property="vin"/>
+        <result column="certify_date_a" property="certifyDateA"/>
+        <result column="fuel_type" property="fuelType"/>
+        <result column="engine_displace" property="engineDisplace"/>
+        <result column="photo_id" property="photoId"/>
+        <result column="certificate" property="certificate"/>
+        <result column="trans_agency" property="transAgency"/>
+        <result column="trans_area" property="transArea"/>
+        <result column="trans_date_start" property="transDateStart"/>
+        <result column="trans_date_stop" property="transDateStop"/>
+        <result column="certify_date_b" property="certifyDateB"/>
+        <result column="fix_state" property="fixState"/>
+        <result column="next_fix_date" property="nextFixDate"/>
+        <result column="check_state" property="checkState"/>
+        <result column="fee_print_id" property="feePrintId"/>
+        <result column="gps_brand" property="gpsBrand"/>
+        <result column="gps_model" property="gpsModel"/>
+        <result column="gps_imei" property="gpsImei"/>
+        <result column="gps_install_date" property="gpsInstallDate"/>
+        <result column="register_date" property="registerDate"/>
+        <result column="commercial_type" property="commercialType"/>
+        <result column="fare_type" property="fareType"/>
+        <result column="state" property="state"/>
+        <result column="flag" property="flag"/>
+        <result column="update_time" property="updateTime"/>
+        <result column="reserved" property="reserved"/>
+        <result column="insert_time" property="insertTime"/>
+        <result column="modify_time" property="modifyTime"/>
+    </resultMap>
+
+    <!--营运车辆列表查询-->
+    <select id="getMapByItem" resultType="map">
+        SELECT vehicle_no,company_id,model,brand,vehicle_type,fuel_type,certificate
+        FROM base_info_vehicle
+        <include refid="queryBaseVehicle"/>
+        <!-- GROUP BY vehicle_no,company_id -->
+    </select>
+
+    <!--营运车辆列表导出信息总数查询-->
+    <select id="getVehicleCounts" resultType="java.lang.Integer">
+        SELECT count(1) FROM base_info_vehicle
+        <include refid="queryBaseVehicle"/>
+    </select>
+
+    <!--营运车辆列表查询条件-->
+    <sql id="queryBaseVehicle">
+        WHERE 1=1
+        <if test="item.distractCodes != null and item.distractCodes != ''">
+            AND address in(${item.distractCodes})
+        </if>
+        <if test="item.companyId != null and item.companyId != ''">
+            AND company_id = #{item.companyId}
+        </if>
+        <if test="item.vehicleNo != null and item.vehicleNo != ''">
+            AND vehicle_no like '${item.vehicleNo}%'
+        </if>
+    </sql>
+
+    <select id="countByCompanyId" resultType="long">
+        SELECT
+        COUNT(DISTINCT vehicle_no)
+        FROM base_info_vehicle WHERE vehicle_no is not null
+        <if test="companyId != null and companyId !=''">
+            WHERE company_id = #{companyId};
+        </if>
+    </select>
+
+    <select id="countCompanyVehicle" resultType="map">
+        SELECT
+            address,company_id companyId,COUNT(DISTINCT vehicle_no) num
+        FROM
+            base_info_vehicle
+        WHERE
+            company_id IS NOT NULL
+        GROUP BY address,company_id
+    </select>
+    <select id="getListMapByItem" resultType="java.util.Map" parameterType="top.rangming.nrv.module.nrv.admin.bean.ops.InfoVehicleBean">
+        select vehicle_no,is_allow,address,max(insert_time) insert_time
+        <if test="_databaseId == 'mysql' or _databaseId == 'gauss'">
+            ,group_concat(distinct brand) brand,group_concat(distinct model) model
+        </if>
+        <if test="_databaseId == 'dm'">
+            ,LISTAGG(distinct brand) brand,LISTAGG(distinct model) model
+        </if>
+        from base_info_vehicle
+        <where>
+            <if test="companyId != null  and companyId != ''">
+                and company_id = #{companyId}
+            </if>
+            <!--<if test="address != null ">
+                and address = #{address}
+            </if>-->
+            <if test="vehicleNo != null  and vehicleNo != ''">
+                and vehicle_no like '%${vehicleNo}%'
+            </if>
+            <if test="distractCodes != null and distractCodes != ''">
+                AND address in(${distractCodes})
+            </if>
+        </where>
+        group by vehicle_no,is_allow,address
+        order by insert_time desc
+    </select>
+
+    <!--更新车辆许可状态-->
+    <update id="updateVehicleAllowType">
+        UPDATE base_info_vehicle A JOIN
+            (SELECT biv.vehicle_no,
+            CASE WHEN tav.vehicle_no IS NOT NULL THEN 1 ELSE 2 END AS allow_type
+            FROM base_info_vehicle biv
+            LEFT JOIN
+            (SELECT DISTINCT vehicle_no FROM t_adl_vehicle WHERE state = 10) tav
+            ON biv.vehicle_no = tav.vehicle_no
+            ) B
+        ON A.vehicle_no = B.vehicle_no
+            SET A.is_allow = B.allow_type;
+    </update>
+
+</mapper>

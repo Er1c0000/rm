@@ -1,0 +1,142 @@
+package top.rangming.dt.dt174.controller.admin.security.vo;
+
+import io.swagger.v3.oas.annotations.media.Schema;
+import lombok.*;
+
+import java.time.LocalDateTime;
+import com.alibaba.excel.annotation.*;
+
+@Schema(description = "管理后台 - 安全员 Response VO")
+@Data
+@ExcelIgnoreUnannotated
+public class SecurityRespVO {
+
+    @Schema(description = "自增id", requiredMode = Schema.RequiredMode.REQUIRED, example = "12975")
+    @ExcelProperty("自增id")
+    private Integer id;
+
+    @Schema(description = "安全员编号	统一编号")
+    @ExcelProperty("安全员编号	统一编号")
+    private String secunum;
+
+    @Schema(description = "关联的系统用户ID (对应 sys_user.user_id)", example = "2426")
+    @ExcelProperty("关联的系统用户ID (对应 sys_user.user_id)")
+    private Long sysUserId;
+
+    @Schema(description = "培训机构编号")
+    @ExcelProperty("培训机构编号")
+    private String inscode;
+
+    @Schema(description = "驾校名称", requiredMode = Schema.RequiredMode.REQUIRED, example = "李四")
+    @ExcelProperty("驾校名称")
+    private String schoolName;
+
+    @Schema(description = "姓名", requiredMode = Schema.RequiredMode.REQUIRED, example = "王五")
+    @ExcelProperty("姓名")
+    private String securityName;
+
+    @Schema(description = "性别	1:男性;2:女性", requiredMode = Schema.RequiredMode.REQUIRED)
+    @ExcelProperty("性别	1:男性;2:女性")
+    private Integer sex;
+
+    @Schema(description = "手机号码", requiredMode = Schema.RequiredMode.REQUIRED)
+    @ExcelProperty("手机号码")
+    private String mobile;
+
+    @Schema(description = "联系地址")
+    @ExcelProperty("联系地址")
+    private String address;
+
+    @Schema(description = "照片文件ID	成功上传的教练员头像文件ID")
+    @ExcelProperty("照片文件ID	成功上传的教练员头像文件ID")
+    private String photo;
+
+    @Schema(description = "指纹图片ID	成功上传的指纹图片ID")
+    @ExcelProperty("指纹图片ID	成功上传的指纹图片ID")
+    private String fingerprint;
+
+    @Schema(description = "驾驶证号")
+    @ExcelProperty("驾驶证号")
+    private String drilicence;
+
+    @Schema(description = "驾驶证初领日期	YYYY-MM-DD")
+    @ExcelProperty("驾驶证初领日期	YYYY-MM-DD")
+    private String fstdrilicdate;
+
+    @Schema(description = "准驾车型	下列编码单选： A1,A2,A3,B1,B2,C1,C2,C3,C4,C5,D,E,F,M,N,P", requiredMode = Schema.RequiredMode.REQUIRED)
+    @ExcelProperty("准驾车型	下列编码单选： A1,A2,A3,B1,B2,C1,C2,C3,C4,C5,D,E,F,M,N,P")
+    private String dripermitted;
+
+    @Schema(description = "准教车型	下列编码单选： A1,A2,A3,B1,B2,C1,C2,C3,C4,C5,D,E,F,M,N,P", requiredMode = Schema.RequiredMode.REQUIRED)
+    @ExcelProperty("准教车型	下列编码单选： A1,A2,A3,B1,B2,C1,C2,C3,C4,C5,D,E,F,M,N,P")
+    private String teachpermitted;
+
+    @Schema(description = "供职状态	0:在职 1:离职", requiredMode = Schema.RequiredMode.REQUIRED, example = "1")
+    @ExcelProperty("供职状态	0:在职 1:离职")
+    private Integer employstatus;
+
+    @Schema(description = "入职日期	YYYY-MM-DD")
+    @ExcelProperty("入职日期	YYYY-MM-DD")
+    private String hiredate;
+
+    @Schema(description = "离职日期	YYYY-MM-DD")
+    @ExcelProperty("离职日期	YYYY-MM-DD")
+    private String  leavedate;
+
+    @Schema(description = "排序")
+    @ExcelProperty("排序")
+    private Integer sort;
+
+    @Schema(description = "备案状态：0-提交待备案，1申请备案中 2-已备案，3-修改未备案，4-打回待重新备案", requiredMode = Schema.RequiredMode.REQUIRED, example = "1")
+    @ExcelProperty("备案状态：0-提交待备案，1申请备案中 2-已备案，3-修改未备案，4-打回待重新备案")
+    private Integer syncStatus;
+
+    @Schema(description = "审核状态：0-等待审核，1-审核通过， 2-审核失败，3-修改待审核", requiredMode = Schema.RequiredMode.REQUIRED, example = "1")
+    @ExcelProperty("审核状态：0-等待审核，1-审核通过， 2-审核失败，3-修改待审核")
+    private Integer checkStatus;
+
+    @Schema(description = "信息来源 1:驾校,2:计时首次提交,3:计时", example = "1")
+    @ExcelProperty("信息来源 1:驾校,2:计时首次提交,3:计时")
+    private Integer sourceType;
+
+    @Schema(description = "删除时间")
+    @ExcelProperty("删除时间")
+    private LocalDateTime deletedAt;
+
+    @Schema(description = "创建时间")
+    @ExcelProperty("创建时间")
+    private LocalDateTime createTime;
+
+    @Schema(description = "创建人")
+    @ExcelProperty("创建人")
+    private String creator;
+
+    @Schema(description = "更新时间")
+    @ExcelProperty("更新时间")
+    private LocalDateTime updateTime;
+
+    @Schema(description = "更新人")
+    @ExcelProperty("更新人")
+    private String updater;
+
+    @Schema(description = "删除状态:delstatus  0-正常   1.删除", example = "1")
+    @ExcelProperty("删除状态:delstatus  0-正常   1.删除")
+    private Integer delstatus;
+
+    @Schema(description = "备案时间")
+    @ExcelProperty("备案时间")
+    private LocalDateTime syncTime;
+
+    @Schema(description = "审核时间")
+    @ExcelProperty("审核时间")
+    private LocalDateTime checkTime;
+
+    @Schema(description = "证件类型", requiredMode = Schema.RequiredMode.REQUIRED, example = "2")
+    @ExcelProperty("证件类型")
+    private String cardType;
+
+    @Schema(description = "证件号", requiredMode = Schema.RequiredMode.REQUIRED)
+    @ExcelProperty("证件号")
+    private String idcard;
+
+}

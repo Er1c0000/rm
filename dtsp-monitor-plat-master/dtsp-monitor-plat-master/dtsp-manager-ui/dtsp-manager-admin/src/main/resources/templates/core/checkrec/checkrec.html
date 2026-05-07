@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org" xmlns:shiro="http://www.pollix.at/thymeleaf/shiro">
+<head>
+    <th:block th:include="include :: header('业务申请流水列表')" />
+</head>
+<body class="gray-bg">
+     <div class="container-div">
+        <div class="row">
+            <div class="col-sm-12 search-collapse">
+                <form id="formId">
+                    <div class="select-list">
+                        <ul>
+                            <li style="width: 280px">
+                                <label>管辖机构：</label>
+                                <input id="treeId" name="jurid" type="hidden"/>
+                                <input class="form-control" type="text" onclick="selectJurisdictionTree()" id="treeName" readonly="true">
+                            </li>
+                            <li>
+                                <label>区\县：</label>
+                                <input id="district" name="district" type="hidden"/>
+                                <input class="form-control" type="text" onclick="selectDistrictTree()" id="districtname" readonly="true">
+                            </li>
+                            <li>
+                                <label>机构名称：</label>
+                                <input type="text" name="schoolname" placeholder="驾校机构全称"/>
+                            </li>
+                            <li>
+                                <label>证件号：</label>
+                                <input type="text" name="idcard"/>
+                            </li>
+                            <li>
+                                <label>姓名：</label>
+                                <input type="text" name="studentName"/>
+                            </li>
+                            <li>
+                                <label>申请时间：</label>
+                                <input style="width: 140px" type="text" class="time-input" data-type="date" data-format="yyyy-MM-dd" id="startApplyTime" placeholder="开始时间" name="startApplyTime"/>
+                                <span>-</span>
+                                <input style="width: 140px" type="text" class="time-input" data-type="date" data-format="yyyy-MM-dd" id="endApplyTime" placeholder="结束时间" name="endApplyTime"/>
+
+                            </li>
+                            <li>
+                                <label>审核时间：</label>
+                                <input style="width: 140px" type="text" class="time-input" data-type="date" data-format="yyyy-MM-dd" id="startCheckTime" placeholder="开始时间" name="startCheckTime"/>
+                                <span>-</span>
+                                <input style="width: 140px" type="text" class="time-input" data-type="date" data-format="yyyy-MM-dd" id="endCheckTime" placeholder="结束时间" name="endCheckTime"/>
+
+                            </li>
+                            <li>
+                                <label>业务类型：</label>
+                                <select name="transtype" th:with="type=${@dict.getType('dt_checkrec_transtype')}">
+                                    <option value="">-请选择-</option>
+                                    <option th:each="dict : ${type}" th:text="${dict.dictLabel}" th:value="${dict.dictValue}"></option>
+                                </select>
+                            </li>
+                            <li>
+                                <label>状态：</label>
+                                <select id="status" name="status" th:with="type=${@dict.getType('dt_checkrec_status')}">
+                                    <option value="">-请选择-</option>
+                                    <option th:each="dict : ${type}" th:text="${dict.dictLabel}" th:selected="${dict.dictValue == '1'}" th:value="${dict.dictValue}"></option>
+                                </select>
+                            </li>
+                            <li>
+                                <a class="btn btn-primary btn-rounded btn-sm" onclick="doSearch()"><i class="fa fa-search"></i>&nbsp;搜索</a>
+                                <a class="btn btn-warning btn-rounded btn-sm" onclick="doReset()"><i class="fa fa-refresh"></i>&nbsp;重置</a>
+                            </li>
+                        </ul>
+                    </div>
+                </form>
+            </div>
+
+            <div class="btn-group-sm" id="toolbar" role="group">
+                <!--<a class="btn btn-success" onclick="$.operate.add()" shiro:hasPermission="core:checkrec:add">
+                    <i class="fa fa-plus"></i> 添加
+                </a>
+                <a class="btn btn-primary single disabled" onclick="$.operate.edit()" shiro:hasPermission="core:checkrec:edit">
+                    <i class="fa fa-edit"></i> 修改
+                </a>
+                <a class="btn btn-danger multiple disabled" onclick="$.operate.removeAll()" shiro:hasPermission="core:checkrec:remove">
+                    <i class="fa fa-remove"></i> 删除
+                </a>-->
+                <a class="btn btn-warning" onclick="exportExcel()" shiro:hasPermission="core:checkrec:export">
+                    <i class="fa fa-download"></i> 导出
+                </a>
+            </div>
+            <div class="col-sm-12 select-table table-striped text-nowrap">
+                <table id="bootstrap-table"></table>
+            </div>
+        </div>
+    </div>
+    <th:block th:include="include :: footer" />
+    <script th:inline="javascript">
+        var editFlag = [[${@permission.hasPermi('core:checkrec:edit')}]];
+        var removeFlag = [[${@permission.hasPermi('core:checkrec:remove')}]];
+
+        var transtypeDatas = [[${@dict.getType('dt_checkrec_transtype')}]];
+        var statusDatas = [[${@dict.getType('dt_checkrec_status')}]];
+
+        var prefix = ctx + "core/checkrec";
+        var options = {
+            url: prefix + "/list",
+            createUrl: prefix + "/add",
+            updateUrl: prefix + "/edit/{id}",
+            removeUrl: prefix + "/remove",
+            exportUrl: prefix + "/export",
+            modalName: "业务申请流水",
+            columns: [{
+                checkbox: true
+            },
+                {
+                    field: 'applyId',
+                    title: '申请号',
+                    visible: false
+                },
+                {
+                    title: '序号',
+                    formatter: function (value, row, index) {
+                         return $.table.serialNumber(index);
+                    }
+                },
+                {
+                    field: 'jurname',
+                    title: '管辖机构'
+                },
+                {
+                    field: 'schoolname',
+                    title: '驾校机构全称'
+                },
+                {
+                    field: 'avatar',
+                    title: '头像',
+                    events: 'operateEvents',//定义点击之后放大图片的事件
+                    visible: true,
+                    formatter: function(value, row, index) {
+                        if(value == "" || value == null){
+                            return "-";
+                        }else{
+                            var s = '<a class="view"  href="javascript:void(0)">' +
+                                '<img style="width:21px;height:21px;"  src="' +value + '" />' +
+                                '</a>';
+                            return s;
+                        }
+                    }
+                },
+                {
+                    field: 'studentName',
+                    title: '姓名'
+                },
+                {
+                    field: 'traintype',
+                    title: '培训车型'
+                },
+                {
+                    field: 'idcard',
+                    title: '证件号'
+                },
+                {
+                    field: 'busiId',
+                    title: '业务单号',
+                    visible: false
+                },
+                {
+                    field: 'transtype',
+                    title: '业务类型',
+                    formatter: function(value, row, index) {
+                        return $.table.selectDictLabel(transtypeDatas, value);
+                    }
+                },
+                {
+                    field: 'applyDatetime',
+                    title: '申请时间'
+                },
+                {
+                    field: 'applyUserId',
+                    title: '申请人ID',
+                    visible: false
+                },
+                {
+                    field: 'applyUserName',
+                    title: '申请人名称'
+                },
+                {
+                    field: 'applyDesc',
+                    title: '申请原因描述',
+                    visible: true,
+                    formatter: function(value, row, index) {
+                        return $.table.tooltip(value,10);
+                    }
+                },
+                {
+                    field: 'picurl',
+                    title: '图片',
+                    events: 'operateEvents',//定义点击之后放大图片的事件
+                    visible: false,
+                    formatter: function(value, row, index) {
+                        if(value == "" || value == null){
+                            return "-";
+                        }else{
+                            var s = '<a class="view"  href="javascript:void(0)">' +
+                                '<img style="width:21px;height:21px;"  src="' +value + '" />' +
+                                '</a>';
+                            return s;
+                        }
+                    }
+                },
+                {
+                    field: 'pic2url',
+                    title: '图片2',
+                    events: 'operateEvents',//定义点击之后放大图片的事件
+                    visible: false,
+                    formatter: function(value, row, index) {
+                        if(value == "" || value == null){
+                            return "-";
+                        }else{
+                            var s = '<a class="view"  href="javascript:void(0)">' +
+                                '<img style="width:21px;height:21px;"  src="' +value + '" />' +
+                                '</a>';
+                            return s;
+                        }
+                    }
+                },
+                {
+                    field: 'status',
+                    title: '状态',
+                    formatter: function(value, row, index) {
+                        return $.table.selectDictLabel(statusDatas, value);
+                    }
+                },
+                {
+                    field: 'chkDatetime',
+                    title: '审核时间'
+                },
+                {
+                    field: 'chkUserId',
+                    title: '审核人ID',
+                    visible: false
+                },
+                {
+                    field: 'chkUserName',
+                    title: '审核人名称'
+                },
+                {
+                    field: 'chkDesc',
+                    title: '审核意见',
+                    visible: true,
+                    formatter: function(value, row, index) {
+                        return $.table.tooltip(value,10);
+                    }
+                },
+                {
+                    field: 'memo1',
+                    title: '备用1',
+                    visible: false
+                },
+                {
+                    field: 'memo2',
+                    title: '备用2',
+                    visible: false
+                },
+                {
+                    field: 'memo3',
+                    title: '备用3',
+                    visible: false
+                },
+                {
+                    field: 'remark',
+                    title: '备注'
+                },
+                {
+                    title: '操作',
+                    align: 'center',
+                    formatter: function(value, row, index) {
+                        var actions = [];
+                        if(row.status == '1'){
+                            actions.push('<a class="btn btn-success btn-xs ' + editFlag + '" href="javascript:void(0)" onclick="edit(\'' + row.applyId + '\')"><i class="fa fa-edit"></i>审核</a> ');
+                        }
+                        /*if(row.status == '1' || row.status == '3'){
+                            actions.push('<a class="btn btn-danger btn-xs ' + removeFlag + '" href="javascript:void(0)" onclick="$.operate.remove(\'' + row.applyId + '\')"><i class="fa fa-remove"></i>删除</a>');
+                        }*/
+                        return actions.join('');
+                    }
+                }]
+        };
+        $(function() {
+            $.table.init(options);
+        });
+
+        function doSearch() {
+            if($("#status").val() == ''){
+                $.modal.alertError("请选择状态");
+                return;
+            }
+            $.table.refreshOptions(options);
+        }
+        function doReset() {
+            var driveId = $("#driveId").select2();
+            driveId.val("").trigger("change");
+            driveId.change();
+
+            //var currentId = $('form').attr('id');
+            $('#formId')[0].reset();
+
+            $("#bootstrap-table").bootstrapTable('removeAll');
+        }
+        function exportExcel() {
+            if($("#status").val() == ''){
+                $.modal.alertError("请选择状态！");
+                return;
+            }
+            $.modal.confirm("确定导出数据吗？", function() {
+                $.operate.post(prefix + "/export", $('#formId').serialize(), function(result) {
+                    if (result.code == web_status.SUCCESS) {
+                        window.location.href = ctx + "common/download?fileName=" + encodeURI(result.msg) + "&delete=" + true;
+                    } else if (result.code == web_status.WARNING) {
+                        $.modal.alertWarning(result.msg)
+                    } else {
+                        $.modal.alertError(result.msg);
+                    }
+                    $.modal.closeLoading();
+                });
+            })
+        }
+
+        //点击之后放大图片
+        window.operateEvents = {
+            'click .view': function (e, value, row, index) {
+                var url = value;
+                layer.open({
+                    type: 1,
+                    title: false,
+                    closeBtn: 0,
+                    area: ['300px', '450px'],
+                    skin: 'layui-layer-nobg', //没有背景色
+                    shadeClose: true,
+                    content: '<img style="width: 100%;height: auto" src="'+url+'"/>'
+                });
+            },
+        };
+
+        /*管辖机构*/
+        function selectJurisdictionTree() {
+            var options = {
+                title: '管辖机构',
+                width: "380",
+                url: ctx + "core/jurisdiction/selectJurisdictionTree/" + $("#treeId").val(),
+                callBack: doSubmit
+            };
+            $.modal.openOptions(options);
+        }
+
+        function doSubmit(index, layero){
+            var body = $.modal.getChildFrame(index);
+            $("#treeId").val(body.find('#treeId').val());
+            $("#treeName").val(body.find('#treeName').val());
+            $.modal.close(index);
+        }
+
+        function edit(applyId) {
+            var url = prefix + '/edit/' + applyId;
+            $.modal.open("审核", url);
+        }
+    </script>
+</body>
+</html>

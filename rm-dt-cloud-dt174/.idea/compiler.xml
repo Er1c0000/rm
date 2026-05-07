@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <annotationProcessing>
+      <profile default="true" name="Default" enabled="true" />
+      <profile name="Annotation profile for rangming" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <processorPath useClasspath="false">
+          <entry name="$MAVEN_REPOSITORY$/org/springframework/boot/spring-boot-configuration-processor/2.7.18/spring-boot-configuration-processor-2.7.18.jar" />
+          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.36/lombok-1.18.36.jar" />
+          <entry name="$MAVEN_REPOSITORY$/org/mapstruct/mapstruct-processor/1.6.3/mapstruct-processor-1.6.3.jar" />
+          <entry name="$MAVEN_REPOSITORY$/org/mapstruct/mapstruct/1.6.3/mapstruct-1.6.3.jar" />
+        </processorPath>
+        <module name="rm-gs-infra-api" />
+        <module name="rm-gs-spring-boot-starter-mybatis" />
+        <module name="rm-gs-spring-boot-starter-env" />
+        <module name="rm-gs-spring-boot-starter-biz-data-permission" />
+        <module name="rm-gs-spring-boot-starter-websocket" />
+        <module name="rm-gs-spring-boot-starter-web" />
+        <module name="rm-gs-spring-boot-starter-test" />
+        <module name="rm-gs-spring-boot-starter-security" />
+        <module name="rm-gs-spring-boot-starter-mq" />
+        <module name="rm-gs-spring-boot-starter-job" />
+        <module name="rm-gs-spring-boot-starter-excel" />
+        <module name="rm-dt-cloud-dt174-api" />
+        <module name="rm-gs-common" />
+        <module name="rm-gs-spring-boot-starter-monitor" />
+        <module name="rm-gs-spring-boot-starter-redis" />
+        <module name="rm-gs-spring-boot-starter-biz-tenant" />
+        <module name="rm-gs-spring-boot-starter-biz-ip" />
+        <module name="rm-gs-spring-boot-starter-rpc" />
+        <module name="rm-gs-spring-boot-starter-protection" />
+        <module name="rm-dt-cloud-dt174-biz" />
+      </profile>
+    </annotationProcessing>
+  </component>
+</project>

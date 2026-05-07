@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <!--<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">-->
+    <title>驾培监管服务平台</title>
+    <link href="../static/css/bootstrap.min.css" th:href="@{/css/bootstrap.min.css}" rel="stylesheet"/>
+    <link href="../static/css/font-awesome.min.css" th:href="@{/css/font-awesome.min.css}" rel="stylesheet"/>
+    <link href="../static/css/style.min.css" th:href="@{/css/style.min.css}" rel="stylesheet"/>
+    <link href="../static/css/login2.css" th:href="@{/css/login2.css}" rel="stylesheet"/>
+    <link href="../static/ateam/css/ateam-ui.css" th:href="@{/ateam/css/ateam-ui.css?v=4.7.5}" rel="stylesheet"/>
+    <!-- 360浏览器急速模式 -->
+    <meta name="renderer" content="webkit">
+    <!-- 避免IE使用兼容模式 -->
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <link rel="shortcut icon" href="../static/favicon.ico" th:href="@{favicon.ico}"/>
+    <style type="text/css">
+        label.error { position:inherit;  }
+
+    </style>
+    <script>
+        if(window.top!==window.self){alert('未登录或登录超时。请重新登录');window.top.location=window.location};
+    </script>
+</head>
+<body >
+    <div class="signin">
+        <div class="main-login">
+
+            <div class="main-title">
+                <!--<img th:src="@{/img/title_name.png}">-->
+                <!--<div class="main-title-desc">  <img th:src="@{/img/main3/text.png}"></div>-->
+                <h1><strong style="font-size:40px;color: white;">长沙市机动车驾驶员培训监管服务平台</strong></h1>
+            </div>
+            <div class="login-form">
+                <div class="login-logo">
+                    <img th:src="@{/img/profile.jpg}">
+                    <div class="login-title">欢 迎 登 录</div>
+                </div>
+                <!-- 账号密码登录表单 -->
+                <form id="signupForm" autocomplete="off">
+                    <div class="form-item">
+                        <div class="form-title">账号</div>
+                        <input type="text"     name="username" class="form-control uname"  value=""   placeholder="用户名"/>
+                    </div>
+                    <div class="form-item">
+                        <div class="form-title">密码</div>
+                        <input type="password" name="password" class="form-control pword"  value=""   placeholder="密码"/>
+                    </div>
+                    <div class="checkcode" th:if="${captchaEnabled==true}">
+                        <div class="form-item">
+                            <div class="form-title">验证码</div>
+                            <input type="text" name="validateCode" class="form-control code" placeholder="验证码" maxlength="5" />
+                        </div>
+                        <img th:src="@{/captcha/captchaImage(type=${captchaType})}" class="imgcode" width="85%"/>
+					</div>
+                    <div class="login-foot">
+                        <div class="checkbox-custom" th:if="${isRemembered}" th:classappend="${captchaEnabled==false} ? 'm-t'">
+                            <input type="checkbox" id="rememberme" name="rememberme"> <label for="rememberme">记住我</label>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-success btn-block" id="btnSubmit" data-loading="正在验证登录，请稍候...">登录</button>
+                </form>
+
+                <!-- 短信验证登录表单 -->
+                <form id="smsLoginForm" autocomplete="off" style="display: none;">
+                    <div class="form-item">
+                        <div class="form-title">手机号</div>
+                        <input type="text" name="phone" class="form-control phone" value="" placeholder="手机号"/>
+                    </div>
+                    <div class="form-item">
+                        <div class="form-title">验证码</div>
+                        <input type="text" name="smsCode" class="form-control sms-code" placeholder="验证码" maxlength="6" />
+                        <button class="btn btn-default btn-sm send-sms-code" id="sendSmsCodeBtn" type="button">发送验证码</button>
+                    </div>
+                    <button class="btn btn-success btn-block" id="smsBtnSubmit" data-loading="正在验证登录，请稍候...">登录</button>
+                </form>
+                <br/>
+                <!-- 切换登录方式 -->
+                <div class="login-switch">
+                    <a href="javascript:void(0);" id="switchToPasswordLogin">账号密码登录</a>
+                    <a href="javascript:void(0);" id="switchToSmsLogin">短信验证码登录</a>
+                </div>
+            </div>
+        </div>
+<!--        <div class="signup-footer">-->
+<!--            <div class="pull-left">-->
+<!--                Copyright © 2022-2024 All Rights Reserved. <br>-->
+<!--            </div>-->
+<!--        </div>-->
+    </div>
+<script th:inline="javascript"> var ctx = [[@{/}]]; var captchaType = [[${captchaType}]]; </script>
+<!--[if lte IE 8]><script>window.location.href=ctx+'html/ie.html';</script><![endif]-->
+<!-- 全局js -->
+<script src="../static/js/jquery.min.js" th:src="@{/js/jquery.min.js}"></script>
+<script src="../static/ajax/libs/validate/jquery.validate.min.js" th:src="@{/ajax/libs/validate/jquery.validate.min.js}"></script>
+<script src="../static/ajax/libs/layer/layer.min.js" th:src="@{/ajax/libs/layer/layer.min.js}"></script>
+<script src="../static/ajax/libs/blockUI/jquery.blockUI.js" th:src="@{/ajax/libs/blockUI/jquery.blockUI.js}"></script>
+<script src="../static/ateam/js/ateam-ui.js" th:src="@{/ateam/js/ateam-ui.js?v=4.7.5}"></script>
+<script src="../static/ateam/login.js" th:src="@{/ateam/login.js}"></script>
+<script src="../static/ajax/libs/crypto-js/crypto-js.js" th:src="@{/ajax/libs/crypto-js/crypto-js.js}"></script>
+<script>
+    $(document).ready(function() {
+        // 切换到账号密码登录
+        $('#switchToPasswordLogin').click(function() {
+            $('#signupForm').show();
+            $('#smsLoginForm').hide();
+        });
+
+        // 切换到短信验证码登录
+        $('#switchToSmsLogin').click(function() {
+            $('#signupForm').hide();
+            $('#smsLoginForm').show();
+        });
+
+        // 发送短信验证码
+        $('#sendSmsCodeBtn').click(function() {
+            var phone = $('#smsLoginForm input[name="phone"]').val();
+            if (!phone) {
+                layer.msg('请输入手机号');
+                return;
+            }
+
+            // 禁用按钮并开始倒计时
+            var countdown = 300; // 5分钟
+            var button = $(this);
+            button.prop('disabled', true);
+            button.text(countdown + '秒后重发');
+
+            // 保存当前时间戳和倒计时时间到 localStorage
+            var currentTime = new Date().getTime();
+            localStorage.setItem('smsCodeSentTime', currentTime);
+            localStorage.setItem('smsCodeCountdown', countdown);
+
+            var interval = setInterval(function() {
+                countdown--;
+                if (countdown <= 0) {
+                    clearInterval(interval);
+                    button.prop('disabled', false);
+                    button.text('发送验证码');
+                    // 清除 localStorage 中的计时器状态
+                    localStorage.removeItem('smsCodeSentTime');
+                    localStorage.removeItem('smsCodeCountdown');
+                } else {
+                    button.text(countdown + '秒后重发');
+                    // 更新 localStorage 中的倒计时时间
+                    localStorage.setItem('smsCodeCountdown', countdown);
+                }
+            }, 1000);
+
+
+            // 假设发送验证码的API地址为 /api/sendSmsCode
+            $.ajax({
+                url: ctx + 'sms/sendSmsCode',
+                type: 'POST',
+                data: { phone: phone },
+                success: function(response) {
+                    if (response.code == 0) {
+                        layer.msg('验证码已发送');
+                    } else {
+                        layer.msg('发送验证码失败: ' + response.msg);
+                    }
+                },
+                error: function() {
+                    layer.msg('发送验证码失败，请稍后再试');
+                }
+            });
+        });
+
+        // 提交短信验证码登录表单
+        $('#smsBtnSubmit').click(function(event) {
+            event.preventDefault(); // 阻止默认提交行为
+            var phone = $('#smsLoginForm input[name="phone"]').val();
+            var smsCode = $('#smsLoginForm input[name="smsCode"]').val();
+
+            if (!phone || !smsCode) {
+                layer.msg('请输入手机号和验证码');
+                return;
+            }
+            $.ajax({
+                type: "post",
+                url: ctx + "sms/smsLogin",
+                data: { phone: phone, smsCode: smsCode },
+                success: function(r) {
+                console.log(r);
+                    if (r.code == web_status.SUCCESS) {
+                        location.href = ctx + 'index';
+                    } else {
+                        $('.imgcode').click();
+                        $(".code").val("");
+                        $.modal.msg(r.msg);
+                    }
+                    $.modal.closeLoading();
+                }
+            });
+
+        });
+
+         // 初始化验证码发送按钮状态
+        function initSendSmsCodeButton() {
+            var sentTime = localStorage.getItem('smsCodeSentTime');
+            var countdown = localStorage.getItem('smsCodeCountdown');
+
+            if (sentTime && countdown) {
+                var currentTime = new Date().getTime();
+                var elapsedTime = Math.floor((currentTime - sentTime) / 1000);
+                var remainingTime = countdown - elapsedTime;
+
+                if (remainingTime > 0) {
+                    var button = $('#sendSmsCodeBtn');
+                    button.prop('disabled', true);
+                    button.text(remainingTime + '秒后重发');
+
+                    var interval = setInterval(function() {
+                        remainingTime--;
+                        if (remainingTime <= 0) {
+                            clearInterval(interval);
+                            button.prop('disabled', false);
+                            button.text('发送验证码');
+                            // 清除 localStorage 中的计时器状态
+                            localStorage.removeItem('smsCodeSentTime');
+                            localStorage.removeItem('smsCodeCountdown');
+                        } else {
+                            button.text(remainingTime + '秒后重发');
+                            // 更新 localStorage 中的倒计时时间
+                            localStorage.setItem('smsCodeCountdown', remainingTime);
+                        }
+                    }, 1000);
+                } else {
+                    // 清除 localStorage 中的计时器状态
+                    localStorage.removeItem('smsCodeSentTime');
+                    localStorage.removeItem('smsCodeCountdown');
+                }
+            }
+        }
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="top.rangming.dt.module.system.dal.mysql.permission.MenuVersionMapper">
+
+
+    <select id="selectListByTenantId"
+            resultType="top.rangming.dt.module.system.controller.admin.permission.vo.menu.MenuVersionSimpleRespVO">
+        select id, version_name, create_time from system_menu_version where menu_scheme_id = #{tenantId} ORDER BY create_time DESC;
+    </select>
+</mapper>

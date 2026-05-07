@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dtsp.monitor.data.system.pub.mapper.DtVideoRecordMapper">
+
+    <resultMap type="DtVideoRecord" id="DtVideoRecordResult">
+        <result property="id"    column="id"    />
+        <result property="inscode"    column="inscode"    />
+        <result property="stunum"    column="stunum"    />
+        <result property="coachnum"    column="coachnum"    />
+        <result property="subjcode"    column="subjcode"    />
+        <result property="platnum"    column="platnum"    />
+        <result property="recnum"    column="recnum"    />
+        <result property="starttime"    column="starttime"    />
+        <result property="endtime"    column="endtime"    />
+        <result property="event"    column="event"    />
+        <result property="fileid"    column="fileid"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="updateBy"    column="update_by"    />
+    </resultMap>
+
+    <sql id="selectDtVideoRecordVo">
+        select id, inscode, stunum, coachnum, subjcode, platnum, recnum, starttime, endtime, event, fileid, create_time, create_by, update_time, update_by from dt_video_record
+    </sql>
+
+    <select id="selectDtVideoRecordList" parameterType="DtVideoRecord" resultMap="DtVideoRecordResult">
+        <include refid="selectDtVideoRecordVo"/>
+        <where>
+            <if test="inscode != null  and inscode != ''"> and inscode = #{inscode}</if>
+            <if test="stunum != null  and stunum != ''"> and stunum = #{stunum}</if>
+            <if test="coachnum != null  and coachnum != ''"> and coachnum = #{coachnum}</if>
+            <if test="subjcode != null  and subjcode != ''"> and subjcode = #{subjcode}</if>
+            <if test="platnum != null  and platnum != ''"> and platnum = #{platnum}</if>
+            <if test="recnum != null  and recnum != ''"> and recnum = #{recnum}</if>
+            <if test="starttime != null  and starttime != ''"> and starttime = #{starttime}</if>
+            <if test="endtime != null  and endtime != ''"> and endtime = #{endtime}</if>
+            <if test="event != null "> and event = #{event}</if>
+            <if test="fileid != null  and fileid != ''"> and fileid = #{fileid}</if>
+        </where>
+    </select>
+
+    <select id="selectDtVideoRecordById" parameterType="Long" resultMap="DtVideoRecordResult">
+    </select>
+
+    <insert id="insertDtVideoRecord" parameterType="DtVideoRecord">
+        insert into dt_video_record
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="inscode != null and inscode != ''">inscode,</if>
+            <if test="stunum != null and stunum != ''">stunum,</if>
+            <if test="coachnum != null">coachnum,</if>
+            <if test="subjcode != null and subjcode != ''">subjcode,</if>
+            <if test="platnum != null and platnum != ''">platnum,</if>
+            <if test="recnum != null and recnum != ''">recnum,</if>
+            <if test="starttime != null and starttime != ''">starttime,</if>
+            <if test="endtime != null and endtime != ''">endtime,</if>
+            <if test="event != null">event,</if>
+            <if test="fileid != null and fileid != ''">fileid,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="updateBy != null">update_by,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="inscode != null and inscode != ''">#{inscode},</if>
+            <if test="stunum != null and stunum != ''">#{stunum},</if>
+            <if test="coachnum != null">#{coachnum},</if>
+            <if test="subjcode != null and subjcode != ''">#{subjcode},</if>
+            <if test="platnum != null and platnum != ''">#{platnum},</if>
+            <if test="recnum != null and recnum != ''">#{recnum},</if>
+            <if test="starttime != null and starttime != ''">#{starttime},</if>
+            <if test="endtime != null and endtime != ''">#{endtime},</if>
+            <if test="event != null">#{event},</if>
+            <if test="fileid != null and fileid != ''">#{fileid},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+        </trim>
+    </insert>
+
+    <update id="updateDtVideoRecord" parameterType="DtVideoRecord">
+        update dt_video_record
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="inscode != null and inscode != ''">inscode = #{inscode},</if>
+            <if test="stunum != null and stunum != ''">stunum = #{stunum},</if>
+            <if test="coachnum != null">coachnum = #{coachnum},</if>
+            <if test="subjcode != null and subjcode != ''">subjcode = #{subjcode},</if>
+            <if test="platnum != null and platnum != ''">platnum = #{platnum},</if>
+            <if test="recnum != null and recnum != ''">recnum = #{recnum},</if>
+            <if test="starttime != null and starttime != ''">starttime = #{starttime},</if>
+            <if test="endtime != null and endtime != ''">endtime = #{endtime},</if>
+            <if test="event != null">event = #{event},</if>
+            <if test="fileid != null and fileid != ''">fileid = #{fileid},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteDtVideoRecordById" parameterType="Long">
+        delete from dt_video_record where id = #{id}
+    </delete>
+
+    <delete id="deleteDtVideoRecordByIds" parameterType="String">
+        delete from dt_video_record where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dtsp.monitor.data.system.pub.mapper.DtDeviceMapper">
+    
+    <resultMap type="DtDevice" id="DtDeviceResult">
+        <result property="id"    column="id"    />
+        <result property="devnum"    column="devnum"    />
+        <result property="inscode"    column="inscode"    />
+        <result property="schoolName"    column="school_name"    />
+        <result property="termtype"    column="termtype"    />
+        <result property="vender"    column="vender"    />
+        <result property="model"    column="model"    />
+        <result property="imei"    column="imei"    />
+        <result property="sn"    column="sn"    />
+        <result property="cert"    column="cert"    />
+        <result property="passwd"    column="passwd"    />
+        <result property="bindCarnum"    column="bind_carnum"    />
+        <result property="bindSim"    column="bind_sim"    />
+        <result property="bindStatus"    column="bind_status"    />
+        <result property="syncStatus"    column="sync_status"    />
+        <result property="checkStatus"    column="check_status"    />
+        <result property="sourceType"    column="source_type"    />
+        <result property="registerTime"    column="register_time"    />
+        <result property="status"    column="status"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="deletedAt"    column="deleted_at"    />
+        <result property="blackStatus"    column="black_status"    />
+        <result property="delstatus"    column="delstatus"    />
+        <result property="syncTime"    column="sync_time"    />
+        <result property="checkTime"    column="check_time"    />
+    </resultMap>
+
+    <sql id="selectDtDeviceVo">
+        select a.id, a.devnum, a.inscode, a.school_name, a.termtype, a.vender, a.model, a.imei,
+               a.sn, a.cert, a.passwd, a.bind_carnum, a.bind_sim, a.bind_status, a.sync_status,
+               a.check_status, a.source_type, a.register_time, a.status, a.create_time,
+               a.create_by, a.update_time, a.update_by, a.deleted_at, a.black_status,a.delstatus,a.sync_time,a.check_time,
+               b.jurid,
+               c.jurname,
+               d.franum,
+               d.licnum
+        from dt_device a
+        left join dt_school b on a.inscode = b.inscode
+        left join dt_jurisdiction c on b.jurid = c.jurid
+        left join dt_car d on a.bind_carnum = d.carnum
+    </sql>
+
+    <select id="selectDtDeviceList" parameterType="DtDevice" resultMap="DtDeviceResult">
+        <include refid="selectDtDeviceVo"/>
+        <where>
+            and a.delstatus = '0'
+            <if test="devnum != null  and devnum != ''"> and a.devnum = #{devnum}</if>
+            <if test="inscode != null  and inscode != ''"> and a.inscode = #{inscode}</if>
+            <if test="schoolName != null  and schoolName != ''"> and a.school_name like concat(concat('%', #{schoolName}), '%')</if>
+            <if test="termtype != null "> and a.termtype = #{termtype}</if>
+            <if test="vender != null  and vender != ''"> and a.vender = #{vender}</if>
+            <if test="model != null  and model != ''"> and a.model = #{model}</if>
+            <if test="imei != null  and imei != ''"> and a.imei = #{imei}</if>
+            <if test="sn != null  and sn != ''"> and a.sn = #{sn}</if>
+            <if test="cert != null  and cert != ''"> and a.cert = #{cert}</if>
+            <if test="passwd != null  and passwd != ''"> and a.passwd = #{passwd}</if>
+            <if test="bindCarnum != null  and bindCarnum != ''"> and a.bind_carnum = #{bindCarnum}</if>
+            <if test="bindSim != null  and bindSim != ''"> and a.bind_sim = #{bindSim}</if>
+            <if test="bindStatus != null "> and a.bind_status = #{bindStatus}</if>
+            <if test="syncStatus != null "> and a.sync_status = #{syncStatus}</if>
+            <if test="checkStatus != null "> and a.check_status = #{checkStatus}</if>
+            <if test="sourceType != null "> and a.source_type = #{sourceType}</if>
+            <if test="registerTime != null "> and a.register_time = #{registerTime}</if>
+            <if test="status != null "> and a.status = #{status}</if>
+            <if test="deletedAt != null "> and a.deleted_at = #{deletedAt}</if>
+            <if test="blackStatus != null "> and a.black_status = #{blackStatus}</if>
+            <if test="delstatus != null "> and a.delstatus = #{delstatus}</if>
+            <if test="ids != null and ids.length > 0 "> and a.id in
+                <foreach item="id" collection="ids" open="(" separator="," close=")">
+                    #{id}
+                </foreach>
+            </if>
+            <if test="jurids != null and jurids.size() > 0 "> and b.jurid in
+                <foreach item="jurid" collection="jurids" open="(" separator="," close=")">
+                    #{jurid}
+                </foreach>
+            </if>
+            <if test="schoolids != null and schoolids.size() > 0 ">and b.id in
+                <foreach item="schoolid" collection="schoolids" open="(" separator="," close=")">
+                    #{schoolid}
+                </foreach>
+            </if>
+            <if test="district != null  and district != ''"> and b.district = #{district}</if>
+        </where>
+    </select>
+    
+    <select id="selectDtDeviceById" parameterType="Long" resultMap="DtDeviceResult">
+        <include refid="selectDtDeviceVo"/>
+        where a.id = #{id}
+    </select>
+        
+    <insert id="insertDtDevice" parameterType="DtDevice">
+        insert into dt_device
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="devnum != null">devnum,</if>
+            <if test="inscode != null">inscode,</if>
+            <if test="schoolName != null">school_name,</if>
+            <if test="termtype != null">termtype,</if>
+            <if test="vender != null">vender,</if>
+            <if test="model != null">model,</if>
+            <if test="imei != null and imei != ''">imei,</if>
+            <if test="sn != null">sn,</if>
+            <if test="cert != null">cert,</if>
+            <if test="passwd != null">passwd,</if>
+            <if test="bindCarnum != null">bind_carnum,</if>
+            <if test="bindSim != null">bind_sim,</if>
+            <if test="bindStatus != null">bind_status,</if>
+            <if test="syncStatus != null">sync_status,</if>
+            <if test="checkStatus != null">check_status,</if>
+            <if test="sourceType != null">source_type,</if>
+            <if test="registerTime != null">register_time,</if>
+            <if test="status != null">status,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="deletedAt != null">deleted_at,</if>
+            <if test="blackStatus != null">black_status,</if>
+            <if test="delstatus != null">delstatus,</if>
+            <if test="syncTime != null">sync_time,</if>
+            <if test="checkTime != null">check_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="devnum != null">#{devnum},</if>
+            <if test="inscode != null">#{inscode},</if>
+            <if test="schoolName != null">#{schoolName},</if>
+            <if test="termtype != null">#{termtype},</if>
+            <if test="vender != null">#{vender},</if>
+            <if test="model != null">#{model},</if>
+            <if test="imei != null and imei != ''">#{imei},</if>
+            <if test="sn != null">#{sn},</if>
+            <if test="cert != null">#{cert},</if>
+            <if test="passwd != null">#{passwd},</if>
+            <if test="bindCarnum != null">#{bindCarnum},</if>
+            <if test="bindSim != null">#{bindSim},</if>
+            <if test="bindStatus != null">#{bindStatus},</if>
+            <if test="syncStatus != null">#{syncStatus},</if>
+            <if test="checkStatus != null">#{checkStatus},</if>
+            <if test="sourceType != null">#{sourceType},</if>
+            <if test="registerTime != null">#{registerTime},</if>
+            <if test="status != null">#{status},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="deletedAt != null">#{deletedAt},</if>
+            <if test="blackStatus != null">#{blackStatus},</if>
+            <if test="delstatus != null">#{delstatus},</if>
+            <if test="syncTime != null">#{syncTime},</if>
+            <if test="checkTime != null">#{checkTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateDtDevice" parameterType="DtDevice">
+        update dt_device
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="devnum != null">devnum = #{devnum},</if>
+            <if test="inscode != null">inscode = #{inscode},</if>
+            <if test="schoolName != null">school_name = #{schoolName},</if>
+            <if test="termtype != null">termtype = #{termtype},</if>
+            <if test="vender != null">vender = #{vender},</if>
+            <if test="model != null">model = #{model},</if>
+            <if test="imei != null and imei != ''">imei = #{imei},</if>
+            <if test="sn != null">sn = #{sn},</if>
+            <if test="cert != null">cert = #{cert},</if>
+            <if test="passwd != null">passwd = #{passwd},</if>
+            <if test="bindCarnum != null">bind_carnum = #{bindCarnum},</if>
+            <if test="bindSim != null">bind_sim = #{bindSim},</if>
+            <if test="bindStatus != null">bind_status = #{bindStatus},</if>
+            <if test="syncStatus != null">sync_status = #{syncStatus},</if>
+            <if test="checkStatus != null">check_status = #{checkStatus},</if>
+            <if test="sourceType != null">source_type = #{sourceType},</if>
+            <if test="registerTime != null">register_time = #{registerTime},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="deletedAt != null">deleted_at = #{deletedAt},</if>
+            <if test="blackStatus != null">black_status = #{blackStatus},</if>
+            <if test="delstatus != null">delstatus = #{delstatus},</if>
+            <if test="syncTime != null">sync_time = #{syncTime},</if>
+            <if test="checkTime != null">check_time = #{checkTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <update id="changeBindStatus" parameterType="DtDevice">
+        UPDATE dt_device
+        SET bind_status = 2
+        WHERE id = #{id}
+    </update>
+    <update id="changeSyncStatuss" parameterType="DtDevice">
+        UPDATE dt_device
+        SET sync_status = 2,sync_time = now()
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteDtDeviceById" parameterType="Long">
+        update dt_device set delstatus = '1' where id = #{id}
+    </delete>
+
+    <delete id="deleteDtDeviceByIds" parameterType="String">
+        update dt_device set delstatus = '1' where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <select id="queryByImei" resultMap="DtDeviceResult" parameterType="java.lang.String">
+        <include refid="selectDtDeviceVo"/>
+        where imei = #{imei,jdbcType=VARCHAR}
+    </select>
+
+    <select id="queryByDevnum" resultMap="DtDeviceResult" parameterType="java.lang.String">
+        <include refid="selectDtDeviceVo"/>
+        where devnum = #{devnum,jdbcType=VARCHAR}
+    </select>
+
+    <select id="queryByDevnumCarnum" resultMap="DtDeviceResult" parameterType="java.lang.String">
+        <include refid="selectDtDeviceVo"/>
+        where devnum = #{devnum,jdbcType=VARCHAR} and bind_carnum = #{carnum,jdbcType=VARCHAR}
+    </select>
+</mapper>

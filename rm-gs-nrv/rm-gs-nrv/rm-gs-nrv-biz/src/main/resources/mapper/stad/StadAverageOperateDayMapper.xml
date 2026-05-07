@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="top.rangming.nrv.module.nrv.admin.dal.mysql.stad.StadAverageOperateDayMapper">
+
+    <select id="getOperateDistribution" resultType="top.rangming.nrv.module.nrv.admin.dal.dataobject.stad.StadAverageOperateDayDO">
+        SELECT
+        show_date,
+        SUM(money0_100) AS money0_100,
+        SUM(money100_200) AS money100_200,
+        SUM(money200_300) AS money200_300,
+        SUM(money300_400) AS money300_400,
+        SUM(money400_500) AS money400_500,
+        SUM(money500) AS money500,
+        SUM(order0_5) AS order0_5,
+        SUM(order5_10) AS order5_10,
+        SUM(order10_15) AS order10_15,
+        SUM(order15_20) AS order15_20,
+        SUM(order20) AS order20,
+        SUM(mile0_50) AS mile0_50,
+        SUM(mile50_100) AS mile50_100,
+        SUM(mile100_150) AS mile100_150,
+        SUM(mile150_200) AS mile150_200,
+        SUM(mile200) AS mile200
+        FROM t_stad_average_operate_day
+        <where>
+            <if test="address != null and address != ''">
+                AND address = #{address}
+            </if>
+            <if test="companyId != null and companyId != ''">
+                AND company_id = #{companyId}
+            </if>
+            <if test="type != null">
+                AND type = #{type}
+            </if>
+            <!-- 添加日期范围筛选条件 -->
+            AND show_date BETWEEN DATE_SUB(CURDATE(), INTERVAL 29 DAY) AND CURDATE()
+        </where>
+        GROUP BY show_date
+        ORDER BY show_date
+    </select>
+
+
+    <select id="getOperateDistributionByMonth" resultType="top.rangming.nrv.module.nrv.admin.dal.dataobject.stad.StadMonthlyOperateDO">
+        SELECT
+        DATE_FORMAT(show_date, '%Y-%m') AS show_month,
+        ROUND(AVG(money0_100)) AS money0_100,
+        ROUND(AVG(money100_200)) AS money100_200,
+        ROUND(AVG(money200_300)) AS money200_300,
+        ROUND(AVG(money300_400)) AS money300_400,
+        ROUND(AVG(money400_500)) AS money400_500,
+        ROUND(AVG(money500)) AS money500,
+        ROUND(AVG(order0_5)) AS order0_5,
+        ROUND(AVG(order5_10)) AS order5_10,
+        ROUND(AVG(order10_15)) AS order10_15,
+        ROUND(AVG(order15_20)) AS order15_20,
+        ROUND(AVG(order20)) AS order20,
+        ROUND(AVG(mile0_50)) AS mile0_50,
+        ROUND(AVG(mile50_100)) AS mile50_100,
+        ROUND(AVG(mile100_150)) AS mile100_150,
+        ROUND(AVG(mile150_200)) AS mile150_200,
+        ROUND(AVG(mile200)) AS mile200,
+        COUNT(show_date) AS day_count
+        FROM (
+        SELECT
+        show_date,
+        SUM(money0_100)  AS money0_100,
+        SUM(money100_200)  AS money100_200,
+        SUM(money200_300)  AS money200_300,
+        SUM(money300_400)  AS money300_400,
+        SUM(money400_500)  AS money400_500,
+        SUM(money500)  AS money500,
+        SUM(order0_5)  AS order0_5,
+        SUM(order5_10)  AS order5_10,
+        SUM(order10_15)  AS order10_15,
+        SUM(order15_20)  AS order15_20,
+        SUM(order20)  AS order20,
+        SUM(mile0_50)  AS mile0_50,
+        SUM(mile50_100)  AS mile50_100,
+        SUM(mile100_150)  AS mile100_150,
+        SUM(mile150_200)  AS mile150_200,
+        SUM(mile200)  AS mile200
+        FROM t_stad_average_operate_day
+        <where>
+            <if test="address != null and address != ''">
+                AND address = #{address}
+            </if>
+            <if test="companyId != null and companyId != ''">
+                AND company_id = #{companyId}
+            </if>
+            <if test="type != null">
+                AND type = #{type}
+            </if>
+            AND show_date BETWEEN DATE_SUB(CURDATE(), INTERVAL 365 DAY) AND CURDATE()
+        </where>
+        GROUP BY show_date
+        ) AS daily_summary
+        GROUP BY show_month
+        ORDER BY show_month DESC
+    </select>
+
+</mapper>

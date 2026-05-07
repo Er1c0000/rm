@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="top.rangming.dt.module.dt.dal.mysql.school.SchoolMapper">
+
+    <!--
+        一般情况下，尽可能使用 Mapper 进行 CRUD 增删改查即可。
+        无法满足的场景，例如说多表关联查询，才使用 XML 编写 SQL。
+        代码生成器暂时只生成 Mapper XML 文件本身，更多推荐 MybatisX 快速开发插件来生成查询。
+        文档可见：https://www.iocoder.cn/MyBatis/x-plugins/
+     -->
+    <!-- 1. 根据信用代码统计记录数 -->
+    <select id="countByCreditCode" resultType="java.lang.Integer">
+        SELECT COUNT(*)
+        FROM dt_school
+        WHERE creditcode = #{creditcode}
+          AND deleted = 0  -- 假设存在逻辑删除字段，0表示未删除
+    </select>
+
+    <!-- 插入新学校信息 -->
+    <insert id="insertSchool" parameterType="top.rangming.dt.module.dt.controller.admin.school.vo.SchoolSaveReqVO">
+        INSERT INTO dt_school (
+            -- 基础信息字段（VO中存在）
+            inscode,
+            area_id,
+            schoolname,
+            shortname,
+            introduce,
+            -- 资质信息字段（VO中存在）
+            licnum,
+            licetime,
+            business,
+            creditcode,
+            -- 地址与联系方式（VO中存在）
+            album,
+            address,
+            location,
+            legal,
+            contact,
+            phone,
+            -- 经营信息（VO中存在）
+            busiscope,
+            busistatus,
+            schoollevel,
+            -- 人员与车辆数量（VO中存在）
+            coachnumber,
+            grasupvnum,
+            safmngnum,
+            tracarnum,
+            -- 场地信息（VO中存在）
+            classroom,
+            thclassroom,
+            praticefield,
+            -- 信誉与投诉信息（VO中存在）
+            reputation_level,
+            reputation_status,
+            photos,
+            complaint_num,
+            complaint_at,
+            -- 系统状态字段（VO中存在）
+            sort,
+            sync_status,
+            check_status,
+            black_status,
+            jurid,
+            drivecode,
+            sync_time,
+            check_time,
+            delete_time,
+            -- 法人与银行信息（VO中存在）
+            legal_person_name,
+            legal_person_id,
+            legal_person_phone,
+            bank_name,
+            bank_province,
+            bank_city,
+            bank_branch,
+            company_account_name,
+            company_account_number,
+            timing_institution,
+            -- 位置信息（VO中存在）
+            longitude,
+            latitude,
+            -- 表中需要但VO中不存在的字段（使用表默认值或固定值）
+            create_time,
+            update_time,
+            deleted,
+            tenant_id
+        ) VALUES (
+                     -- 基础信息（对应VO字段）
+                     #{inscode},
+                     #{areaId},
+                     #{schoolname},
+                     #{shortname},
+                     #{introduce},
+                     -- 资质信息（对应VO字段）
+                     #{licnum},
+                     #{licetime},
+                     #{business},
+                     #{creditcode},
+                     -- 地址与联系方式（对应VO字段）
+                     #{album},
+                     #{address},
+                     #{location},
+                     #{legal},
+                     #{contact},
+                     #{phone},
+                     -- 经营信息（对应VO字段）
+                     #{busiscope},
+                     #{busistatus},
+                     #{schoollevel},
+                     -- 人员与车辆数量（对应VO字段）
+                     #{coachnumber},
+                     #{grasupvnum},
+                     #{safmngnum},
+                     #{tracarnum},
+                     -- 场地信息（对应VO字段）
+                     #{classroom},
+                     #{thclassroom},
+                     #{praticefield},
+                     -- 信誉与投诉信息（对应VO字段）
+                     #{reputationLevel},
+                     #{reputationStatus},
+                     #{photos},
+                     #{complaintNum},
+                     #{complaintAt},
+                     -- 系统状态字段（对应VO字段）
+                     #{sort},
+                     #{syncStatus},
+                     #{checkStatus},
+                     #{blackStatus},
+                     #{jurid},
+                     #{drivecode},
+                     #{syncTime},
+                     #{checkTime},
+                     #{deleteTime},
+                     -- 法人与银行信息（对应VO字段）
+                     #{legalPersonName},
+                     #{legalPersonId},
+                     #{legalPersonPhone},
+                     #{bankName},
+                     #{bankProvince},
+                     #{bankCity},
+                     #{bankBranch},
+                     #{companyAccountName},
+                     #{companyAccountNumber},
+                     #{timingInstitution},
+                     -- 位置信息（对应VO字段）
+                     #{longitude},
+                     #{latitude},
+                     -- 表中特有字段（使用默认值或系统值）
+                     NOW(),  -- create_time：使用当前时间
+                     NOW(),  -- update_time：使用当前时间
+                     0,      -- deleted：使用表默认值（未删除）
+                     0       -- tenant_id：使用表默认值（默认租户）
+                 )
+    </insert>
+
+
+</mapper>

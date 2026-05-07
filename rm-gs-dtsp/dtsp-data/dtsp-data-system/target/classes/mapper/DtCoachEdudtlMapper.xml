@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dtsp.monitor.data.system.pub.mapper.DtCoachEdudtlMapper">
+    
+    <resultMap type="DtCoachEdudtl" id="DtCoachEdudtlResult">
+        <result property="eduid"    column="eduid"    />
+        <result property="code"    column="code"    />
+        <result property="videoName"    column="video_name"    />
+        <result property="videoLong"    column="video_long"    />
+        <result property="studyDuration"    column="study_duration"    />
+        <result property="startTime"    column="start_time"    />
+        <result property="endTime"    column="end_time"    />
+    </resultMap>
+
+    <sql id="selectDtCoachEdudtlVo">
+        select eduid, code, video_name, video_long, study_duration, start_time, end_time from dt_coach_edudtl
+    </sql>
+
+    <select id="selectDtCoachEdudtlList" parameterType="DtCoachEdudtl" resultMap="DtCoachEdudtlResult">
+        <include refid="selectDtCoachEdudtlVo"/>
+        <where>
+            <if test="videoName != null  and videoName != ''"> and video_name like concat(concat('%', #{videoName}), '%')</if>
+            <if test="eduid != null "> and eduid = #{eduid}</if>
+            <if test="videoLong != null "> and video_long = #{videoLong}</if>
+            <if test="studyDuration != null "> and study_duration = #{studyDuration}</if>
+            <if test="startTime != null "> and start_time = #{startTime}</if>
+            <if test="endTime != null "> and end_time = #{endTime}</if>
+            <if test="eduids != null and eduids.size() > 0 "> and eduid in
+                <foreach item="eduid" collection="eduids" open="(" separator="," close=")">
+                    #{eduid}
+                </foreach>
+            </if>
+        </where>
+    </select>
+    
+    <select id="selectDtCoachEdudtlByEduid" parameterType="Long" resultMap="DtCoachEdudtlResult">
+        <include refid="selectDtCoachEdudtlVo"/>
+        where eduid = #{eduid}
+    </select>
+        
+    <insert id="insertDtCoachEdudtl" parameterType="DtCoachEdudtl">
+        insert into dt_coach_edudtl
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="eduid != null">eduid,</if>
+            <if test="code != null">code,</if>
+            <if test="videoName != null">video_name,</if>
+            <if test="videoLong != null">video_long,</if>
+            <if test="studyDuration != null">study_duration,</if>
+            <if test="startTime != null">start_time,</if>
+            <if test="endTime != null">end_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="eduid != null">#{eduid},</if>
+            <if test="code != null">#{code},</if>
+            <if test="videoName != null">#{videoName},</if>
+            <if test="videoLong != null">#{videoLong},</if>
+            <if test="studyDuration != null">#{studyDuration},</if>
+            <if test="startTime != null">#{startTime},</if>
+            <if test="endTime != null">#{endTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateDtCoachEdudtl" parameterType="DtCoachEdudtl">
+        update dt_coach_edudtl
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="code != null">code = #{code},</if>
+            <if test="videoName != null">video_name = #{videoName},</if>
+            <if test="videoLong != null">video_long = #{videoLong},</if>
+            <if test="studyDuration != null">study_duration = #{studyDuration},</if>
+            <if test="startTime != null">start_time = #{startTime},</if>
+            <if test="endTime != null">end_time = #{endTime},</if>
+        </trim>
+        where eduid = #{eduid}
+    </update>
+
+    <delete id="deleteDtCoachEdudtlByEduid" parameterType="Long">
+        delete from dt_coach_edudtl where eduid = #{eduid}
+    </delete>
+
+    <delete id="deleteDtCoachEdudtlByEduids" parameterType="String">
+        delete from dt_coach_edudtl where eduid in 
+        <foreach item="eduid" collection="array" open="(" separator="," close=")">
+            #{eduid}
+        </foreach>
+    </delete>
+</mapper>

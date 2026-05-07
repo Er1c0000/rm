@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="top.rangming.nrv.module.nrv.admin.dal.mysql.stad.StadVehicleRunDayMapper">
+
+    <select id="selectByDistractCodeAndCompanyIdAndAllowType" resultType="java.util.Map">
+        SELECT
+            date,
+            ROUND(AVG(daily_revenue), 2) AS avg_fact_price,
+            ROUND(AVG(daily_trips), 2)   AS avg_order_count,
+            ROUND(AVG(daily_mileage), 2) AS avg_fact_mile
+        FROM (
+                 -- 查询当前月表的数据
+                 SELECT
+                     DATE_FORMAT(STR_TO_DATE(pay_time, '%Y%m%d%H%i%s'), '%Y%m%d') AS date,
+                     vehicle_no,
+                     SUM(fact_price) AS daily_revenue,
+                     COUNT(order_id) AS daily_trips,
+                     SUM(drive_mile) AS daily_mileage
+                 FROM
+                     ${currentMonthTable}
+                 WHERE
+                     order_match_time BETWEEN DATE_FORMAT(DATE_SUB(CURDATE(), INTERVAL 30 DAY), '%Y%m%d000000')
+                         AND DATE_FORMAT(DATE_SUB(CURDATE(), INTERVAL 1 DAY), '%Y%m%d235959')
+                 GROUP BY
+                     date, vehicle_no
+
+                 UNION ALL
+
+                 -- 查询上个月表的数据
+                 SELECT
+                     DATE_FORMAT(STR_TO_DATE(pay_time, '%Y%m%d%H%i%s'), '%Y%m%d') AS date,
+                     vehicle_no,
+                     SUM(fact_price) AS daily_revenue,
+                     COUNT(order_id) AS daily_trips,
+                     SUM(drive_mile) AS daily_mileage
+                 FROM
+                     ${previousMonthTable}
+                 WHERE
+                     order_match_time BETWEEN DATE_FORMAT(DATE_SUB(CURDATE(), INTERVAL 30 DAY), '%Y%m%d000000')
+                         AND DATE_FORMAT(DATE_SUB(CURDATE(), INTERVAL 1 DAY), '%Y%m%d235959')
+                 GROUP BY
+                     date, vehicle_no
+             ) AS daily_vehicle_stats
+        GROUP BY
+            date
+        ORDER BY
+            date ASC
+    </select>
+
+</mapper>

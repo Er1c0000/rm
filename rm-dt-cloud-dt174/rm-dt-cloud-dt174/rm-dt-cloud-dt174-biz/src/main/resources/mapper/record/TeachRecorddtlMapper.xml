@@ -1,0 +1,308 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="top.rangming.dt.dt174.dal.mysql.record.TeachRecorddtlMapper">
+
+    <resultMap type="top.rangming.dt.dt174.dal.dataobject.record.TeachRecorddtlDO" id="DtTeachRecorddtlResult">
+        <result property="id" column="id"/>
+        <result property="subjectid" column="subjectid"/>
+        <result property="classId" column="class_id"/>
+        <result property="inscode" column="inscode"/>
+        <result property="stunum" column="stunum"/>
+        <result property="coachnum" column="coachnum"/>
+        <result property="coachName" column="coach_name"/>
+        <result property="carnum" column="carnum"/>
+        <result property="licnum" column="licnum"/>
+        <result property="devnum" column="devnum"/>
+        <result property="platnum" column="platnum"/>
+        <result property="recnum" column="recnum"/>
+        <result property="classCode" column="class_code"/>
+        <result property="traintype" column="traintype"/>
+        <result property="partCode" column="part_code"/>
+        <result property="projectCode" column="project_code"/>
+        <result property="subjcode" column="subjcode"/>
+        <result property="photo1" column="photo1"/>
+        <result property="photo2" column="photo2"/>
+        <result property="photo3" column="photo3"/>
+        <result property="starttime" column="starttime"/>
+        <result property="endtime" column="endtime"/>
+        <result property="duration" column="duration"/>
+        <result property="mileage" column="mileage"/>
+        <result property="avevelocity" column="avevelocity"/>
+        <result property="coacmt" column="coacmt"/>
+        <result property="total" column="total"/>
+        <result property="part1" column="part1"/>
+        <result property="part2" column="part2"/>
+        <result property="part3" column="part3"/>
+        <result property="part4" column="part4"/>
+        <result property="commentId" column="comment_id"/>
+        <result property="complaintId" column="complaint_id"/>
+        <result property="regionId" column="region_id"/>
+        <result property="checkType" column="check_type"/>
+        <result property="isReport" column="is_report"/>
+        <result property="reasonid" column="reasonid"/>
+        <result property="reasondesc" column="reasondesc"/>
+        <result property="createTime" column="create_time"/>
+        <result property="createBy" column="create_by"/>
+        <result property="updateTime" column="update_time"/>
+        <result property="updateBy" column="update_by"/>
+        <result property="deletedAt" column="deleted_at"/>
+        <result property="examValidtime" column="exam_validtime"/>
+        <result property="reexamValidtime" column="reexam_validtime"/>
+        <result property="lastexamValidtime" column="lastexam_validtime"/>
+        <result property="validMileage" column="valid_mileage"/>
+        <result property="busiType" column="busi_type"/>
+        <result property="appealStatus" column="appeal_status"/>
+        <result property="checkState" column="check_state"/>
+
+    </resultMap>
+
+    <sql id="selectDtTeachRecorddtlVo">
+        select id, subjectid, class_id, inscode, stunum, coachnum, coach_name, carnum, licnum, devnum, platnum, recnum, class_code, traintype, part_code, project_code, subjcode, photo1, photo2, photo3, starttime, endtime, duration, mileage, avevelocity, coacmt, total, part1, part2, part3, part4, comment_id, complaint_id, region_id, check_type, is_report, reasonid, reasondesc,
+               busi_type,appeal_status,create_time, create_by, update_time, update_by, deleted_at, exam_validtime, reexam_validtime, lastexam_validtime, valid_mileage ,check_state from dt_teach_recorddtl
+    </sql>
+
+    <select id="selectDtTeachRecorddtlList" parameterType="top.rangming.dt.dt174.dal.dataobject.record.TeachRecorddtlDO" resultMap="DtTeachRecorddtlResult">
+        <include refid="selectDtTeachRecorddtlVo"/>
+        <where>
+            <if test="reqstarttime != null and reqendtime != null">
+                AND starttime BETWEEN #{reqstarttime} AND #{reqendtime}
+                AND endtime BETWEEN #{reqstarttime} AND #{reqendtime}
+            </if>
+            <if test="subjectid != null ">and subjectid = #{subjectid}</if>
+            <if test="classId != null  and classId != ''">and class_id = #{classId}</if>
+            <if test="inscode != null  and inscode != ''">and inscode = #{inscode}</if>
+            <if test="stunumList != null and stunumList.size() > 0">
+                and stunum in
+                <foreach collection="stunumList" item="stu" open="(" separator="," close=")">
+                    #{stu}
+                </foreach>
+            </if>
+            <if test="coachnum != null  and coachnum != ''">and coachnum = #{coachnum}</if>
+            <if test="coachName != null  and coachName != ''">and coach_name like concat(concat('%', #{coachName}),
+                '%')
+            </if>
+            <if test="carnum != null  and carnum != ''">and carnum = #{carnum}</if>
+            <if test="licnum != null  and licnum != ''">and licnum = #{licnum}</if>
+            <if test="devnum != null  and devnum != ''">and devnum = #{devnum}</if>
+            <if test="platnum != null  and platnum != ''">and platnum = #{platnum}</if>
+            <if test="recnum != null  and recnum != ''">and recnum = #{recnum}</if>
+            <if test="classCode != null ">and class_code = #{classCode}</if>
+            <if test="traintype != null  and traintype != ''">and traintype = #{traintype}</if>
+            <if test="partCode != null ">and part_code = #{partCode}</if>
+            <if test="projectCode != null  and projectCode != ''">and project_code = #{projectCode}</if>
+            <if test="subjcode != null  and subjcode != ''">and subjcode = #{subjcode}</if>
+            <if test="photo1 != null  and photo1 != ''">and photo1 = #{photo1}</if>
+            <if test="photo2 != null  and photo2 != ''">and photo2 = #{photo2}</if>
+            <if test="photo3 != null  and photo3 != ''">and photo3 = #{photo3}</if>
+            <if test="starttime != null ">and starttime = #{starttime}</if>
+            <if test="endtime != null ">and endtime = #{endtime}</if>
+            <if test="duration != null  and duration != ''">and duration = #{duration}</if>
+            <if test="mileage != null  and mileage != ''">and mileage = #{mileage}</if>
+            <if test="avevelocity != null  and avevelocity != ''">and avevelocity = #{avevelocity}</if>
+            <if test="coacmt != null  and coacmt != ''">and coacmt = #{coacmt}</if>
+            <if test="total != null ">and total = #{total}</if>
+            <if test="part1 != null ">and part1 = #{part1}</if>
+            <if test="part2 != null ">and part2 = #{part2}</if>
+            <if test="part3 != null ">and part3 = #{part3}</if>
+            <if test="part4 != null ">and part4 = #{part4}</if>
+            <if test="commentId != null ">and comment_id = #{commentId}</if>
+            <if test="complaintId != null ">and complaint_id = #{complaintId}</if>
+            <if test="regionId != null ">and region_id = #{regionId}</if>
+            <if test="checkType != null ">and check_type = #{checkType}</if>
+            <if test="isReport != null ">and is_report = #{isReport}</if>
+            <if test="reasonid != null  and reasonid != ''">and reasonid = #{reasonid}</if>
+            <if test="reasondesc != null  and reasondesc != ''">and reasondesc = #{reasondesc}</if>
+            <if test="deletedAt != null ">and deleted_at = #{deletedAt}</if>
+            <if test="examValidtime != null ">and exam_validtime = #{examValidtime}</if>
+            <if test="reexamValidtime != null ">and reexam_validtime = #{reexamValidtime}</if>
+            <if test="lastexamValidtime != null ">and lastexam_validtime = #{lastexamValidtime}</if>
+            <if test="validMileage != null  and validMileage != ''">and valid_mileage = #{validMileage}</if>
+            <if test="checkState != null  and checkState != ''">and check_state = #{checkState}</if>
+        </where>
+    </select>
+
+
+    <select id="selectDtTeachRecorddtlById" parameterType="Long" resultMap="DtTeachRecorddtlResult">
+        <include refid="selectDtTeachRecorddtlVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertDtTeachRecorddtl" useGeneratedKeys="true" keyProperty="id" parameterType="top.rangming.dt.dt174.dal.dataobject.record.TeachRecorddtlDO">
+        insert into dt_teach_recorddtl
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="subjectid != null">subjectid,</if>
+            <if test="classId != null and classId != ''">class_id,</if>
+            <if test="inscode != null and inscode != ''">inscode,</if>
+            <if test="stunum != null and stunum != ''">stunum,</if>
+            <if test="coachnum != null">coachnum,</if>
+            <if test="coachName != null">coach_name,</if>
+            <if test="carnum != null">carnum,</if>
+            <if test="licnum != null">licnum,</if>
+            <if test="devnum != null">devnum,</if>
+            <if test="platnum != null and platnum != ''">platnum,</if>
+            <if test="recnum != null and recnum != ''">recnum,</if>
+            <if test="classCode != null">class_code,</if>
+            <if test="traintype != null">traintype,</if>
+            <if test="partCode != null">part_code,</if>
+            <if test="projectCode != null">project_code,</if>
+            <if test="subjcode != null and subjcode != ''">subjcode,</if>
+            <if test="photo1 != null">photo1,</if>
+            <if test="photo2 != null">photo2,</if>
+            <if test="photo3 != null">photo3,</if>
+            <if test="starttime != null">starttime,</if>
+            <if test="endtime != null">endtime,</if>
+            <if test="duration != null">duration,</if>
+            <if test="mileage != null">mileage,</if>
+            <if test="avevelocity != null">avevelocity,</if>
+            <if test="coacmt != null">coacmt,</if>
+            <if test="total != null">total,</if>
+            <if test="part1 != null">part1,</if>
+            <if test="part2 != null">part2,</if>
+            <if test="part3 != null">part3,</if>
+            <if test="part4 != null">part4,</if>
+            <if test="commentId != null">comment_id,</if>
+            <if test="complaintId != null">complaint_id,</if>
+            <if test="regionId != null">region_id,</if>
+            <if test="checkType != null">check_type,</if>
+            <if test="isReport != null">is_report,</if>
+            <if test="reasonid != null">reasonid,</if>
+            <if test="reasondesc != null">reasondesc,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="deletedAt != null">deleted_at,</if>
+            <if test="examValidtime != null">exam_validtime,</if>
+            <if test="reexamValidtime != null">reexam_validtime,</if>
+            <if test="lastexamValidtime != null">lastexam_validtime,</if>
+            <if test="validMileage != null">valid_mileage,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="subjectid != null">#{subjectid},</if>
+            <if test="classId != null and classId != ''">#{classId},</if>
+            <if test="inscode != null and inscode != ''">#{inscode},</if>
+            <if test="stunum != null and stunum != ''">#{stunum},</if>
+            <if test="coachnum != null">#{coachnum},</if>
+            <if test="coachName != null">#{coachName},</if>
+            <if test="carnum != null">#{carnum},</if>
+            <if test="licnum != null">#{licnum},</if>
+            <if test="devnum != null">#{devnum},</if>
+            <if test="platnum != null and platnum != ''">#{platnum},</if>
+            <if test="recnum != null and recnum != ''">#{recnum},</if>
+            <if test="classCode != null">#{classCode},</if>
+            <if test="traintype != null">#{traintype},</if>
+            <if test="partCode != null">#{partCode},</if>
+            <if test="projectCode != null">#{projectCode},</if>
+            <if test="subjcode != null and subjcode != ''">#{subjcode},</if>
+            <if test="photo1 != null">#{photo1},</if>
+            <if test="photo2 != null">#{photo2},</if>
+            <if test="photo3 != null">#{photo3},</if>
+            <if test="starttime != null">#{starttime},</if>
+            <if test="endtime != null">#{endtime},</if>
+            <if test="duration != null">#{duration},</if>
+            <if test="mileage != null">#{mileage},</if>
+            <if test="avevelocity != null">#{avevelocity},</if>
+            <if test="coacmt != null">#{coacmt},</if>
+            <if test="total != null">#{total},</if>
+            <if test="part1 != null">#{part1},</if>
+            <if test="part2 != null">#{part2},</if>
+            <if test="part3 != null">#{part3},</if>
+            <if test="part4 != null">#{part4},</if>
+            <if test="commentId != null">#{commentId},</if>
+            <if test="complaintId != null">#{complaintId},</if>
+            <if test="regionId != null">#{regionId},</if>
+            <if test="checkType != null">#{checkType},</if>
+            <if test="isReport != null">#{isReport},</if>
+            <if test="reasonid != null">#{reasonid},</if>
+            <if test="reasondesc != null">#{reasondesc},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="deletedAt != null">#{deletedAt},</if>
+            <if test="examValidtime != null">#{examValidtime},</if>
+            <if test="reexamValidtime != null">#{reexamValidtime},</if>
+            <if test="lastexamValidtime != null">#{lastexamValidtime},</if>
+            <if test="validMileage != null">#{validMileage},</if>
+        </trim>
+    </insert>
+
+    <update id="updateDtTeachRecorddtl" parameterType="top.rangming.dt.dt174.dal.dataobject.record.TeachRecorddtlDO">
+        update dt_teach_recorddtl
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="subjectid != null">subjectid = #{subjectid},</if>
+            <if test="classId != null and classId != ''">class_id = #{classId},</if>
+            <if test="inscode != null and inscode != ''">inscode = #{inscode},</if>
+            <if test="stunum != null and stunum != ''">stunum = #{stunum},</if>
+            <if test="coachnum != null">coachnum = #{coachnum},</if>
+            <if test="coachName != null">coach_name = #{coachName},</if>
+            <if test="carnum != null">carnum = #{carnum},</if>
+            <if test="licnum != null">licnum = #{licnum},</if>
+            <if test="devnum != null">devnum = #{devnum},</if>
+            <if test="platnum != null and platnum != ''">platnum = #{platnum},</if>
+            <if test="recnum != null and recnum != ''">recnum = #{recnum},</if>
+            <if test="classCode != null">class_code = #{classCode},</if>
+            <if test="traintype != null">traintype = #{traintype},</if>
+            <if test="partCode != null">part_code = #{partCode},</if>
+            <if test="projectCode != null">project_code = #{projectCode},</if>
+            <if test="subjcode != null and subjcode != ''">subjcode = #{subjcode},</if>
+            <if test="photo1 != null">photo1 = #{photo1},</if>
+            <if test="photo2 != null">photo2 = #{photo2},</if>
+            <if test="photo3 != null">photo3 = #{photo3},</if>
+            <if test="starttime != null">starttime = #{starttime},</if>
+            <if test="endtime != null">endtime = #{endtime},</if>
+            <if test="duration != null">duration = #{duration},</if>
+            <if test="mileage != null">mileage = #{mileage},</if>
+            <if test="avevelocity != null">avevelocity = #{avevelocity},</if>
+            <if test="coacmt != null">coacmt = #{coacmt},</if>
+            <if test="total != null">total = #{total},</if>
+            <if test="part1 != null">part1 = #{part1},</if>
+            <if test="part2 != null">part2 = #{part2},</if>
+            <if test="part3 != null">part3 = #{part3},</if>
+            <if test="part4 != null">part4 = #{part4},</if>
+            <if test="commentId != null">comment_id = #{commentId},</if>
+            <if test="complaintId != null">complaint_id = #{complaintId},</if>
+            <if test="regionId != null">region_id = #{regionId},</if>
+            <if test="checkType != null">check_type = #{checkType},</if>
+            <if test="isReport != null">is_report = #{isReport},</if>
+            <if test="reasonid != null">reasonid = #{reasonid},</if>
+            <if test="reasondesc != null">reasondesc = #{reasondesc},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="deletedAt != null">deleted_at = #{deletedAt},</if>
+            <if test="examValidtime != null">exam_validtime = #{examValidtime},</if>
+            <if test="reexamValidtime != null">reexam_validtime = #{reexamValidtime},</if>
+            <if test="lastexamValidtime != null">lastexam_validtime = #{lastexamValidtime},</if>
+            <if test="validMileage != null">valid_mileage = #{validMileage},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteDtTeachRecorddtlById" parameterType="Long">
+        delete from dt_teach_recorddtl where id = #{id}
+    </delete>
+
+    <delete id="deleteDtTeachRecorddtlByIds" parameterType="String">
+        delete from dt_teach_recorddtl where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <select id="queryTeachRecorddtlList" resultMap="DtTeachRecorddtlResult" parameterType="java.lang.String">
+        <include refid="selectDtTeachRecorddtlVo"/>
+        where stunum = #{stunum,jdbcType=VARCHAR}
+        and recnum in
+        <foreach collection="recnums" item="recnum" open="(" separator="," close=")">
+            #{recnum}
+        </foreach>
+    </select>
+
+
+</mapper>

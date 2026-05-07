@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="top.rangming.nrv.module.nrv.admin.dal.mysql.ops.DistrictLocalMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="top.rangming.nrv.module.nrv.admin.dal.dataobject.ops.DistrictLocal">
+        <id column="id" property="id" />
+        <result column="code" property="code" />
+        <result column="name" property="name" />
+        <result column="supid" property="supid" />
+        <result column="type" property="type" />
+        <result column="child_code" property="childCode" />
+    </resultMap>
+
+    <select id="selectChildrenIds" resultType="string">
+        <if test="_databaseId == 'mysql'">
+            SELECT queryChildrenDistractLocal(#{address})
+        </if>
+        <if test="_databaseId == 'gauss'">
+            select group_concat(t.id) FROM t_sys_district_local t start with t.id = #{address} CONNECT BY PRIOR t.id = t.supid
+        </if>
+        <if test="_databaseId == 'dm'">
+            select LISTAGG(t.id,',') FROM t_sys_district_local t start with t.id = #{address} CONNECT BY PRIOR t.id = t.supid
+        </if>
+    </select>
+
+    <select id="selectChildren" resultType="map">
+        SELECT code,name,supid FROM t_sys_district_local WHERE FIND_IN_SET(code,#{ids})
+    </select>
+
+    <select id="getChildCodes" resultType="java.lang.String">
+        SELECT
+        <if test="_databaseId == 'mysql'">
+            IF(child_code is NOT NULL and child_code != '',child_code,id)
+        </if>
+        <if test="_databaseId == 'dm'">
+            COALESCE(NULLIF(child_code,''),id)
+        </if>
+        <if test="_databaseId == 'gauss'">
+            COALESCE(NULLIF(child_code,''),id::VARCHAR)
+        </if>
+        FROM t_sys_district_local WHERE FIND_IN_SET(id,#{codes})
+    </select>
+
+    <select id="getDistractMap" resultType="java.util.Map">
+        SELECT
+        child_code as code,name FROM t_sys_district_local
+        <where>
+            <if test="type != null ">
+                and type = #{type}
+            </if>
+
+            <if test="address != null and address != ''">
+                AND code in (${address})
+            </if>
+        </where>
+        ORDER BY id
+    </select>
+
+    <select id="selectAllChildList" resultType="string">
+        <if test="_databaseId == 'mysql'">
+            SELECT td.id
+            FROM (SELECT * FROM t_sys_district_local WHERE supid IS NOT NULL) td,
+            (SELECT @pid := #{ids}) pd
+            WHERE FIND_IN_SET(supid, @pid) > 0
+            AND @pid := concat(@pid, ',', id)
+            UNION SELECT id FROM t_sys_district_local WHERE id = @pid;
+        </if>
+        <if test="_databaseId == 'gauss' || _databaseId == 'dm'">
+            select t.id FROM t_sys_district_local t start with t.id = #{ids} CONNECT BY PRIOR t.id = t.supid
+        </if>
+    </select>
+
+    <select id="getDistractName" resultType="java.lang.String">
+        SELECT name FROM t_sys_district_local
+        <where>
+            <if test="childCode != null and childCode != ''">
+                AND child_code = #{childCode}
+            </if>
+        </where>
+    </select>
+
+</mapper>

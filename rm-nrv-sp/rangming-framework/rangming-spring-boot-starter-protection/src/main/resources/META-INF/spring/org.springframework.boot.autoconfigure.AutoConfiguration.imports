@@ -1,0 +1,4 @@
+top.rangming.nrv.framework.idempotent.config.RangmingIdempotentConfiguration
+top.rangming.nrv.framework.lock4j.config.RangmingLock4jConfiguration
+top.rangming.nrv.framework.ratelimiter.config.RangmingRateLimiterConfiguration
+top.rangming.nrv.framework.signature.config.RangmingApiSignatureAutoConfiguration

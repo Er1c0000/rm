@@ -1,0 +1,38 @@
+# Tomcat
+server:
+  port: 6555
+
+
+# Spring
+spring:
+  application:
+    # 应用名称
+    name: dtsp-task-core
+  profiles:
+    active: ${DTSP_PROFILES:dev}
+  cloud:
+    nacos:
+      discovery:
+        server-addr: ${DTSP_NACOS_URL:36.134.67.165:8848}
+        namespace: ${DTSP_NACOS_NAMESPACE:rm-dtsp-001}
+      config:
+        server-addr: ${DTSP_NACOS_URL:36.134.67.165:8848}
+        namespace: ${DTSP_NACOS_NAMESPACE:rm-dtsp-001}
+        # 配置文件格式
+        file-extension: yml
+        # 共享配置
+        shared-configs:
+          - data-id: ${DTSP_NACOS_SHARED_CONFIG:dtsp.yml}
+            # 让扩展配置刷新
+            refresh: true
+        # 常规配置，优先级大于共享配置
+        extension-configs:
+          - data-id: ${spring.application.name}.${spring.cloud.nacos.config.file-extension}
+            # 让扩展配置刷新
+            refresh: true
+        # 动态刷新配置信息
+        refresh-enabled: true
+#      username: ${DTSP_NACOS_USERNAME:nacos}
+#      password: ${DTSP_NACOS_PASSWORD:nacos@123}
+  main:
+    allow-bean-definition-overriding: true

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="top.rangming.nrv.module.nrv.admin.dal.mysql.ops.WarningParameterMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="top.rangming.nrv.module.nrv.admin.dal.dataobject.ops.WarningParameter">
+        <id column="id" property="id" />
+        <result column="type" property="type" />
+        <result column="interval_time" property="intervalTime" />
+        <result column="start_date" property="startDate" />
+        <result column="end_date" property="endDate" />
+        <result column="start_time" property="startTime" />
+        <result column="end_time" property="endTime" />
+        <result column="name" property="name" />
+        <result column="limits" property="limits" />
+        <result column="area_id" property="areaId" />
+        <result column="create_time" property="createTime" />
+        <result column="update_time" property="updateTime" />
+        <result column="reserved" property="reserved" />
+    </resultMap>
+
+</mapper>

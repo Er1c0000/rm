@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org" >
+<head>
+    <th:block th:include="include :: header('详情')"/>
+</head>
+<body class="gray-bg">
+<div class="wrapper wrapper-content animated fadeIn">
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="tabs-container">
+                <ul class="nav nav-tabs">
+                    <li class="active"><a data-toggle="tab" href="#tab-1" aria-expanded="true">结业信息详情</a>
+                    </li>
+                    <li class=""><a data-toggle="tab" href="#tab-2" aria-expanded="false">结业证书下载</a>
+                    </li>
+                </ul>
+                <div class="tab-content">
+                    <div id="tab-1" class="tab-pane active">
+                        <form class="form-horizontal m" id="form-student-edit" th:object="${graduate}">
+                            <input name="stunum" th:field="*{stunum}" type="hidden">
+                            <div class="panel-body">
+                                <blockquote class="layui-elem-quote">结业考核管理基本信息</blockquote>
+                                <div class="wrapper wrapper-content animated fadeInRight ibox-content ">
+                                    <table class="table table-bordered">
+                                        <tr class="row">
+                                            <td class="col-md-3">行政区域</td>
+                                            <td class="col-md-3">[[${graduate.districtName}]]</td>
+                                            <td class="col-md-3">学校名称</td>
+                                            <td class="col-md-3">[[${graduate.schoolName}]]</td>
+                                        </tr>
+                                        <tr class="row">
+                                            <td class="col-md-3">学员姓名</td>
+                                            <td class="col-md-3">[[${graduate.studentName}]]</td>
+                                            <td class="col-md-3">身份证号</td>
+                                            <td class="col-md-3">[[${graduate.idcard}]]</td>
+                                        </tr>
+                                        <tr class="row">
+                                            <td class="col-md-3">学员编号</td>
+                                            <td class="col-md-3">[[${graduate.stunum}]]</td>
+                                            <td class="col-md-3">结业证书编号</td>
+                                            <td class="col-md-3">[[${graduate.gracertnum}]]</td>
+                                        </tr>
+                                        <tr class="row">
+                                            <td class="col-md-3">驾培机构编号</td>
+                                            <td class="col-md-3">[[${graduate.inscode}]]</td>
+                                            <td class="col-md-3">结业证书发放日期</td>
+                                            <td class="col-md-3">[[${graduate.grantdate}]]</td>
+                                        </tr>
+                                        <tr class="row">
+                                            <td class="col-md-3">创建日期</td>
+                                            <td class="col-md-3">[[${graduate.createTime}]]</td>
+                                            <td class="col-md-3">证书状态</td>
+                                            <td class="col-md-3">正常</td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                    <div id="tab-2" class="tab-pane">
+                        <div class="panel-body">
+                            <blockquote class="layui-elem-quote">结业PDF证书</blockquote>
+                        </div>
+                        <div class="col-xs-12 table-striped">
+                            <!--<table id="bootstrap-table1"></table>-->
+
+                           <!-- <a href="#" class="thumbnail">
+                                <img th:src="(${#strings.isEmpty(graduate.pdfid)}) ? '' : @{*{graduate.pdfid}}" th:alt="*{graduate.studentName}"/>
+                            </a>-->
+
+                            <iframe id="pdfUrl" src='' width='100%' height='1000px' frameborder='1'>
+                            </iframe>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<th:block th:include="include :: footer"/>
+<div th:include="include :: footer"></div>
+<style>
+    #pdf-canvas {
+        border: 1px solid black;
+    }
+</style>
+
+
+
+<script th:inline="javascript">
+    var editFlag = [[${@permission.hasPermi('core:student:edit')}]];
+    var removeFlag = [[${@permission.hasPermi('core:student:remove')}]];
+    var cardtypes = [[${@dict.getType('dt_student_cardtype')}]];
+    var sexs = [[${@dict.getType('dt_common_sex')}]];
+    var busitypes = [[${@dict.getType('dt_student_busitype')}]];
+    var types = [[${@dict.getType('dt_student_type')}]];
+    var statuss = [[${@dict.getType('dt_student_status')}]];
+    var syncstatuss = [[${@dict.getType('dt_common_syncstatus')}]];
+    var sourcestypes = [[${@dict.getType('dt_student_sourcestype')}]];
+    var subjectidDatas = [[${@dict.getType('dt_teach_record_subjectid')}]];
+    var classCodeDatas = [[${@dict.getType('dt_common_class')}]];
+    var prefix = ctx + "core/graduate";
+    /*
+    $(function () {
+        var options = {
+            id: "bootstrap-table1",
+            formId: "form1",
+            toolbar: "toolbar1",
+            search: false,                         // 是否显示搜索框功能
+            showSearch: false,
+            showRefresh: false,
+            showColumns: false,
+            showToggle: false,
+            url: prefix + "/detailProcess/",
+            modalName: "驾驶培训教学日志",
+            columns: [
+                {
+                    field: 'id',
+                    title: '自增id',
+                    visible: false
+                },
+                {
+                    title: '序号',
+                    formatter: function (value, row, index) {
+                        return $.table.serialNumber(index, 'bootstrap-table1');
+                    }
+                },
+                {
+                    field: 'idcard',
+                    title: '培训部分'
+                },
+                {
+                    field: 'nationality',
+                    title: '平台名称'
+                },
+                {
+                    field: 'studentName',
+                    title: '上传时间'
+                },
+                {
+                    title: '操作',
+                    align: 'center',
+                    formatter: function (value, row, index) {
+                        var actions = [];
+                        //actions.push('<a class="btn btn-success btn-xs ' + editFlag + '" href="javascript:void(0)" onclick="$.operate.edit(\'' + row.id + '\')"><i class="fa fa-edit"></i>编辑</a> ');
+                        //actions.push('<a class="btn btn-danger btn-xs ' + removeFlag + '" href="javascript:void(0)" onclick="$.operate.remove(\'' + row.id + '\')"><i class="fa fa-remove"></i>删除</a>');
+
+                        actions.push('<a class="btn btn-primary btn-xs ' + editFlag + '" href="javascript:void(0)" onclick="dtl(\'' + row.id + '\')">详情</a> ');
+                        return actions.join('');
+                    }
+                }]
+        };
+        $.table.init(options);
+    });
+    */
+    $(function () {
+        var options = {
+            id: "bootstrap-table2",
+            formId: "form1",
+            toolbar: "toolbar1",
+            search: false,                         // 是否显示搜索框功能
+            showSearch: false,
+            showRefresh: false,
+            showColumns: false,
+            showToggle: false,
+            url: prefix + "/list",
+            modalName: "合同详情",
+            columns: [{
+                title: '序号',
+                formatter: function (value, row, index) {
+                    return $.table.serialNumber(index,'bootstrap-table2');
+                }
+            },
+                {
+                    field: 'userCode',
+                    title: '合同编号'
+                },
+                {
+                    field: 'userName',
+                    title: '合同类型'
+                },
+                {
+                    field: 'userPhone',
+                    title: '合同状态'
+                },
+                {
+                    field: 'userEmail',
+                    title: '创建时间'
+                },
+                {
+                    field: 'userBalance',
+                    title: '原因'
+                },
+                {
+                    title: '操作',
+                    align: 'center',
+                    formatter: function (value, row, index) {
+                        var actions = [];
+                        actions.push('<a class="btn btn-success btn-xs" href="###" onclick="$.operate.edit(\'' + row.userId + '\')"><i class="fa fa-edit"></i>查看合同</a> ');
+                        return actions.join('');
+                    }
+                }]
+        };
+        $.table.init(options);
+    });
+
+    $(function () {
+        var options = {
+            id: "bootstrap-table3",
+            toolbar: "toolbar1",
+            search: false,                         // 是否显示搜索框功能
+            showSearch: false,
+            showRefresh: false,
+            showColumns: false,
+            showToggle: false,
+            url: ctx + "/core/teachRecorddtl/list",
+            queryParams: queryParams,
+            modalName: "培训记录",
+            columns: [
+                {
+                    field: 'id',
+                    title: '自增id',
+                    visible: false
+                },
+                {
+                    title: '序号',
+                    formatter: function (value, row, index) {
+                        return $.table.serialNumber(index,'bootstrap-table3');
+                    }
+                },
+                {
+                    field: 'schoolname',
+                    title: '所属驾培机构'
+                },
+                {
+                    field: 'studentName',
+                    title: '姓名'
+                },
+                {
+                    field: 'subjectid',
+                    title: '培训部分',
+                    formatter: function (value, row, index) {
+                        return $.table.selectDictLabel(subjectidDatas, value);
+                    }
+                },
+                {
+                    field: 'starttime',
+                    title: '培训开始时间'
+                },
+                {
+                    field: 'endtime',
+                    title: '培训结束时间'
+                },
+                {
+                    field: 'sDuration',
+                    title: '培训时长'
+                },
+                {
+                    field: 'reexamValidtime',
+                    title: '初审有效时长'
+                },
+                {
+                    field: 'reexamValidtime',
+                    title: '复审有效时长'
+                },
+                {
+                    field: 'lastexamValidtime',
+                    title: '终审有效时长'
+                },
+                {
+                    field: 'classCode',
+                    title: '学时类型',
+                    formatter: function (value, row, index) {
+                        return $.table.selectDictLabel(classCodeDatas, value);
+                    }
+                },
+                {
+                    field: 'platname',
+                    title: '平台名称',
+                },
+                {
+                    title: '操作',
+                    align: 'center',
+                    formatter: function (value, row, index) {
+                        var actions = [];
+                        actions.push('<a class="btn btn-primary btn-xs ' + editFlag + '" href="javascript:void(0)" onclick="dtl(\'' + row.id + '\')">详情</a> ');
+                        return actions.join('');
+                    }
+                }]
+        };
+        $.table.init(options);
+    });
+
+    function queryParams(params) {
+        var search = $.table.queryParams(params);
+        search.stunum = $("#stunum").val();
+        return search;
+    }
+
+    function dtl(id) {
+        var url = ctx + 'core/teachRecorddtl/detail/' + id;
+        $.modal.openTab("电子教学日志明细", url, $(window).width(), $(window).height());
+    }
+
+    $(function () {
+        var url = [[${graduate.pdfid}]];
+        fetch(url, {
+            method: 'get',
+            responseType: 'arraybuffer',
+         }).then(res => {
+            if (res.status !== 200) {
+                return res.json()
+            }
+            return res.arrayBuffer()
+         }).then(blobRes => {
+            // 生成 Blob 对象，设置 type 等信息
+            const e = new Blob([blobRes], {
+                type: 'application/pdf',
+                'Content-Disposition':'attachment'
+            })
+            // 将 Blob 对象转为 url
+            const link = window.URL.createObjectURL(e)
+            let a = document.getElementById('pdfUrl');
+            a.src = link;
+        }).catch(err => {
+            console.error(err)
+        })
+    })
+</script>
+
+<style>
+    .bordered-div {
+        border: 1px solid #000; /* 黑色边框 */
+        padding: 10px; /* 内边距 */
+        margin: 10px; /* 外边距 */
+    }
+
+    .ibox-content {
+        padding: 7px 0px 0px 0px;
+    }
+
+    .td-bg {
+        background-color: #ebf6fe;
+    }
+
+    .layui-elem-quote {
+        margin-bottom: -5px;
+        padding: 5px;
+        line-height: 30px;
+        border-left: 5px solid #33A4F3;
+        border-radius: 0 2px 2px 0;
+        background-color: #f2f2f2;
+        font-size: 15px;
+        margin-top: 15px;
+    }
+
+    .tab-pane {
+        margin-left: -13px;
+    }
+
+    .img-title {
+        margin: 10px 0 0 20px;
+        line-height: 30px;
+        border-bottom: 1px solid #33a4f0;
+    }
+
+    .img-title span {
+        display: inline-block;
+        width: 24%;
+        text-align: center;
+        line-height: 30px;
+    }
+
+    .show-img-list {
+        width: 100%;
+        margin-left: 0;
+        margin-right: 0;
+        margin-bottom: 5px;
+        float: none;
+    }
+
+    .show-img-list img {
+        width: 20%;
+        margin-top: 1.5%;
+        margin-left: 2.5%;
+        margin-right: 2%;
+    }
+</style>
+</body>
+</html>

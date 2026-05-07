@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="top.rangming.nrv.module.nrv.admin.dal.mysql.info.CompanyInfoMapper">
+
+    <select id="getOperateCompany" resultType="map">
+        SELECT t.company_id   AS companyId,
+        t.company_name AS companyName
+        FROM t_info_company t
+        WHERE type = 1
+        <if test="distractCodes != null and distractCodes.size > 0">
+            AND t.address IN
+            <foreach collection="distractCodes" item="code" open="(" separator="," close=")">
+                #{code}
+            </foreach>
+        </if>
+        GROUP BY t.company_id, t.company_name
+        ORDER BY t.company_name
+    </select>
+</mapper>

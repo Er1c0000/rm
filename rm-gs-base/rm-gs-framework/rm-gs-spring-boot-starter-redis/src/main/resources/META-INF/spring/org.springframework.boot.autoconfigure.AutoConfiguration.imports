@@ -1,0 +1,2 @@
+top.rangming.gs.framework.redis.config.RangmingRedisAutoConfiguration
+top.rangming.gs.framework.redis.config.RangmingCacheAutoConfiguration

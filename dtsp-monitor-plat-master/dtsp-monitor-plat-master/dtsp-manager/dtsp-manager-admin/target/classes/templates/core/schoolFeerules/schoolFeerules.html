@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org" xmlns:shiro="http://www.pollix.at/thymeleaf/shiro">
+<head>
+    <th:block th:include="include :: header('驾校培训收费标准列表')" />
+</head>
+<body class="gray-bg">
+     <div class="container-div">
+        <div class="row">
+            <div class="col-sm-12 search-collapse">
+                <form id="formId">
+                    <div class="select-list">
+                        <ul>
+                            <li>
+                                <label>驾校统一编号：</label>
+                                <input type="text" name="inscode"/>
+                            </li>
+                            <li>
+                                <label>驾校名称：</label>
+                                <input type="text" name="schoolName"/>
+                            </li>
+                            <li>
+                                <label>收费标准编号</label>
+                                <input type="text" name="seq"/>
+                            </li>
+                            <li>
+                                <label>培训车型:</label>
+                                <select name="vehicletype" th:with="type=${@dict.getType('dt_school_feerules_vehicletype')}">
+                                    <option value="">所有</option>
+                                    <option th:each="dict : ${type}" th:text="${dict.dictLabel}" th:value="${dict.dictValue}"></option>
+                                </select>
+                            </li>
+                            <li>
+                                <label>培训模式</label>
+                                <select name="trainningmode" th:with="type=${@dict.getType('dt_school_feerules_trainningmode')}">
+                                    <option value="">所有</option>
+                                    <option th:each="dict : ${type}" th:text="${dict.dictLabel}" th:value="${dict.dictValue}"></option>
+                                </select>
+                            </li>
+                            <li>
+                                <label>培训部分及方式</label>
+                                <select name="subject" th:with="type=${@dict.getType('dt_school_feerules_subject')}">
+                                    <option value="">所有</option>
+                                    <option th:each="dict : ${type}" th:text="${dict.dictLabel}" th:value="${dict.dictValue}"></option>
+                                </select>
+                            </li>
+                            <li>
+                                <label>培训时段</label>
+                                <select name="trainningtime" th:with="type=${@dict.getType('dt_school_feerules_trainningtime')}">
+                                    <option value="">所有</option>
+                                    <option th:each="dict : ${type}" th:text="${dict.dictLabel}" th:value="${dict.dictValue}"></option>
+                                </select>
+                            </li>
+                            <li>
+                                <label>收费模式</label>
+                                <select name="chargemode" th:with="type=${@dict.getType('dt_school_feerules_chargemode')}">
+                                    <option value="">所有</option>
+                                    <option th:each="dict : ${type}" th:text="${dict.dictLabel}" th:value="${dict.dictValue}"></option>
+                                </select>
+                            </li>
+                            <li>
+                                <label>付费模式</label>
+                                <select name="paymode" th:with="type=${@dict.getType('dt_school_feerules_paymode')}">
+                                    <option value="">所有</option>
+                                    <option th:each="dict : ${type}" th:text="${dict.dictLabel}" th:value="${dict.dictValue}"></option>
+                                </select>
+                            </li>
+                            <li>
+                                <label>服务内容</label>
+                                <input type="text" name="service"/>
+                            </li>
+                          <!--  <li>
+                                <label>金额	总价: chargemode=1时； 小时单价: chargemode=2时：</label>
+                                <input type="text" name="price"/>
+                            </li>-->
+                            <li>
+                                <label>学费 ：</label>
+                                <input type="text" name="studyFee"/>
+                            </li>
+                            <li>
+                                <label>考试费：</label>
+                                <input type="text" name="examFee"/>
+                            </li>
+                            <li>
+                                <label>材料费：</label>
+                                <input type="text" name="materialFee"/>
+                            </li>
+                            <li>
+                                <label>服务杂费：</label>
+                                <input type="text" name="serviceFee"/>
+                            </li>
+                            <li>
+                                <label>班型名称</label>
+                                <input type="text" name="classcurr"/>
+                            </li>
+                            <li>
+                                <label>排序：</label>
+                                <input type="text" name="sort"/>
+                            </li>
+                            <li>
+                                <label>备案状态：</label>
+                                <select name="syncStatus" th:with="type=${@dict.getType('dt_school_feerules_sync_status')}">
+                                    <option value="">所有</option>
+                                    <option th:each="dict : ${type}" th:text="${dict.dictLabel}" th:value="${dict.dictValue}"></option>
+                                </select>
+                            </li>
+                            <li>
+                                <label>删除时间：</label>
+                                <input type="text" class="time-input" placeholder="请选择删除时间" name="deletedAt"/>
+                            </li>
+                           <!-- <li>
+                                <label>删除状态:delstatus  0-正常   1.删除：</label>
+                                <select name="delstatus">
+                                    <option value="">所有</option>
+                                    <option value="-1">代码生成请选择字典属性</option>
+                                </select>
+                            </li>-->
+                            <li>
+                                <a class="btn btn-primary btn-rounded btn-sm" onclick="$.table.search()"><i class="fa fa-search"></i>&nbsp;搜索</a>
+                                <a class="btn btn-warning btn-rounded btn-sm" onclick="$.form.reset()"><i class="fa fa-refresh"></i>&nbsp;重置</a>
+                            </li>
+                        </ul>
+                    </div>
+                </form>
+            </div>
+
+            <div class="btn-group-sm" id="toolbar" role="group">
+                <a class="btn btn-success" onclick="$.operate.add()" shiro:hasPermission="core:schoolFeerules:add">
+                    <i class="fa fa-plus"></i> 添加
+                </a>
+                <a class="btn btn-primary single disabled" onclick="$.operate.edit()" shiro:hasPermission="core:schoolFeerules:edit">
+                    <i class="fa fa-edit"></i> 修改
+                </a>
+                <a class="btn btn-danger multiple disabled" onclick="$.operate.removeAll()" shiro:hasPermission="core:schoolFeerules:remove">
+                    <i class="fa fa-remove"></i> 删除
+                </a>
+                <a class="btn btn-warning" onclick="$.table.exportExcel()" shiro:hasPermission="core:schoolFeerules:export">
+                    <i class="fa fa-download"></i> 导出
+                </a>
+            </div>
+            <div class="col-sm-12 select-table table-striped">
+                <table id="bootstrap-table"></table>
+            </div>
+        </div>
+    </div>
+    <th:block th:include="include :: footer" />
+    <script th:inline="javascript">
+        var editFlag = [[${@permission.hasPermi('core:schoolFeerules:edit')}]];
+        var removeFlag = [[${@permission.hasPermi('core:schoolFeerules:remove')}]];
+        var vehicletypeDatas = [[${@dict.getType('dt_school_feerules_vehicletype')}]];
+        var trainningmodeDatas = [[${@dict.getType('dt_school_feerules_trainningmode')}]];
+        var subjectDatas = [[${@dict.getType('dt_school_feerules_subject')}]];
+        var trainningtimeDatas = [[${@dict.getType('dt_school_feerules_trainningtime')}]];
+        var chargemodeDatas = [[${@dict.getType('dt_school_feerules_chargemode')}]];
+        var paymodeDatas = [[${@dict.getType('dt_school_feerules_paymode')}]];
+        var syncStatusDatas = [[${@dict.getType('dt_school_feerules_sync_status')}]];
+        var prefix = ctx + "core/schoolFeerules";
+
+        $(function() {
+            var options = {
+                url: prefix + "/list",
+                createUrl: prefix + "/add",
+                updateUrl: prefix + "/edit/{id}",
+                removeUrl: prefix + "/remove",
+                exportUrl: prefix + "/export",
+                modalName: "驾校培训收费标准",
+                columns: [{
+                    checkbox: true
+                },
+                {
+                    field: 'id',
+                    title: '自增id',
+                    visible: false
+                },
+                {
+                    field: 'inscode',
+                    title: '驾校统一编号'
+                },
+                {
+                    field: 'schoolName',
+                    title: '驾校名称'
+                },
+                {
+                    field: 'seq',
+                    title: '收费标准编号'
+                },
+                {
+                    field: 'vehicletype',
+                    title: '培训车型',
+                    formatter: function(value, row, index) {
+                       return $.table.selectDictLabel(vehicletypeDatas, value);
+                    }
+                },
+                {
+                    field: 'trainningmode',
+                    title: '培训模式',
+                    formatter: function(value, row, index) {
+                       return $.table.selectDictLabel(trainningmodeDatas, value);
+                    }
+                },
+                {
+                    field: 'subject',
+                    title: '培训部分及方式',
+                    formatter: function(value, row, index) {
+                       return $.table.selectDictLabel(subjectDatas, value);
+                    }
+                },
+                {
+                    field: 'trainningtime',
+                    title: '培训时段',
+                    formatter: function(value, row, index) {
+                       return $.table.selectDictLabel(trainningtimeDatas, value);
+                    }
+                },
+                {
+                    field: 'chargemode',
+                    title: '收费模式',
+                    formatter: function(value, row, index) {
+                       return $.table.selectDictLabel(chargemodeDatas, value);
+                    }
+                },
+                {
+                    field: 'paymode',
+                    title: '付费模式',
+                    formatter: function(value, row, index) {
+                       return $.table.selectDictLabel(paymodeDatas, value);
+                    }
+                },
+                {
+                    field: 'service',
+                    title: '服务内容'
+                },
+                {
+                    field: 'price',
+                    title: '金额'
+                },
+                {
+                    field: 'studyFee',
+                    title: '学费 '
+                },
+                {
+                    field: 'examFee',
+                    title: '考试费'
+                },
+                {
+                    field: 'materialFee',
+                    title: '材料费'
+                },
+                {
+                    field: 'serviceFee',
+                    title: '服务杂费'
+                },
+                {
+                    field: 'classcurr',
+                    title: '班型名称'
+                },
+                {
+                    field: 'sort',
+                    title: '排序'
+                },
+                {
+                    field: 'syncStatus',
+                    title: '备案状态',
+                    formatter: function(value, row, index) {
+                       return $.table.selectDictLabel(syncStatusDatas, value);
+                    }
+                },
+                {
+                    field: 'deletedAt',
+                    title: '删除时间'
+                },
+                {
+                    field: 'delstatus',
+                    title: '删除状态'
+                },
+                {
+                    title: '操作',
+                    align: 'center',
+                    formatter: function(value, row, index) {
+                        var actions = [];
+                        actions.push('<a class="btn btn-success btn-xs ' + editFlag + '" href="javascript:void(0)" onclick="$.operate.edit(\'' + row.id + '\')"><i class="fa fa-edit"></i>编辑</a> ');
+                        actions.push('<a class="btn btn-danger btn-xs ' + removeFlag + '" href="javascript:void(0)" onclick="$.operate.remove(\'' + row.id + '\')"><i class="fa fa-remove"></i>删除</a>');
+                        return actions.join('');
+                    }
+                }]
+            };
+            $.table.init(options);
+        });
+    </script>
+</body>
+</html>

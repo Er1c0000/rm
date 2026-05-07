@@ -1,0 +1,3 @@
+Application Version: ${sh.version}
+Spring Boot Version: ${spring-boot.version}
+

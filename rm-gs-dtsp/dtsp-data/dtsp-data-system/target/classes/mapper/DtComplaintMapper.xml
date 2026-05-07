@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dtsp.monitor.data.system.pub.mapper.DtComplaintMapper">
+
+    <resultMap id="DtComplaintResult" type="DtComplaint">
+            <id property="id" column="id" jdbcType="BIGINT"/>
+            <result property="inscode" column="inscode" jdbcType="VARCHAR"/>
+            <result property="schoolName" column="school_name" jdbcType="VARCHAR"/>
+            <result property="stunum" column="stunum" jdbcType="VARCHAR"/>
+            <result property="type" column="type" jdbcType="INTEGER"/>
+            <result property="objenum" column="objenum" jdbcType="VARCHAR"/>
+            <result property="cdate" column="cdate" jdbcType="VARCHAR"/>
+            <result property="content" column="content" jdbcType="VARCHAR"/>
+            <result property="depaopinion" column="depaopinion" jdbcType="VARCHAR"/>
+            <result property="schopinion" column="schopinion" jdbcType="VARCHAR"/>
+            <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+            <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+            <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+            <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+            <result property="studentName" column="student_name" />
+            <result property="coachName" column="coach_name" />
+    </resultMap>
+
+    <sql id="selectDtComplaintVo">
+        select id, inscode, school_name, stunum, type, objenum, cdate, content, depaopinion, schopinion, create_time, create_by, update_time, update_by from dt_complaint
+    </sql>
+
+    <select id="selectDtComplaintList" parameterType="Long" resultMap="DtComplaintResult">
+        <![CDATA[
+        SELECT
+            t2.student_name AS student_name,
+            t1.type AS type,
+            t1.content AS content,
+            t1.depaopinion AS depaopinion,
+            t1.schopinion AS schopinion,
+            t1.cdate AS cdate,
+            t1.school_name AS school_name,
+            t3.coach_name AS coach_name
+        FROM
+            dt_complaint t1
+                JOIN
+            dt_student t2 ON t1.stunum = t2.stunum
+                JOIN
+            dt_coach t3 ON t1.objenum = t3.coachnum
+    ]]>
+        <where>
+            <if test="inscode != null  and inscode != ''"> and inscode = #{inscode}</if>
+            <if test="schoolName != null  and schoolName != ''"> and school_name like concat(concat('%', #{schoolName}), '%')</if>
+            <if test="stunum != null  and stunum != ''"> and stunum = #{stunum}</if>
+            <if test="type != null "> and type = #{type}</if>
+            <if test="objenum != null  and objenum != ''"> and objenum = #{objenum}</if>
+            <if test="cdate != null  and cdate != ''"> and cdate = #{cdate}</if>
+            <if test="content != null  and content != ''"> and content = #{content}</if>
+            <if test="depaopinion != null  and depaopinion != ''"> and depaopinion = #{depaopinion}</if>
+            <if test="schopinion != null  and schopinion != ''"> and schopinion = #{schopinion}</if>
+        </where>
+    </select>
+
+
+    <select id="selectDtComplaintById" resultType="com.dtsp.monitor.data.system.pub.domain.DtComplaint">
+        <include refid="selectDtComplaintVo"/>
+    </select>
+
+    <insert id="insertDtComplaint" parameterType="DtComplaint">
+        insert into dt_complaint
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="inscode != null and inscode != ''">inscode,</if>
+            <if test="schoolName != null">school_name,</if>
+            <if test="stunum != null and stunum != ''">stunum,</if>
+            <if test="type != null">type,</if>
+            <if test="objenum != null and objenum != ''">objenum,</if>
+            <if test="cdate != null and cdate != ''">cdate,</if>
+            <if test="content != null and content != ''">content,</if>
+            <if test="depaopinion != null">depaopinion,</if>
+            <if test="schopinion != null">schopinion,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="updateBy != null">update_by,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="inscode != null and inscode != ''">#{inscode},</if>
+            <if test="schoolName != null">#{schoolName},</if>
+            <if test="stunum != null and stunum != ''">#{stunum},</if>
+            <if test="type != null">#{type},</if>
+            <if test="objenum != null and objenum != ''">#{objenum},</if>
+            <if test="cdate != null and cdate != ''">#{cdate},</if>
+            <if test="content != null and content != ''">#{content},</if>
+            <if test="depaopinion != null">#{depaopinion},</if>
+            <if test="schopinion != null">#{schopinion},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+        </trim>
+    </insert>
+
+    <update id="updateDtComplaint" parameterType="DtComplaint">
+        update dt_complaint
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="inscode != null and inscode != ''">inscode = #{inscode},</if>
+            <if test="schoolName != null">school_name = #{schoolName},</if>
+            <if test="stunum != null and stunum != ''">stunum = #{stunum},</if>
+            <if test="type != null">type = #{type},</if>
+            <if test="objenum != null and objenum != ''">objenum = #{objenum},</if>
+            <if test="cdate != null and cdate != ''">cdate = #{cdate},</if>
+            <if test="content != null and content != ''">content = #{content},</if>
+            <if test="depaopinion != null">depaopinion = #{depaopinion},</if>
+            <if test="schopinion != null">schopinion = #{schopinion},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteDtComplaintById" parameterType="Long">
+        delete from dt_complaint where id = #{id}
+    </delete>
+
+    <delete id="deleteDtComplaintByIds" parameterType="String">
+        delete from dt_complaint where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <select id="complaintquery" resultMap="DtComplaintResult" parameterType="java.lang.String">
+        <include refid="selectDtComplaintVo"/>
+        where inscode = #{inscode}
+        and cdate <![CDATA[ >= ]]> #{startDate}
+        and cdate <![CDATA[ <= ]]> #{endDate}
+    </select>
+
+
+    <select id="selectComplainList" parameterType="Long" resultMap="DtComplaintResult">
+        <![CDATA[
+        SELECT
+            t1.id as id,
+            t2.student_name AS student_name,
+            t1.type AS type,
+            t1.content AS content,
+            t1.depaopinion AS depaopinion,
+            t1.schopinion AS schopinion,
+            t1.cdate AS cdate,
+            t1.school_name AS school_name,
+            t3.coach_name AS coach_name0
+        FROM
+            dt_complaint t1
+                JOIN
+            dt_student t2 ON t1.stunum = t2.stunum
+                JOIN
+            dt_coach t3 ON t1.objenum = t3.coachnum
+    ]]>
+        <where>
+            <if test="type != null and type != ''">
+                AND t1.type LIKE CONCAT(CONCAT('%', #{type}), '%')
+            </if>
+            <if test="schoolName != null and schoolName != ''">
+                AND t1.school_name LIKE CONCAT(CONCAT('%', #{schoolName}), '%')
+            </if>
+            <if test="coachName != null and coachName != ''">
+                AND t3.coach_name LIKE CONCAT(CONCAT('%', #{coachName}), '%')
+            </if>
+            <if test="studentName != null and studentName != ''">
+                AND t2.student_name LIKE CONCAT(CONCAT('%', #{studentName}), '%')
+            </if>
+        </where>
+    </select>
+</mapper>

@@ -1,0 +1,6 @@
+top.rangming.gs.framework.apilog.config.RangmingApiLogAutoConfiguration
+top.rangming.gs.framework.jackson.config.RangmingJacksonAutoConfiguration
+top.rangming.gs.framework.swagger.config.RangmingSwaggerAutoConfiguration
+top.rangming.gs.framework.web.config.RangmingWebAutoConfiguration
+top.rangming.gs.framework.apilog.config.RangmingApiLogRpcAutoConfiguration
+top.rangming.gs.framework.banner.config.RangmingBannerAutoConfiguration

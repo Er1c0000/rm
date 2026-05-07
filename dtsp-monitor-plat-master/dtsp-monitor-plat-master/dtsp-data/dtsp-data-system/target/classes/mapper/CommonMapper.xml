@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dtsp.monitor.data.system.pub.mapper.CommonMapper">
+
+    <update id="changeSyncStatus" parameterType="map">
+        <if test="changeType == 'school'">
+            update dt_school set
+            sync_status = #{syncStatus},
+            check_status = 1,
+            sync_time = now()
+            where id in
+            <foreach item="id" collection="ids" open="(" separator="," close=")">
+                #{id}
+            </foreach>
+        </if>
+
+        <if test="changeType == 'car'">
+            update dt_car set
+            sync_status = #{syncStatus},
+            check_status = 1,
+            sync_time = now()
+            where id in
+            <foreach item="id" collection="ids" open="(" separator="," close=")">
+                #{id}
+            </foreach>
+        </if>
+        <if test="changeType == 'coach'">
+            update dt_coach set
+            sync_status = #{syncStatus},
+            check_status = 1,
+            sync_time = now()
+            where id in
+            <foreach item="id" collection="ids" open="(" separator="," close=")">
+                #{id}
+            </foreach>
+        </if>
+        <if test="changeType == 'device'">
+            update dt_device set
+            sync_status = #{syncStatus},
+            check_status = 1,
+            sync_time = now()
+            where id in
+            <foreach item="id" collection="ids" open="(" separator="," close=")">
+                #{id}
+            </foreach>
+        </if>
+        <if test="changeType == 'examine'">
+            update dt_examine set
+            sync_status = #{syncStatus},
+            check_status = 1,
+            sync_time = now()
+            where id in
+            <foreach item="id" collection="ids" open="(" separator="," close=")">
+                #{id}
+            </foreach>
+        </if>
+        <if test="changeType == 'regions'">
+            update dt_regions set
+            sync_status = #{syncStatus},
+            check_status = 1,
+            sync_time = now()
+            where id in
+            <foreach item="id" collection="ids" open="(" separator="," close=")">
+                #{id}
+            </foreach>
+        </if>
+        <if test="changeType == 'security'">
+            update dt_security set
+            sync_status = #{syncStatus},
+            check_status = 1,
+            sync_time = now()
+            where id in
+            <foreach item="id" collection="ids" open="(" separator="," close=")">
+                #{id}
+            </foreach>
+        </if>
+        <if test="changeType == 'student'">
+            update dt_student set
+            sync_status = #{syncStatus},
+            check_status = 1,
+            sync_time = now()
+            where id in
+            <foreach item="id" collection="ids" open="(" separator="," close=")">
+                #{id}
+            </foreach>
+        </if>
+
+        <if test="changeType == 'transferCar'">
+            update dt_transfer_car set
+            sync_status = #{syncStatus},
+            check_status = 1,
+            sync_time = now()
+            where id in
+            <foreach item="id" collection="ids" open="(" separator="," close=")">
+                #{id}
+            </foreach>
+        </if>
+
+        <if test="changeType == 'transferCoach'">
+            update dt_transfer_coach set
+            sync_status = #{syncStatus},
+            check_status = 1,
+            sync_time = now()
+            where id in
+            <foreach item="id" collection="ids" open="(" separator="," close=")">
+                #{id}
+            </foreach>
+        </if>
+    </update>
+
+    <update id="changeCheckStatus" parameterType="map">
+        <if test="changeType == 'school'">
+            update dt_school set
+            check_status = #{checkStatus},
+            check_time = now()
+            where id in
+            <foreach item="id" collection="ids" open="(" separator="," close=")">
+                #{id}
+            </foreach>
+        </if>
+
+        <if test="changeType == 'car'">
+            update dt_car set
+            check_status = #{checkStatus},
+            check_time = now()
+            where id in
+            <foreach item="id" collection="ids" open="(" separator="," close=")">
+                #{id}
+            </foreach>
+        </if>
+        <if test="changeType == 'coach'">
+            update dt_coach set
+            check_status = #{checkStatus},
+            check_time = now()
+            where id in
+            <foreach item="id" collection="ids" open="(" separator="," close=")">
+                #{id}
+            </foreach>
+        </if>
+        <if test="changeType == 'device'">
+            update dt_device set
+            check_status = #{checkStatus},
+            check_time = now()
+            where id in
+            <foreach item="id" collection="ids" open="(" separator="," close=")">
+                #{id}
+            </foreach>
+        </if>
+        <if test="changeType == 'examine'">
+            update dt_examine set
+            check_status = #{checkStatus},
+            check_time = now()
+            where id in
+            <foreach item="id" collection="ids" open="(" separator="," close=")">
+                #{id}
+            </foreach>
+        </if>
+        <if test="changeType == 'regions'">
+            update dt_regions set
+            check_status = #{checkStatus},
+            check_time = now()
+            where id in
+            <foreach item="id" collection="ids" open="(" separator="," close=")">
+                #{id}
+            </foreach>
+        </if>
+
+        <if test="changeType == 'security'">
+            update dt_security set
+            check_status = #{checkStatus},
+            check_time = now()
+            where id in
+            <foreach item="id" collection="ids" open="(" separator="," close=")">
+                #{id}
+            </foreach>
+        </if>
+        <if test="changeType == 'transferCar'">
+            update dt_transfer_car set
+            check_status = #{checkStatus},
+            update_time = now()
+            where id in
+            <foreach item="id" collection="ids" open="(" separator="," close=")">
+                #{id}
+            </foreach>
+        </if>
+        <if test="changeType == 'transferCoach'">
+            update dt_transfer_coach set
+            check_status = #{checkStatus},
+            update_time = now()
+            where id in
+            <foreach item="id" collection="ids" open="(" separator="," close=")">
+                #{id}
+            </foreach>
+        </if>
+    </update>
+
+    <update id="changeBlackStatus" parameterType="map">
+        <if test="changeType == 'school'">
+            update dt_school set
+            black_status = #{blackStatus},
+            update_time = now()
+            where id in
+            <foreach item="id" collection="ids" open="(" separator="," close=")">
+                #{id}
+            </foreach>
+        </if>
+
+        <if test="changeType == 'car'">
+            update dt_car set
+            black_status = #{blackStatus},
+            update_time = now()
+            where id in
+            <foreach item="id" collection="ids" open="(" separator="," close=")">
+                #{id}
+            </foreach>
+        </if>
+
+        <if test="changeType == 'coach'">
+            update dt_coach set
+            black_status = #{blackStatus},
+            update_time = now()
+            where id in
+            <foreach item="id" collection="ids" open="(" separator="," close=")">
+                #{id}
+            </foreach>
+        </if>
+        <if test="changeType == 'device'">
+            update dt_device set
+            black_status = #{blackStatus},
+            update_time = now()
+            where id in
+            <foreach item="id" collection="ids" open="(" separator="," close=")">
+                #{id}
+            </foreach>
+        </if>
+
+    </update>
+
+    <update id="changeBusistatus" parameterType="map">
+        <if test="changeType == 'school'">
+            update dt_school set
+            busistatus = #{newbusistatus},
+            update_time = now()
+            where id in
+            <foreach item="id" collection="ids" open="(" separator="," close=")">
+                #{id}
+            </foreach>
+        </if>
+
+        <if test="changeType == 'car'">
+            update dt_car set
+            busistatus = #{newbusistatus},
+            update_time = now()
+            where id in
+            <foreach item="id" collection="ids" open="(" separator="," close=")">
+                #{id}
+            </foreach>
+        </if>
+
+        <if test="changeType == 'coach'">
+            update dt_coach set
+            busistatus = #{newbusistatus},
+            update_time = now()
+            where id in
+            <foreach item="id" collection="ids" open="(" separator="," close=")">
+                #{id}
+            </foreach>
+        </if>
+
+
+    </update>
+</mapper>

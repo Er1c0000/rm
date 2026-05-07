@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org" >
+<head>
+    <th:block th:include="include :: header('新增计时终端')" />
+    <th:block th:include="include :: datetimepicker-css" />
+    <th:block th:include="include :: select2-css" />
+</head>
+<body class="white-bg">
+    <div class="wrapper wrapper-content animated fadeInRight ibox-content">
+        <form class="form-horizontal m" id="form-device-add">
+            <div class="form-group">    
+                <label class="col-sm-3 control-label">终端编号：</label>
+                <div class="col-sm-8">
+                    <input name="devnum" class="form-control" type="text">
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-sm-3 control-label is-required">机构：</label>
+                <div class="col-sm-8">
+                    <!--<input name="schoolName" class="form-control" type="text" required>-->
+                    <select id="inscode" name="inscode" class="form-control m-b">
+                        <option value="">-请选择-</option>
+                        <option th:each="school:${schools}" th:value="${school.inscode}" th:text="${school.schoolname}"></option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-sm-3 control-label is-required">终端类型：</label>
+                <div class="col-sm-8">
+                    <select name="termtype" class="form-control m-b" th:with="type=${@dict.getType('dt_device_termtype')}">
+                        <option th:each="dict : ${type}" th:text="${dict.dictLabel}" th:value="${dict.dictValue}"></option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">    
+                <label class="col-sm-3 control-label">生产厂家：</label>
+                <div class="col-sm-8">
+                    <input name="vender" class="form-control" type="text">
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label">终端型号：</label>
+                <div class="col-sm-8">
+                    <input name="model" class="form-control" type="text">
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label is-required">终端IMEI号或设备MAC地址：</label>
+                <div class="col-sm-8">
+                    <input name="imei" class="form-control" type="text" required>
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label">终端出厂序列号：</label>
+                <div class="col-sm-8">
+                    <input name="sn" class="form-control" type="text">
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-sm-3 control-label">终端证书：</label>
+                <div class="col-sm-8">
+                    <textarea name="cert" class="form-control"></textarea>
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label">终端证书口令：</label>
+                <div class="col-sm-8">
+                    <input name="passwd" class="form-control" type="text">
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label">终端绑定的车辆编号：</label>
+                <div class="col-sm-8">
+                    <input name="bindCarnum" class="form-control" type="text">
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label">终端绑定的终端SIM卡号：</label>
+                <div class="col-sm-8">
+                    <input name="bindSim" class="form-control" type="text">
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-sm-3 control-label is-required">绑定状态：</label>
+                <div class="col-sm-8">
+                    <select name="bindStatus" class="form-control m-b" th:with="type=${@dict.getType('dt_device_bindstatus')}">
+                        <option th:each="dict : ${type}" th:text="${dict.dictLabel}" th:value="${dict.dictValue}"></option>
+                    </select>
+                </div>
+            </div>
+            <!--<div class="form-group">
+                <label class="col-sm-3 control-label is-required">备案状态：0-提交待备案，1申请备案中 2-已备案，3-修改未备案，4-打回待重新备案：</label>
+                <div class="col-sm-8">
+                    <div class="radio-box">
+                        <input type="radio" name="syncStatus" value="" required>
+                        <label th:for="syncStatus" th:text="未知"></label>
+                    </div>
+                    <span class="help-block m-b-none"><i class="fa fa-info-circle"></i> 代码生成请选择字典属性</span>
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label is-required">审核状态：0-等待审核，1-审核通过， 2-审核不通过，3-修改待审核：</label>
+                <div class="col-sm-8">
+                    <div class="radio-box">
+                        <input type="radio" name="checkStatus" value="" required>
+                        <label th:for="checkStatus" th:text="未知"></label>
+                    </div>
+                    <span class="help-block m-b-none"><i class="fa fa-info-circle"></i> 代码生成请选择字典属性</span>
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label is-required">信息来源 1:驾校,2:计时首次提交,3:计时：</label>
+                <div class="col-sm-8">
+                    <select name="sourceType" class="form-control m-b" required>
+                        <option value="">所有</option>
+                    </select>
+                    <span class="help-block m-b-none"><i class="fa fa-info-circle"></i> 代码生成请选择字典属性</span>
+                </div>
+            </div>-->
+            <!--<div class="form-group">
+                <label class="col-sm-3 control-label">注册时间：</label>
+                <div class="col-sm-8">
+                    <div class="input-group date">
+                        <input name="registerTime" class="form-control" placeholder="yyyy-MM-dd" type="text">
+                        <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                    </div>
+                </div>
+            </div>-->
+
+            <!--
+            <div class="form-group">    
+                <label class="col-sm-3 control-label">删除时间：</label>
+                <div class="col-sm-8">
+                    <div class="input-group date">
+                        <input name="deletedAt" class="form-control" placeholder="yyyy-MM-dd" type="text">
+                        <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label">拉黑状态：dict_black_status 0未拉黑  1已拉黑：</label>
+                <div class="col-sm-8">
+                    <div class="radio-box">
+                        <input type="radio" name="blackStatus" value="">
+                        <label th:for="blackStatus" th:text="未知"></label>
+                    </div>
+                    <span class="help-block m-b-none"><i class="fa fa-info-circle"></i> 代码生成请选择字典属性</span>
+                </div>
+            </div>-->
+        </form>
+    </div>
+    <th:block th:include="include :: footer" />
+    <th:block th:include="include :: datetimepicker-js" />
+    <th:block th:include="include :: select2-js" />
+    <script th:inline="javascript">
+        var prefix = ctx + "core/device"
+        $("#form-device-add").validate({
+            focusCleanup: true
+        });
+
+        function submitHandler() {
+            if ($.validate.form()) {
+                $.operate.save(prefix + "/add", $('#form-device-add').serialize());
+            }
+        }
+
+        /*$("input[name='registerTime']").datetimepicker({
+            format: "yyyy-mm-dd",
+            minView: "month",
+            autoclose: true
+        });
+
+        $("input[name='deletedAt']").datetimepicker({
+            format: "yyyy-mm-dd",
+            minView: "month",
+            autoclose: true
+        });*/
+    </script>
+</body>
+</html>

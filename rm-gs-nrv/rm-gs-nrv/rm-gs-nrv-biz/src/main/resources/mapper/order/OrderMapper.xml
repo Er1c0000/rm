@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="top.rangming.nrv.module.nrv.admin.dal.mysql.order.OrderMapper">
+
+    <select id="selectCancelByOrderId" parameterType="string" resultType="top.rangming.nrv.module.nrv.admin.dal.dataobject.order.OrderCancelDO">
+        SELECT *
+        FROM order_cancel
+        WHERE order_id = #{orderId}
+    </select>
+
+    <!-- 根据 order_id 查询 -->
+    <select id="selectCreateByOrderId" parameterType="string" resultType="top.rangming.nrv.module.nrv.admin.dal.dataobject.order.OrderCreateDO">
+        SELECT *
+        FROM order_create
+        WHERE order_id = #{orderId}
+    </select>
+
+
+    <!-- 根据 order_id 查询 -->
+    <select id="selectMatchByOrderId" parameterType="string" resultType="top.rangming.nrv.module.nrv.admin.dal.dataobject.order.OrderMatchDO">
+        SELECT *
+        FROM order_match
+        WHERE order_id = #{orderId}
+    </select>
+
+    <!-- 新增：批量查询订单创建信息 -->
+    <select id="selectCreateByOrderIds" resultType="top.rangming.nrv.module.nrv.admin.dal.dataobject.order.OrderCreateDO">
+        SELECT * FROM order_create
+        WHERE order_id IN
+        <foreach collection="orderIds" item="orderId" open="(" separator="," close=")">
+            #{orderId}
+        </foreach>
+    </select>
+
+
+</mapper>

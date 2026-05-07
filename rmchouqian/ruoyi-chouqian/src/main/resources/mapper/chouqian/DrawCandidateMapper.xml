@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.chouqian.mapper.DrawCandidateMapper">
+    
+    <resultMap type="DrawCandidate" id="DrawCandidateResult">
+        <result property="projectId"    column="project_id"    />
+        <result property="candidateId"    column="candidate_id"    />
+        <result property="position"    column="position"    />
+        <result property="phone"    column="phone"    />
+        <result property="name"    column="name"    />
+        <result property="sex"    column="sex"    />
+        <result property="department"    column="department"    />
+        <result property="drawDate"    column="draw_date"    />
+        <result property="id"    column="id"    />
+    </resultMap>
+
+    <sql id="selectDrawCandidateVo">
+        select project_id, candidate_id, position, phone, name, sex, department, draw_date, id from draw_candidate
+    </sql>
+
+    <select id="selectDrawCandidateList" parameterType="DrawCandidate" resultMap="DrawCandidateResult">
+        <include refid="selectDrawCandidateVo"/>
+        <where>  
+            <if test="projectId != null  and projectId != ''"> and project_id = #{projectId}</if>
+            <if test="candidateId != null "> and candidate_id = #{candidateId}</if>
+            <if test="position != null  and position != ''"> and position = #{position}</if>
+            <if test="phone != null  and phone != ''"> and phone = #{phone}</if>
+            <if test="name != null  and name != ''"> and name like concat('%', #{name}, '%')</if>
+            <if test="sex != null  and sex != ''"> and sex = #{sex}</if>
+            <if test="department != null  and department != ''"> and department = #{department}</if>
+            <if test="drawDate != null "> and draw_date = #{drawDate}</if>
+        </where>
+    </select>
+    
+    <select id="selectDrawCandidateById" parameterType="Long" resultMap="DrawCandidateResult">
+        <include refid="selectDrawCandidateVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertDrawCandidate" parameterType="DrawCandidate" useGeneratedKeys="true" keyProperty="id">
+        insert into draw_candidate
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="projectId != null and projectId != ''">project_id,</if>
+            <if test="candidateId != null">candidate_id,</if>
+            <if test="position != null">position,</if>
+            <if test="phone != null">phone,</if>
+            <if test="name != null">name,</if>
+            <if test="sex != null">sex,</if>
+            <if test="department != null">department,</if>
+            <if test="drawDate != null">draw_date,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="projectId != null and projectId != ''">#{projectId},</if>
+            <if test="candidateId != null">#{candidateId},</if>
+            <if test="position != null">#{position},</if>
+            <if test="phone != null">#{phone},</if>
+            <if test="name != null">#{name},</if>
+            <if test="sex != null">#{sex},</if>
+            <if test="department != null">#{department},</if>
+            <if test="drawDate != null">#{drawDate},</if>
+         </trim>
+    </insert>
+
+    <update id="updateDrawCandidate" parameterType="DrawCandidate">
+        update draw_candidate
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="projectId != null and projectId != ''">project_id = #{projectId},</if>
+            <if test="candidateId != null">candidate_id = #{candidateId},</if>
+            <if test="position != null">position = #{position},</if>
+            <if test="phone != null">phone = #{phone},</if>
+            <if test="name != null">name = #{name},</if>
+            <if test="sex != null">sex = #{sex},</if>
+            <if test="department != null">department = #{department},</if>
+            <if test="drawDate != null">draw_date = #{drawDate},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteDrawCandidateById" parameterType="Long">
+        delete from draw_candidate where id = #{id}
+    </delete>
+
+    <delete id="deleteDrawCandidateByIds" parameterType="String">
+        delete from draw_candidate where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

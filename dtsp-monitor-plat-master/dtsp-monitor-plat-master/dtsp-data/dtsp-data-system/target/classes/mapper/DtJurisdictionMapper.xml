@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dtsp.monitor.data.system.pub.mapper.DtJurisdictionMapper">
+    
+    <resultMap type="DtJurisdiction" id="DtJurisdictionResult">
+        <result property="jurid"    column="jurid"    />
+        <result property="jurname"    column="jurname"    />
+        <result property="fjurid"    column="fjurid"    />
+        <result property="parentName" column="parent_name" />
+        <result property="longitude" column="longitude" />
+        <result property="latitude" column="latitude" />
+    </resultMap>
+
+    <sql id="selectDtJurisdictionVo">
+        select jurid, jurname, fjurid, longitude, latitude from dt_jurisdiction
+    </sql>
+
+    <select id="selectDtJurisdictionList" parameterType="DtJurisdiction" resultMap="DtJurisdictionResult">
+        <include refid="selectDtJurisdictionVo"/>
+        <where>
+            <if test="jurname != null  and jurname != ''"> and jurname like concat(concat('%', #{jurname}), '%')</if>
+            <if test="fjurid != null "> and fjurid = #{fjurid}</if>
+            <if test="jurids != null and jurids.size() > 0 "> and jurid in
+                <foreach item="jurid" collection="jurids" open="(" separator="," close=")">
+                    #{jurid}
+                </foreach>
+            </if>
+        </where>
+        order by fjurid
+    </select>
+    
+    <select id="selectDtJurisdictionByJurid" parameterType="Long" resultMap="DtJurisdictionResult">
+        select t.jurid, t.jurname, t.fjurid, t.longitude, t.latitude, p.jurname as parent_name
+        from dt_jurisdiction t
+        left join dt_jurisdiction p on p.jurid = t.fjurid
+        where t.jurid = #{jurid}
+    </select>
+        
+    <insert id="insertDtJurisdiction" useGeneratedKeys="true" keyProperty="jurid" parameterType="DtJurisdiction">
+        insert into dt_jurisdiction
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="jurid != null">jurid,</if>
+            <if test="jurname != null and jurname != ''">jurname,</if>
+            <if test="fjurid != null">fjurid,</if>
+            <if test="longitude != null and longitude != ''">longitude,</if>
+            <if test="latitude != null and latitude != ''">latitude,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="jurid != null">#{jurid},</if>
+            <if test="jurname != null and jurname != ''">#{jurname},</if>
+            <if test="fjurid != null">#{fjurid},</if>
+            <if test="longitude != null and longitude != ''">#{longitude},</if>
+            <if test="latitude != null and latitude != ''">#{latitude},</if>
+        </trim>
+    </insert>
+
+    <update id="updateDtJurisdiction" parameterType="DtJurisdiction">
+        update dt_jurisdiction
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="jurname != null and jurname != ''">jurname = #{jurname},</if>
+            <if test="fjurid != null">fjurid = #{fjurid},</if>
+            <if test="longitude != null and longitude != ''">longitude = #{longitude},</if>
+            <if test="latitude != null and latitude != ''">latitude = #{latitude},</if>
+        </trim>
+        where jurid = #{jurid}
+    </update>
+
+    <delete id="deleteDtJurisdictionByJurid" parameterType="Long">
+        delete from dt_jurisdiction where jurid = #{jurid}
+    </delete>
+
+    <delete id="deleteDtJurisdictionByJurids" parameterType="String">
+        delete from dt_jurisdiction where jurid in 
+        <foreach item="jurid" collection="array" open="(" separator="," close=")">
+            #{jurid}
+        </foreach>
+    </delete>
+    <select id="init" parameterType="Long" resultType="Long">
+        SELECT @ids := #{jurid}
+    </select>
+
+    <select id="selectChiledcodeList" parameterType="Long" resultMap="DtJurisdictionResult">
+        SELECT t.* FROM
+            (SELECT
+                 @ids AS ids,
+                 ( SELECT @ids := GROUP_CONCAT( jurid ) FROM dt_jurisdiction WHERE FIND_IN_SET( fjurid, @ids ) ) AS cids
+            FROM dt_jurisdiction
+        WHERE @ids IS NOT NULL AND @ids := #{jurid}
+            ) id,
+            dt_jurisdiction t
+        WHERE FIND_IN_SET(t.jurid,id.ids)
+    </select>
+
+    <select id="selectJuridsByUserid" parameterType="map" resultType="Long">
+        SELECT jurid FROM dt_user_jurisdiction where user_id = #{userId}
+    </select>
+</mapper>

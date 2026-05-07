@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org" xmlns:shiro="http://www.pollix.at/thymeleaf/shiro">
+<head>
+    <th:block th:include="include :: header('管辖区路面培训路段列表')" />
+</head>
+<body class="gray-bg">
+     <div class="container-div">
+        <div class="row">
+            <div class="col-sm-12 search-collapse">
+                <form id="formId">
+                    <div class="select-list">
+                        <ul>
+                            <li>
+                                <label>管辖机构：</label>
+                                <input type="hidden" id="juridId" name="juridId" th:value="${jurid}"/>
+                                <input type="text" name="jurname" th:value="${jurname}"/>
+                            </li>
+                            <li>
+                                <label>路段名称：</label>
+                                <input type="text" name="regionName"/>
+                            </li>
+
+                            <li>
+                                <a class="btn btn-primary btn-rounded btn-sm" onclick="$.table.search()"><i class="fa fa-search"></i>&nbsp;搜索</a>
+                                <a class="btn btn-warning btn-rounded btn-sm" onclick="$.form.reset()"><i class="fa fa-refresh"></i>&nbsp;重置</a>
+                            </li>
+                        </ul>
+                    </div>
+                </form>
+            </div>
+
+            <div class="btn-group-sm" id="toolbar" role="group">
+                <a class="btn btn-success" onclick="add()" shiro:hasPermission="core:jurisdictionRegion:add">
+                    <i class="fa fa-plus"></i> 添加
+                </a>
+                <a class="btn btn-primary single disabled" onclick="$.operate.edit()" shiro:hasPermission="core:jurisdictionRegion:edit">
+                    <i class="fa fa-edit"></i> 修改
+                </a>
+                <a class="btn btn-danger multiple disabled" onclick="$.operate.removeAll()" shiro:hasPermission="core:jurisdictionRegion:remove">
+                    <i class="fa fa-remove"></i> 删除
+                </a>
+                <a class="btn btn-warning" onclick="$.table.exportExcel()" shiro:hasPermission="core:jurisdictionRegion:export">
+                    <i class="fa fa-download"></i> 导出
+                </a>
+            </div>
+            <div class="col-sm-12 select-table table-striped">
+                <table id="bootstrap-table"></table>
+            </div>
+        </div>
+    </div>
+    <th:block th:include="include :: footer" />
+    <script th:inline="javascript">
+        var editFlag = [[${@permission.hasPermi('core:jurisdictionRegion:edit')}]];
+        var removeFlag = [[${@permission.hasPermi('core:jurisdictionRegion:remove')}]];
+        var prefix = ctx + "core/jurisdictionRegion";
+
+        $(function() {
+            var options = {
+                url: prefix + "/list",
+                createUrl: prefix + "/add/{id}",
+                updateUrl: prefix + "/edit/{id}",
+                removeUrl: prefix + "/remove",
+                exportUrl: prefix + "/export",
+                queryParams: queryParams,
+                modalName: "管辖区路面培训路段",
+                columns: [{
+                    checkbox: true
+                },
+                {
+                    field: 'id',
+                    title: '序号',
+                    visible: false
+                },
+                {
+                    field: 'juridId',
+                    title: '管辖机构ID',
+                    visible: false
+                },
+                {
+                    field: 'jurname',
+                    title: '管辖机构'
+                },
+                {
+                    field: 'regionName',
+                    title: '路段区域名称'
+                },
+                {
+                    field: 'coordinates',
+                    title: '坐标集',
+                    visible: false
+                },
+                {
+                    field: 'createTime',
+                    title: '创建时间',
+                    visible: true
+                },
+                {
+                    field: 'createBy',
+                    title: '创建人',
+                    visible: true
+                },
+                {
+                    field: 'updateTime',
+                    title: '更新时间',
+                    visible: true
+                },
+                {
+                    field: 'updateBy',
+                    title: '更新人',
+                    visible: true
+                },
+                {
+                    field: 'deletedAt',
+                    title: '删除时间',
+                    visible: false
+                },
+                {
+                    field: 'delstatus',
+                    title: '删除状态',
+                    visible: false
+                },
+                {
+                    title: '操作',
+                    align: 'center',
+                    formatter: function(value, row, index) {
+                        var actions = [];
+                        actions.push('<a class="btn btn-success btn-xs ' + editFlag + '" href="javascript:void(0)" onclick="$.operate.edit(\'' + row.id + '\')"><i class="fa fa-edit"></i>编辑</a> ');
+                        actions.push('<a class="btn btn-danger btn-xs ' + removeFlag + '" href="javascript:void(0)" onclick="$.operate.remove(\'' + row.id + '\')"><i class="fa fa-remove"></i>删除</a>');
+                        return actions.join('');
+                    }
+                }]
+            };
+            $.table.init(options);
+        });
+        function queryParams(params) {
+            var search = $.table.queryParams(params);
+            search.juridId = $("#juridId").val();
+            return search;
+        }
+        function add() {
+            var juridId = $("#juridId").val();
+            $.operate.add(juridId);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org" >
+<head>
+    <th:block th:include="include :: header('新增学员阶段培训')" />
+    <th:block th:include="include :: datetimepicker-css" />
+</head>
+<body class="white-bg">
+    <div class="wrapper wrapper-content animated fadeInRight ibox-content">
+        <form class="form-horizontal m" id="form-teachSubject-add">
+            <div class="form-group">    
+                <label class="col-sm-3 control-label is-required">培训机构编号：</label>
+                <div class="col-sm-8">
+                    <input name="inscode" class="form-control" type="text" required>
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label">驾校名称：</label>
+                <div class="col-sm-8">
+                    <input name="schoolName" class="form-control" type="text">
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label is-required">学员编号：</label>
+                <div class="col-sm-8">
+                    <input name="stunum" class="form-control" type="text" required>
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label is-required">学员姓名：</label>
+                <div class="col-sm-8">
+                    <input name="studentName" class="form-control" type="text" required>
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label is-required">学员身份证号：</label>
+                <div class="col-sm-8">
+                    <input name="idcard" class="form-control" type="text" required>
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label is-required">培训部分：1:第一部分；2:第二部分；3:第三部分；4:第四部分：</label>
+                <div class="col-sm-8">
+                    <select name="subject" class="form-control m-b" th:with="type=${@dict.getType('dt_teach_subject_subject')}" required>
+                        <option th:each="dict : ${type}" th:text="${dict.dictLabel}" th:value="${dict.dictValue}"></option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label">培训部分总学时：</label>
+                <div class="col-sm-8">
+                    <input name="totaltime" class="form-control" type="text">
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label">实车教学学时：</label>
+                <div class="col-sm-8">
+                    <input name="vehicletime" class="form-control" type="text">
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label">课堂教学学时：</label>
+                <div class="col-sm-8">
+                    <input name="classtime" class="form-control" type="text">
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label">模拟器教学学时：</label>
+                <div class="col-sm-8">
+                    <input name="simulatortime" class="form-control" type="text">
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label">远程教学学时：</label>
+                <div class="col-sm-8">
+                    <input name="networktime" class="form-control" type="text">
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label">培训车型：00-无，01- A1，02-A2，03-A3，11-B1，12-B2，21-C1，22-C2，23-C3，24-C4，25-C5，31-D，32-E，33-F，41-M，42-N，43-P：</label>
+                <div class="col-sm-8">
+                    <select name="teachtype" class="form-control m-b" th:with="type=${@dict.getType('dt_teach_subject_teachtype')}">
+                        <option th:each="dict : ${type}" th:text="${dict.dictLabel}" th:value="${dict.dictValue}"></option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label is-required">单位：分钟，本次上报本培训部分的初审总学时：</label>
+                <div class="col-sm-8">
+                    <input name="duration" class="form-control" type="text" required>
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label">考核结果：</label>
+                <div class="col-sm-8">
+                    <input name="examresult" class="form-control" type="text">
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label">培训里程,非第三部分时可置“0”：</label>
+                <div class="col-sm-8">
+                    <input name="mileage" class="form-control" type="text">
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label">电子培训部分记录表PDF文件ID：</label>
+                <div class="col-sm-8">
+                    <input name="pdfid" class="form-control" type="text">
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label">培训机构电子签章数据：</label>
+                <div class="col-sm-8">
+                    <input name="esignature" class="form-control" type="text">
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label">学时组成 1：实车教学；2：课堂教学；3：模拟器教学；4：远程教学；5：混合：</label>
+                <div class="col-sm-8">
+                    <select name="rectype" class="form-control m-b" th:with="type=${@dict.getType('dt_teach_subject_rectype')}">
+                        <option th:each="dict : ${type}" th:text="${dict.dictLabel}" th:value="${dict.dictValue}"></option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-sm-3 control-label">学时记录编号：</label>
+                <div class="col-sm-8">
+                    <textarea name="recArray" class="form-control"></textarea>
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label">监管复核状态 0-待复核 1-人工已复核  2-自动已复核dict_review_status：</label>
+                <div class="col-sm-8">
+                    <div class="radio-box" th:each="dict : ${@dict.getType('dt_teach_subject_check_status')}">
+                        <input type="radio" th:id="${'checkStatus_' + dict.dictCode}" name="checkStatus" th:value="${dict.dictValue}" th:checked="${dict.default}">
+                        <label th:for="${'checkStatus_' + dict.dictCode}" th:text="${dict.dictLabel}"></label>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label">复审状态 0-待复审 1-人工复审 2-自动复审：</label>
+                <div class="col-sm-8">
+                    <select name="isReview" class="form-control m-b" th:with="type=${@dict.getType('dt_teach_subject_is_review')}">
+                        <option th:each="dict : ${type}" th:text="${dict.dictLabel}" th:value="${dict.dictValue}"></option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label">学时是否上报交管 1：是，0：否：</label>
+                <div class="col-sm-8">
+                    <select name="isReport" class="form-control m-b" th:with="type=${@dict.getType('dt_teach_subject_is_report')}">
+                        <option th:each="dict : ${type}" th:text="${dict.dictLabel}" th:value="${dict.dictValue}"></option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label">阶段学时通过审核标志:0：不通过；1：通过：</label>
+                <div class="col-sm-8">
+                    <select name="valid" class="form-control m-b" th:with="type=${@dict.getType('dt_teach_subject_valid')}">
+                        <option th:each="dict : ${type}" th:text="${dict.dictLabel}" th:value="${dict.dictValue}"></option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label">本次的审核认可总学时，单位min：</label>
+                <div class="col-sm-8">
+                    <input name="validTime" class="form-control" type="text">
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label">本培训部分需要补学的学时，单位min：</label>
+                <div class="col-sm-8">
+                    <input name="needFulTime" class="form-control" type="text">
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label">本次的审核合格总学时，单位min：</label>
+                <div class="col-sm-8">
+                    <input name="qualifiedDuration" class="form-control" type="text">
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label">本次的审核不合格总学时，n分钟：</label>
+                <div class="col-sm-8">
+                    <input name="totalInvalidTime" class="form-control" type="text">
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label">审查时间：</label>
+                <div class="col-sm-8">
+                    <div class="input-group date">
+                        <input name="checkedAt" class="form-control" placeholder="yyyy-MM-dd" type="text">
+                        <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label">删除时间：</label>
+                <div class="col-sm-8">
+                    <div class="input-group date">
+                        <input name="deletedAt" class="form-control" placeholder="yyyy-MM-dd" type="text">
+                        <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+    <th:block th:include="include :: footer" />
+    <th:block th:include="include :: datetimepicker-js" />
+    <script th:inline="javascript">
+        var prefix = ctx + "core/teachSubject"
+        $("#form-teachSubject-add").validate({
+            focusCleanup: true
+        });
+
+        function submitHandler() {
+            if ($.validate.form()) {
+                $.operate.save(prefix + "/add", $('#form-teachSubject-add').serialize());
+            }
+        }
+
+        $("input[name='checkedAt']").datetimepicker({
+            format: "yyyy-mm-dd",
+            minView: "month",
+            autoclose: true
+        });
+
+        $("input[name='deletedAt']").datetimepicker({
+            format: "yyyy-mm-dd",
+            minView: "month",
+            autoclose: true
+        });
+    </script>
+</body>
+</html>

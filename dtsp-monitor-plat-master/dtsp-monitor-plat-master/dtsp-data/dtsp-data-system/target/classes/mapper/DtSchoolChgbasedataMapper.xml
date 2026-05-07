@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dtsp.monitor.data.system.pub.mapper.DtSchoolChgbasedataMapper">
+
+    <resultMap type="DtSchoolChgbasedata" id="DtSchoolChgbasedataResult">
+        <result property="id"    column="id"    />
+        <result property="inscode"    column="inscode"    />
+        <result property="chgtype"    column="chgtype"    />
+        <result property="basecode"    column="basecode"    />
+        <result property="chgTime"    column="chg_time"    />
+        <result property="oldData"    column="old_data"    />
+        <result property="newData"    column="new_data"    />
+        <result property="sourcesType"    column="sources_type"    />
+        <result property="updateBy"    column="update_by"    />
+    </resultMap>
+
+    <sql id="selectDtSchoolChgbasedataVo">
+        select id, inscode, chgtype, basecode, chg_time, old_data, new_data, sources_type, update_by from dt_school_chgbasedata
+    </sql>
+
+    <select id="selectDtSchoolChgbasedataList" parameterType="DtSchoolChgbasedata" resultMap="DtSchoolChgbasedataResult">
+        <include refid="selectDtSchoolChgbasedataVo"/>
+        <where>
+            <if test="inscode != null  and inscode != ''"> and inscode = #{inscode}</if>
+            <if test="chgtype != null  and chgtype != ''"> and chgtype = #{chgtype}</if>
+            <if test="basecode != null  and basecode != ''"> and basecode = #{basecode}</if>
+            <if test="chgTime != null "> and chg_time = #{chgTime}</if>
+            <if test="oldData != null  and oldData != ''"> and old_data = #{oldData}</if>
+            <if test="newData != null  and newData != ''"> and new_data = #{newData}</if>
+            <if test="sourcesType != null "> and sources_type = #{sourcesType}</if>
+        </where>
+    </select>
+
+    <select id="selectDtSchoolChgbasedataById" parameterType="Long" resultMap="DtSchoolChgbasedataResult">
+        <include refid="selectDtSchoolChgbasedataVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertDtSchoolChgbasedata" parameterType="DtSchoolChgbasedata">
+        insert into dt_school_chgbasedata
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="inscode != null and inscode != ''">inscode,</if>
+            <if test="chgtype != null and chgtype != ''">chgtype,</if>
+            <if test="basecode != null and basecode != ''">basecode,</if>
+            <if test="chgTime != null">chg_time,</if>
+            <if test="oldData != null and oldData != ''">old_data,</if>
+            <if test="newData != null and newData != ''">new_data,</if>
+            <if test="sourcesType != null">sources_type,</if>
+            <if test="updateBy != null">update_by,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="inscode != null and inscode != ''">#{inscode},</if>
+            <if test="chgtype != null and chgtype != ''">#{chgtype},</if>
+            <if test="basecode != null and basecode != ''">#{basecode},</if>
+            <if test="chgTime != null">#{chgTime},</if>
+            <if test="oldData != null and oldData != ''">#{oldData},</if>
+            <if test="newData != null and newData != ''">#{newData},</if>
+            <if test="sourcesType != null">#{sourcesType},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+        </trim>
+    </insert>
+
+    <update id="updateDtSchoolChgbasedata" parameterType="DtSchoolChgbasedata">
+        update dt_school_chgbasedata
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="inscode != null and inscode != ''">inscode = #{inscode},</if>
+            <if test="chgtype != null and chgtype != ''">chgtype = #{chgtype},</if>
+            <if test="basecode != null and basecode != ''">basecode = #{basecode},</if>
+            <if test="chgTime != null">chg_time = #{chgTime},</if>
+            <if test="oldData != null and oldData != ''">old_data = #{oldData},</if>
+            <if test="newData != null and newData != ''">new_data = #{newData},</if>
+            <if test="sourcesType != null">sources_type = #{sourcesType},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteDtSchoolChgbasedataById" parameterType="Long">
+        delete from dt_school_chgbasedata where id = #{id}
+    </delete>
+
+    <delete id="deleteDtSchoolChgbasedataByIds" parameterType="String">
+        delete from dt_school_chgbasedata where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dtsp.monitor.data.system.pub.mapper.DtTeachSubjectReexamMapper">
+    
+    <resultMap type="DtTeachSubjectReexam" id="DtTeachSubjectReexamResult">
+        <result property="id"    column="id"    />
+        <result property="unionId"    column="union_id"    />
+        <result property="checkFlag"    column="check_flag"    />
+        <result property="createdAt"    column="created_at"    />
+        <result property="updatedAt"    column="updated_at"    />
+        <result property="deletedAt"    column="deleted_at"    />
+        <result property="userName"    column="user_name"    />
+        <result property="reason"    column="reason"    />
+    </resultMap>
+
+    <sql id="selectDtTeachSubjectReexamVo">
+        select id, check_flag, union_id, created_at, updated_at, deleted_at, user_name, reason from dt_teach_subject_reexam
+    </sql>
+
+    <select id="selectDtTeachSubjectReexamList" parameterType="DtTeachSubjectReexam" resultMap="DtTeachSubjectReexamResult">
+        <include refid="selectDtTeachSubjectReexamVo"/>
+        <where>
+            <if test="unionId != null "> and union_id = #{unionId}</if>
+            <if test="checkFlag != null and checkFlag != ''"> and check_flag = #{checkFlag}</if>
+            <if test="createdAt != null "> and created_at = #{createdAt}</if>
+            <if test="updatedAt != null "> and updated_at = #{updatedAt}</if>
+            <if test="deletedAt != null "> and deleted_at = #{deletedAt}</if>
+            <if test="userName != null  and userName != ''"> and user_name like concat(concat('%', #{userName}), '%')</if>
+        </where>
+        order by id desc
+    </select>
+    
+    <select id="selectDtTeachSubjectReexamById" parameterType="Long" resultMap="DtTeachSubjectReexamResult">
+        <include refid="selectDtTeachSubjectReexamVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertDtTeachSubjectReexam" parameterType="DtTeachSubjectReexam">
+        insert into dt_teach_subject_reexam
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="unionId != null">union_id,</if>
+            <if test="checkFlag != null">check_flag,</if>
+            created_at,
+            updated_at,
+            <if test="deletedAt != null">deleted_at,</if>
+            <if test="userName != null">user_name,</if>
+            <if test="reason != null">reason,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="unionId != null">#{unionId},</if>
+            <if test="checkFlag != null">#{checkFlag},</if>
+            now(),
+            now(),
+            <if test="deletedAt != null">#{deletedAt},</if>
+            <if test="userName != null">#{userName},</if>
+            <if test="reason != null">#{reason},</if>
+         </trim>
+    </insert>
+
+    <update id="updateDtTeachSubjectReexam" parameterType="DtTeachSubjectReexam">
+        update dt_teach_subject_reexam
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="unionId != null">union_id = #{unionId},</if>
+            <if test="checkFlag != null">check_flag = #{checkFlag},</if>
+            <if test="createdAt != null">created_at = #{createdAt},</if>
+            updated_at = now(),
+            <if test="deletedAt != null">deleted_at = #{deletedAt},</if>
+            <if test="userName != null">user_name = #{userName},</if>
+            <if test="reason != null">reason = #{reason},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteDtTeachSubjectReexamById" parameterType="Long">
+        delete from dt_teach_subject_reexam where id = #{id}
+    </delete>
+
+    <delete id="deleteDtTeachSubjectReexamByIds" parameterType="String">
+        delete from dt_teach_subject_reexam where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

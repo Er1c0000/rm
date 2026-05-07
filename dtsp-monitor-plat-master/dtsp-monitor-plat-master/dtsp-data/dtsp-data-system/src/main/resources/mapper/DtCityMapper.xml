@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dtsp.monitor.data.system.pub.mapper.DtCityMapper">
+
+    <resultMap type="DtCity" id="DtCityResult">
+        <result property="id" column="id"/>
+        <result property="code" column="code"/>
+        <result property="name" column="name"/>
+        <result property="parentCode" column="parent_code"/>
+        <result property="letter" column="letter"/>
+        <result property="parentName" column="parent_name"/>
+        <result property="citylevel" column="citylevel"/>
+    </resultMap>
+
+    <sql id="selectDtCityVo">
+        select id, code, name, parent_code, letter, citylevel from dt_city
+    </sql>
+
+    <select id="selectDtCityList" parameterType="DtCity" resultMap="DtCityResult">
+        <include refid="selectDtCityVo"/>
+        <where>
+            <if test="code != null  and code != ''">and code = #{code}</if>
+            <if test="name != null  and name != ''">and name like concat(concat('%', #{name}), '%')</if>
+            <if test="parentCode != null  and parentCode != ''">and parent_code = #{parentCode}</if>
+            <if test="letter != null  and letter != ''">and letter = #{letter}</if>
+            <if test="citylevel != null  and citylevel != ''">and citylevel = #{citylevel}</if>
+        </where>
+        order by code asc
+    </select>
+
+    <select id="selectDtCityById" parameterType="Long" resultMap="DtCityResult">
+        select t.id, t.code, t.name, t.parent_code, t.letter, t.citylevel, p.name as parent_name
+        from dt_city t
+        left join dt_city p on p.id = t.parent_code
+        where t.id = #{id}
+    </select>
+
+    <insert id="insertDtCity" parameterType="DtCity">
+        insert into dt_city
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="code != null and code != ''">code,</if>
+            <if test="name != null and name != ''">name,</if>
+            <if test="parentCode != null and parentCode != ''">parent_code,</if>
+            <if test="letter != null">letter,</if>
+            <if test="citylevel != null">citylevel,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="code != null and code != ''">#{code},</if>
+            <if test="name != null and name != ''">#{name},</if>
+            <if test="parentCode != null and parentCode != ''">#{parentCode},</if>
+            <if test="letter != null">#{letter},</if>
+            <if test="citylevel != null">#{citylevel},</if>
+        </trim>
+    </insert>
+
+    <update id="updateDtCity" parameterType="DtCity">
+        update dt_city
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="code != null and code != ''">code = #{code},</if>
+            <if test="name != null and name != ''">name = #{name},</if>
+            <if test="parentCode != null and parentCode != ''">parent_code = #{parentCode},</if>
+            <if test="letter != null">letter = #{letter},</if>
+            <if test="citylevel != null">citylevel = #{citylevel},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteDtCityById" parameterType="Long">
+        delete from dt_city where id = #{id}
+    </delete>
+
+    <delete id="deleteDtCityByIds" parameterType="String">
+        delete from dt_city where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <select id="selectCity" resultType="Map" parameterType="java.lang.String">
+        SELECT t1.`code` AS cityCode,t1.`name` AS cityName,
+	           t2.`code` AS proCode,t2.`name` AS proName
+        FROM dt_city t1,(SELECT CODE, NAME FROM dt_city) AS t2
+      WHERE
+	         t1.parent_code = t2. CODE
+         AND t1. CODE = #{code}
+    </select>
+
+    <select id="getCityByCode" parameterType="String" resultMap="DtCityResult">
+        select t.id, t.code, t.name, t.parent_code, t.letter, t.citylevel
+        from dt_city t
+        where t.code = #{code}
+    </select>
+
+    <select id="selectCityByCodes" parameterType="String" resultMap="DtCityResult">
+        select t.id, t.code, t.name, t.parent_code, t.letter, t.citylevel
+        from dt_city t
+        where t.code in
+        <foreach item="code" collection="codes" open="(" separator="," close=")">
+            #{code}
+        </foreach>
+        order by code asc
+    </select>
+</mapper>

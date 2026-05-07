@@ -1,0 +1,39 @@
+package top.rangming.dt.server;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+/**
+ * 项目的启动类
+ *
+ * 如果你碰到启动的问题，请认真阅读 https://doc.iocoder.cn/quick-start/ 文章
+ * 如果你碰到启动的问题，请认真阅读 https://doc.iocoder.cn/quick-start/ 文章
+ * 如果你碰到启动的问题，请认真阅读 https://doc.iocoder.cn/quick-start/ 文章
+ *
+ * @author 芋道源码
+ */
+@SuppressWarnings("SpringComponentScan") // 忽略 IDEA 无法识别 ${rangming.info.base-package}
+@SpringBootApplication(scanBasePackages = {"${rangming.info.base-package}.server", "${rangming.info.base-package}.module"},
+        excludeName = {
+            // RPC 相关
+//            "org.springframework.cloud.openfeign.FeignAutoConfiguration",
+//            "top.rangming.dt.module.system.framework.rpc.config.RpcConfiguration"
+        })
+public class RangmingServerApplication {
+
+    public static void main(String[] args) {
+        // 如果你碰到启动的问题，请认真阅读 https://doc.iocoder.cn/quick-start/ 文章
+        // 如果你碰到启动的问题，请认真阅读 https://doc.iocoder.cn/quick-start/ 文章
+        // 如果你碰到启动的问题，请认真阅读 https://doc.iocoder.cn/quick-start/ 文章
+
+        SpringApplication.run(RangmingServerApplication.class, args);
+//        new SpringApplicationBuilder(RangmingServerApplication.class)
+//                .applicationStartup(new BufferingApplicationStartup(20480))
+//                .run(args);
+
+        // 如果你碰到启动的问题，请认真阅读 https://doc.iocoder.cn/quick-start/ 文章
+        // 如果你碰到启动的问题，请认真阅读 https://doc.iocoder.cn/quick-start/ 文章
+        // 如果你碰到启动的问题，请认真阅读 https://doc.iocoder.cn/quick-start/ 文章
+    }
+
+}

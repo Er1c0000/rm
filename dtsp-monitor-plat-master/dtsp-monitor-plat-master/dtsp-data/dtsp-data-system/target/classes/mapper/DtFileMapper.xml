@@ -1,0 +1,114 @@
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dtsp.monitor.data.system.pub.mapper.DtFileMapper">
+
+    <resultMap type="DtFile" id="DtFileResult">
+        <result property="id" column="id"/>
+        <result property="fileId" column="file_id"/>
+        <result property="fileSubject" column="file_subject"/>
+        <result property="fileType" column="file_type"/>
+        <result property="fileName" column="file_name"/>
+        <result property="filePath" column="file_path"/>
+        <result property="url" column="url"/>
+        <result property="createBy" column="create_by"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateBy" column="update_by"/>
+        <result property="updateTime" column="update_time"/>
+    </resultMap>
+
+    <sql id="selectDtFileVo">
+        select id, file_id, file_subject, file_type, file_name, file_path, url, create_by, create_time, update_by, update_time from dt_file
+    </sql>
+
+    <select id="selectDtFileList" parameterType="DtFile" resultMap="DtFileResult">
+        <include refid="selectDtFileVo"/>
+        <where>
+            <if test="fileId != null ">and file_id = #{fileId}</if>
+            <if test="fileSubject != null  and fileSubject != ''">and file_subject = #{fileSubject}</if>
+            <if test="fileType != null  and fileType != ''">and file_type = #{fileType}</if>
+            <if test="fileName != null  and fileName != ''">and file_name like concat(concat('%', #{fileName}), '%')
+            </if>
+            <if test="filePath != null  and filePath != ''">and file_path = #{filePath}</if>
+            <if test="url != null  and url != ''">and url = #{url}</if>
+        </where>
+    </select>
+
+    <select id="selectDtFileById" parameterType="Long" resultMap="DtFileResult">
+    </select>
+
+    <insert id="insertDtFile" parameterType="DtFile">
+        insert into dt_file
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="fileId != null">file_id,</if>
+            <if test="fileSubject != null and fileSubject != ''">file_subject,</if>
+            <if test="fileType != null and fileType != ''">file_type,</if>
+            <if test="fileName != null and fileName != ''">file_name,</if>
+            <if test="filePath != null">file_path,</if>
+            <if test="url != null">url,</if>
+            <if test="createBy != null and createBy != ''">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null and updateBy != ''">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="fileId != null">#{fileId},</if>
+            <if test="fileSubject != null and fileSubject != ''">#{fileSubject},</if>
+            <if test="fileType != null and fileType != ''">#{fileType},</if>
+            <if test="fileName != null and fileName != ''">#{fileName},</if>
+            <if test="filePath != null">#{filePath},</if>
+            <if test="url != null">#{url},</if>
+            <if test="createBy != null and createBy != ''">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null and updateBy != ''">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+        </trim>
+    </insert>
+
+    <update id="updateDtFile" parameterType="DtFile">
+        update dt_file
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="fileId != null">file_id = #{fileId},</if>
+            <if test="fileSubject != null and fileSubject != ''">file_subject = #{fileSubject},</if>
+            <if test="fileType != null and fileType != ''">file_type = #{fileType},</if>
+            <if test="fileName != null and fileName != ''">file_name = #{fileName},</if>
+            <if test="filePath != null">file_path = #{filePath},</if>
+            <if test="url != null">url = #{url},</if>
+            <if test="createBy != null and createBy != ''">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null and updateBy != ''">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteDtFileById" parameterType="Long">
+        delete from dt_file where id = #{id}
+    </delete>
+
+    <delete id="deleteDtFileByIds" parameterType="String">
+        delete from dt_file where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <select id="selectDtFileByFilId" parameterType="Long" resultMap="DtFileResult">
+        <include refid="selectDtFileVo"/>
+           where file_id = #{fileId}
+    </select>
+
+    <select id="queryByFileids" parameterType="String" resultMap="DtFileResult">
+        select id, file_id, file_subject, file_type, file_name, file_path, url, create_by, create_time, update_by, update_time
+        from dt_file
+        <where>
+            <if test="fileids != null and fileids.size() > 0 ">and file_id in
+                <foreach item="fileid" collection="fileids" open="(" separator="," close=")">
+                    #{fileid}
+                </foreach>
+            </if>
+        </where>
+    </select>
+</mapper>

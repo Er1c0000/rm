@@ -1,0 +1,30 @@
+package top.rangming.gs.infra.dal.mysql.demo;
+
+import java.util.*;
+
+import pojo.top.rangming.gs.framework.common.PageResult;
+import pojo.top.rangming.gs.framework.common.PageParam;
+import query.core.mybatis.top.rangming.gs.framework.LambdaQueryWrapperX;
+import mapper.core.mybatis.top.rangming.gs.framework.BaseMapperX;
+import top.rangming.gs.infra.dal.dataobject.demo.InfraStudentContactDO;
+import org.apache.ibatis.annotations.Mapper;
+
+/**
+ * 学生联系人 Mapper
+ *
+ * @author 芋道源码
+ */
+@Mapper
+public interface InfraStudentContactMapper extends BaseMapperX<InfraStudentContactDO> {
+
+    default PageResult<InfraStudentContactDO> selectPage(PageParam reqVO, Long studentId) {
+        return selectPage(reqVO, new LambdaQueryWrapperX<InfraStudentContactDO>()
+            .eq(InfraStudentContactDO::getStudentId, studentId)
+            .orderByDesc(InfraStudentContactDO::getId));
+    }
+
+    default int deleteByStudentId(Long studentId) {
+        return delete(InfraStudentContactDO::getStudentId, studentId);
+    }
+
+}

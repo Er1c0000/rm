@@ -1,0 +1,3 @@
+top.rangming.dt.framework.datapermission.config.RangmingDataPermissionAutoConfiguration
+top.rangming.dt.framework.datapermission.config.RangmingDeptDataPermissionAutoConfiguration
+top.rangming.dt.framework.datapermission.config.RangmingDataPermissionRpcAutoConfiguration

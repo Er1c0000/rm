@@ -1,0 +1,18 @@
+{
+  "groups": [
+    {
+      "name": "rangming.cache",
+      "type": "top.rangming.dt.framework.redis.config.RangmingCacheProperties",
+      "sourceType": "top.rangming.dt.framework.redis.config.RangmingCacheProperties"
+    }
+  ],
+  "properties": [
+    {
+      "name": "rangming.cache.redis-scan-batch-size",
+      "type": "java.lang.Integer",
+      "description": "redis scan 一次返回数量",
+      "sourceType": "top.rangming.dt.framework.redis.config.RangmingCacheProperties"
+    }
+  ],
+  "hints": []
+}

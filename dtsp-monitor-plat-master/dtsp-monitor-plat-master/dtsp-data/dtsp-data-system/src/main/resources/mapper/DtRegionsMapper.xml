@@ -1,0 +1,300 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dtsp.monitor.data.system.pub.mapper.DtRegionsMapper">
+    
+    <resultMap type="DtRegions" id="DtRegionsResult">
+        <result property="id"    column="id"    />
+        <result property="inscode"    column="inscode"    />
+        <result property="schoolName"    column="school_name"    />
+        <result property="seq"    column="seq"    />
+        <result property="regionsName"    column="regions_name"    />
+        <result property="album"    column="album"    />
+        <result property="address"    column="address"    />
+        <result property="area"    column="area"    />
+        <result property="type"    column="type"    />
+        <result property="vehicletype"    column="vehicletype"    />
+        <result property="polygon"    column="polygon"    />
+        <result property="totalvehnum"    column="totalvehnum"    />
+        <result property="curvehnum"    column="curvehnum"    />
+        <result property="siteType"    column="site_type"    />
+        <result property="sort"    column="sort"    />
+        <result property="syncStatus"    column="sync_status"    />
+        <result property="checkStatus"    column="check_status"    />
+        <result property="sourceType"    column="source_type"    />
+        <result property="commentNum"    column="comment_num"    />
+        <result property="commentScore"    column="comment_score"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="deletedAt"    column="deleted_at"    />
+        <result property="delstatus"    column="delstatus"    />
+        <result property="photourl"    column="photourl"    />
+        <result property="syncTime"    column="sync_time"    />
+        <result property="checkTime"    column="check_time"    />
+    </resultMap>
+
+    <sql id="selectDtRegionsVo">
+        select a.id, a.inscode, a.school_name, a.seq, a.regions_name, a.album, a.address, a.area, a.type,
+               a.vehicletype, a.polygon, a.totalvehnum, a.curvehnum, a.site_type, a.sort, a.sync_status,
+               a.check_status, a.source_type, a.comment_num, a.comment_score, a.create_time, a.create_by,
+               a.update_time, a.update_by, a.deleted_at, a.delstatus, a.sync_time, a.check_time,
+               b.url as photourl,
+               d.jurname
+        from dt_regions a
+        left join dt_file b on a.album = b.file_id
+        left join dt_school c on a.inscode = c.inscode
+        left join dt_jurisdiction d on c.jurid = d.jurid
+    </sql>
+
+    <select id="selectDtRegionsList" parameterType="DtRegions" resultMap="DtRegionsResult">
+        <include refid="selectDtRegionsVo"/>
+        <where>
+            and delstatus = '0'
+            <if test="inscode != null  and inscode != ''"> and a.inscode = #{inscode}</if>
+            <if test="schoolName != null  and schoolName != ''"> and a.school_name like concat(concat('%', #{schoolName}), '%')</if>
+            <if test="seq != null  and seq != ''"> and a.seq = #{seq}</if>
+            <if test="regionsName != null  and regionsName != ''"> and a.regions_name like concat(concat('%', #{regionsName}), '%')</if>
+            <if test="album != null  and album != ''"> and a.album = #{album}</if>
+            <if test="address != null  and address != ''"> and a.address = #{address}</if>
+            <if test="area != null  and area != ''"> and a.area = #{area}</if>
+            <if test="type != null "> and a.type = #{type}</if>
+            <if test="vehicletype != null  and vehicletype != ''"> and a.vehicletype = #{vehicletype}</if>
+            <if test="polygon != null  and polygon != ''"> and a.polygon = #{polygon}</if>
+            <if test="totalvehnum != null  and totalvehnum != ''"> and a.totalvehnum = #{totalvehnum}</if>
+            <if test="curvehnum != null  and curvehnum != ''"> and a.curvehnum = #{curvehnum}</if>
+            <if test="siteType != null "> and a.site_type = #{siteType}</if>
+            <if test="sort != null "> and a.sort = #{sort}</if>
+            <if test="syncStatus != null "> and a.sync_status = #{syncStatus}</if>
+            <if test="checkStatus != null "> and a.check_status = #{checkStatus}</if>
+            <if test="sourceType != null "> and a.source_type = #{sourceType}</if>
+            <if test="commentNum != null "> and a.comment_num = #{commentNum}</if>
+            <if test="commentScore != null "> and a.comment_score = #{commentScore}</if>
+            <if test="deletedAt != null "> and a.deleted_at = #{deletedAt}</if>
+            <if test="delstatus != null "> and a.delstatus = #{delstatus}</if>
+            <if test="ids != null and ids.length > 0 "> and a.id in
+                <foreach item="id" collection="ids" open="(" separator="," close=")">
+                    #{id}
+                </foreach>
+            </if>
+            <if test="jurids != null and jurids.size() > 0 "> and c.jurid in
+                <foreach item="jurid" collection="jurids" open="(" separator="," close=")">
+                    #{jurid}
+                </foreach>
+            </if>
+            <if test="schoolids != null and schoolids.size() > 0 ">and c.id in
+                <foreach item="schoolid" collection="schoolids" open="(" separator="," close=")">
+                    #{schoolid}
+                </foreach>
+            </if>
+            <if test="district != null  and district != ''"> and c.district = #{district}</if>
+        </where>
+    </select>
+    
+    <select id="selectDtRegionsById" parameterType="Long" resultMap="DtRegionsResult">
+        <include refid="selectDtRegionsVo"/>
+        where a.id = #{id}
+    </select>
+        
+    <insert id="insertDtRegions" parameterType="DtRegions">
+        insert into dt_regions
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="inscode != null and inscode != ''">inscode,</if>
+            <if test="schoolName != null">school_name,</if>
+            <if test="seq != null and seq != ''">seq,</if>
+            <if test="regionsName != null">regions_name,</if>
+            <if test="album != null">album,</if>
+            <if test="address != null and address != ''">address,</if>
+            <if test="area != null and area != ''">area,</if>
+            <if test="type != null">type,</if>
+            <if test="vehicletype != null and vehicletype != ''">vehicletype,</if>
+            <if test="polygon != null">polygon,</if>
+            <if test="totalvehnum != null">totalvehnum,</if>
+            <if test="curvehnum != null">curvehnum,</if>
+            <if test="siteType != null">site_type,</if>
+            <if test="sort != null">sort,</if>
+            <if test="syncStatus != null">sync_status,</if>
+            <if test="checkStatus != null">check_status,</if>
+            <if test="sourceType != null">source_type,</if>
+            <if test="commentNum != null">comment_num,</if>
+            <if test="commentScore != null">comment_score,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="deletedAt != null">deleted_at,</if>
+            <if test="delstatus != null">delstatus,</if>
+            <if test="fileId != null">file_id,</if>
+            <if test="syncTime != null">sync_time,</if>
+            <if test="checkTime != null">check_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="inscode != null and inscode != ''">#{inscode},</if>
+            <if test="schoolName != null">#{schoolName},</if>
+            <if test="seq != null and seq != ''">#{seq},</if>
+            <if test="regionsName != null">#{regionsName},</if>
+            <if test="album != null">#{album},</if>
+            <if test="address != null and address != ''">#{address},</if>
+            <if test="area != null and area != ''">#{area},</if>
+            <if test="type != null">#{type},</if>
+            <if test="vehicletype != null and vehicletype != ''">#{vehicletype},</if>
+            <if test="polygon != null">#{polygon},</if>
+            <if test="totalvehnum != null">#{totalvehnum},</if>
+            <if test="curvehnum != null">#{curvehnum},</if>
+            <if test="siteType != null">#{siteType},</if>
+            <if test="sort != null">#{sort},</if>
+            <if test="syncStatus != null">#{syncStatus},</if>
+            <if test="checkStatus != null">#{checkStatus},</if>
+            <if test="sourceType != null">#{sourceType},</if>
+            <if test="commentNum != null">#{commentNum},</if>
+            <if test="commentScore != null">#{commentScore},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="deletedAt != null">#{deletedAt},</if>
+            <if test="delstatus != null">#{delstatus},</if>
+            <if test="fileId != null">#{fileId},</if>
+            <if test="syncTime != null">#{syncTime},</if>
+            <if test="checkTime != null">#{checkTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateDtRegions" parameterType="DtRegions">
+        update dt_regions
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="inscode != null and inscode != ''">inscode = #{inscode},</if>
+            <if test="schoolName != null">school_name = #{schoolName},</if>
+            <if test="seq != null and seq != ''">seq = #{seq},</if>
+            <if test="regionsName != null">regions_name = #{regionsName},</if>
+            <if test="album != null">album = #{album},</if>
+            <if test="address != null and address != ''">address = #{address},</if>
+            <if test="area != null and area != ''">area = #{area},</if>
+            <if test="type != null">type = #{type},</if>
+            <if test="vehicletype != null and vehicletype != ''">vehicletype = #{vehicletype},</if>
+            <if test="polygon != null">polygon = #{polygon},</if>
+            <if test="totalvehnum != null">totalvehnum = #{totalvehnum},</if>
+            <if test="curvehnum != null">curvehnum = #{curvehnum},</if>
+            <if test="siteType != null">site_type = #{siteType},</if>
+            <if test="sort != null">sort = #{sort},</if>
+            <if test="syncStatus != null">sync_status = #{syncStatus},</if>
+            <if test="checkStatus != null">check_status = #{checkStatus},</if>
+            <if test="sourceType != null">source_type = #{sourceType},</if>
+            <if test="commentNum != null">comment_num = #{commentNum},</if>
+            <if test="commentScore != null">comment_score = #{commentScore},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="deletedAt != null">deleted_at = #{deletedAt},</if>
+            <if test="delstatus != null">delstatus = #{delstatus},</if>
+            <if test="fileId != null">file_id = #{fileId},</if>
+            <if test="syncTime != null">sync_time = #{syncTime},</if>
+            <if test="checkTime != null">check_time = #{checkTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteDtRegionsById" parameterType="Long">
+        update dt_regions set delstatus = '1' where id = #{id}
+    </delete>
+
+    <delete id="deleteDtRegionsByIds" parameterType="String">
+        update dt_regions set delstatus = '1' where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <select id="queryBySeq" parameterType="java.lang.String" resultMap="DtRegionsResult">
+        <include refid="selectDtRegionsVo"/>
+        where a.inscode = #{inscode} and  a.seq = #{seq}
+    </select>
+
+    <select id="queryRegionsByDistrict" resultType="com.dtsp.monitor.data.system.pub.Vo.RegionsDistrictVo">
+        SELECT a.seq,a.regions_name as regionsName,b.district,c.`name` AS districtName
+        FROM dt_regions a
+        LEFT JOIN dt_school b ON a.inscode = b.inscode
+        LEFT JOIN dt_city c ON b.district = c.`code`
+        WHERE a.delstatus = '0'
+          and b.district is not null
+          and a.inscode is not null
+          and a.type = 1
+        <if test="jurids != null and jurids.size() > 0 ">and b.jurid in
+            <foreach item="jurid" collection="jurids" open="(" separator="," close=")">
+                #{jurid}
+            </foreach>
+        </if>
+        <if test="schoolids != null and schoolids.size() > 0 ">and b.id in
+            <foreach item="schoolid" collection="schoolids" open="(" separator="," close=")">
+                #{schoolid}
+            </foreach>
+        </if>
+    </select>
+
+    <select id="calRegionCnt" resultType="java.lang.Integer">
+        SELECT count(1) FROM dt_regions a
+        LEFT JOIN dt_school b ON a.inscode = b.inscode
+        LEFT JOIN dt_city c ON b.district = c.`code`
+        WHERE a.delstatus = '0'
+          and b.district is not null
+          and a.inscode is not null
+          and a.type = 1
+        <if test="jurids != null and jurids.size() > 0 ">and b.jurid in
+            <foreach item="jurid" collection="jurids" open="(" separator="," close=")">
+                #{jurid}
+            </foreach>
+        </if>
+        <if test="schoolids != null and schoolids.size() > 0 ">and b.id in
+            <foreach item="schoolid" collection="schoolids" open="(" separator="," close=")">
+                #{schoolid}
+            </foreach>
+        </if>
+    </select>
+
+    <select id="queryRegionCheckByDistrict" resultType="java.lang.Long">
+        SELECT count(0) as regionCheck
+        FROM dt_regions a
+        LEFT JOIN dt_school b ON a.inscode = b.inscode
+        LEFT JOIN dt_city c ON b.district = c.`code`
+        WHERE a.delstatus = '0'
+        and b.district is not null
+        and a.inscode is not null
+        and a.type = 1 and a.check_status in( 1,2) and DATE(a.check_time) = CURDATE()
+        <if test="jurids != null and jurids.size() > 0 ">and b.jurid in
+            <foreach item="jurid" collection="jurids" open="(" separator="," close=")">
+                #{jurid}
+            </foreach>
+        </if>
+        <if test="schoolids != null and schoolids.size() > 0 ">and b.id in
+            <foreach item="schoolid" collection="schoolids" open="(" separator="," close=")">
+                #{schoolid}
+            </foreach>
+        </if>
+    </select>
+
+    <select id="queryRegionUnCheckByDistrict" resultType="java.lang.Long">
+        SELECT count(0) as regionUnCheck
+        FROM dt_regions a
+        LEFT JOIN dt_school b ON a.inscode = b.inscode
+        LEFT JOIN dt_city c ON b.district = c.`code`
+        WHERE a.delstatus = '0'
+        and b.district is not null
+        and a.inscode is not null
+        and a.type = 1 and a.check_status in( 0,3)
+        <if test="jurids != null and jurids.size() > 0 ">and b.jurid in
+            <foreach item="jurid" collection="jurids" open="(" separator="," close=")">
+                #{jurid}
+            </foreach>
+        </if>
+        <if test="schoolids != null and schoolids.size() > 0 ">and b.id in
+            <foreach item="schoolid" collection="schoolids" open="(" separator="," close=")">
+                #{schoolid}
+            </foreach>
+        </if>
+    </select>
+</mapper>

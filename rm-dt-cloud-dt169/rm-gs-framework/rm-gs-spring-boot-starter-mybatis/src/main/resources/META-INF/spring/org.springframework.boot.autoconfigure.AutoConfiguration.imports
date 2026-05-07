@@ -1,0 +1,3 @@
+top.rangming.gs.framework.datasource.config.RangmingDataSourceAutoConfiguration
+top.rangming.gs.framework.mybatis.config.RangmingMybatisAutoConfiguration
+top.rangming.gs.framework.translate.config.RangmingTranslateAutoConfiguration

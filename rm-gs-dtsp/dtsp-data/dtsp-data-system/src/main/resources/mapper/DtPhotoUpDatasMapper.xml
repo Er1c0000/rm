@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dtsp.monitor.data.system.pub.mapper.DtPhotoUpDatasMapper">
+    
+    <resultMap type="DtPhotoUpDatas" id="DtPhotoUpDatasResult">
+        <result property="id"    column="id"    />
+        <result property="mobileNo"    column="mobile_no"    />
+        <result property="terminalNo"    column="terminal_no"    />
+        <result property="photoNum"    column="photo_num"    />
+        <result property="createdAt"    column="created_at"    />
+        <result property="updatedAt"    column="updated_at"    />
+        <result property="deletedAt"    column="deleted_at"    />
+    </resultMap>
+
+    <sql id="selectDtPhotoUpDatasVo">
+        select id, mobile_no, terminal_no, photo_num, created_at, updated_at, deleted_at from dt_photo_up_datas
+    </sql>
+
+    <select id="selectDtPhotoUpDatasList" parameterType="DtPhotoUpDatas" resultMap="DtPhotoUpDatasResult">
+        <include refid="selectDtPhotoUpDatasVo"/>
+        <where>  
+            <if test="mobileNo != null  and mobileNo != ''"> and mobile_no = #{mobileNo}</if>
+            <if test="terminalNo != null  and terminalNo != ''"> and terminal_no = #{terminalNo}</if>
+            <if test="photoNum != null  and photoNum != ''"> and photo_num = #{photoNum}</if>
+            <if test="createdAt != null "> and created_at = #{createdAt}</if>
+            <if test="updatedAt != null "> and updated_at = #{updatedAt}</if>
+            <if test="deletedAt != null "> and deleted_at = #{deletedAt}</if>
+        </where>
+    </select>
+    
+    <select id="selectDtPhotoUpDatasById" parameterType="Long" resultMap="DtPhotoUpDatasResult">
+    </select>
+        
+    <insert id="insertDtPhotoUpDatas" parameterType="DtPhotoUpDatas">
+        insert into dt_photo_up_datas
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="mobileNo != null">mobile_no,</if>
+            <if test="terminalNo != null">terminal_no,</if>
+            <if test="photoNum != null">photo_num,</if>
+            <if test="createdAt != null">created_at,</if>
+            <if test="updatedAt != null">updated_at,</if>
+            <if test="deletedAt != null">deleted_at,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="mobileNo != null">#{mobileNo},</if>
+            <if test="terminalNo != null">#{terminalNo},</if>
+            <if test="photoNum != null">#{photoNum},</if>
+            <if test="createdAt != null">#{createdAt},</if>
+            <if test="updatedAt != null">#{updatedAt},</if>
+            <if test="deletedAt != null">#{deletedAt},</if>
+         </trim>
+    </insert>
+
+    <update id="updateDtPhotoUpDatas" parameterType="DtPhotoUpDatas">
+        update dt_photo_up_datas
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="mobileNo != null">mobile_no = #{mobileNo},</if>
+            <if test="terminalNo != null">terminal_no = #{terminalNo},</if>
+            <if test="photoNum != null">photo_num = #{photoNum},</if>
+            <if test="createdAt != null">created_at = #{createdAt},</if>
+            <if test="updatedAt != null">updated_at = #{updatedAt},</if>
+            <if test="deletedAt != null">deleted_at = #{deletedAt},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteDtPhotoUpDatasById" parameterType="Long">
+        delete from dt_photo_up_datas where id = #{id}
+    </delete>
+
+    <delete id="deleteDtPhotoUpDatasByIds" parameterType="String">
+        delete from dt_photo_up_datas where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

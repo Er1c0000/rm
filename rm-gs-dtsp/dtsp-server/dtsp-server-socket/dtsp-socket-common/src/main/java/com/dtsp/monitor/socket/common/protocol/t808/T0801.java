@@ -1,0 +1,120 @@
+package com.dtsp.monitor.socket.common.protocol.t808;
+
+import com.dtsp.monitor.socket.common.annotation.Field;
+import com.dtsp.monitor.socket.common.annotation.Message;
+import com.dtsp.monitor.socket.common.framework.orm.model.AbstractMessage;
+import com.dtsp.monitor.socket.common.framework.orm.model.DataType;
+import com.dtsp.monitor.socket.common.protocol.basics.Header;
+
+/**
+ * @Description TODO
+ * @Author mlx99
+ * @Date 2024/6/27 下午10:48
+ * @Version 1.0
+ */
+
+@Message({"0x0801"})
+public class T0801 extends AbstractMessage<Header> {
+    private int id;
+    private int type;
+    private int format;
+    private int event;
+    private int channelId;
+    private T0200 position;
+    private byte[] packet;
+
+    public T0801() {
+    }
+
+    @Field(
+            index = 0,
+            type = DataType.DWORD,
+            desc = "多媒体数据ID"
+    )
+    public int getId() {
+        return this.id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    @Field(
+            index = 4,
+            type = DataType.BYTE,
+            desc = "多媒体类型 0：图像；1：音频；2：视频；"
+    )
+    public int getType() {
+        return this.type;
+    }
+
+    public void setType(int type) {
+        this.type = type;
+    }
+
+    @Field(
+            index = 5,
+            type = DataType.BYTE,
+            desc = "多媒体格式编码 0：JPEG；1：TIF；2：MP3；3：WAV；4：WMV；"
+    )
+    public int getFormat() {
+        return this.format;
+    }
+
+    public void setFormat(int format) {
+        this.format = format;
+    }
+
+    @Field(
+            index = 6,
+            type = DataType.BYTE,
+            desc = "事件项编码"
+    )
+    public int getEvent() {
+        return this.event;
+    }
+
+    public void setEvent(int event) {
+        this.event = event;
+    }
+
+    @Field(
+            index = 7,
+            type = DataType.BYTE,
+            desc = "通道ID"
+    )
+    public int getChannelId() {
+        return this.channelId;
+    }
+
+    public void setChannelId(int channelId) {
+        this.channelId = channelId;
+    }
+
+    @Field(
+            index = 8,
+            type = DataType.OBJ,
+            length = 28,
+            desc = "位置信息"
+    )
+    public T0200 getPosition() {
+        return this.position;
+    }
+
+    public void setPosition(T0200 position) {
+        this.position = position;
+    }
+
+    @Field(
+            index = 36,
+            type = DataType.BYTES,
+            desc = "多媒体数据包"
+    )
+    public byte[] getPacket() {
+        return this.packet;
+    }
+
+    public void setPacket(byte[] packet) {
+        this.packet = packet;
+    }
+}

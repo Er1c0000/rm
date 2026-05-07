@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org" >
+<head>
+    <th:block th:include="include :: header('修改业务申请流水')" />
+    <th:block th:include="include :: datetimepicker-css" />
+</head>
+<body class="white-bg">
+    <div class="wrapper wrapper-content animated fadeInRight ibox-content">
+        <form class="form-horizontal m" id="form-checkrec-edit" th:object="${dtCheckrec}">
+            <input name="applyId" th:field="*{applyId}" type="hidden">
+            <div class="form-group">    
+                <label class="col-sm-3 control-label">管辖机构：</label>
+                <div class="col-sm-8">
+                    <input name="jurname" th:readonly="readonly" th:field="*{jurname}" class="form-control" type="text">
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label">驾校机构全称：</label>
+                <div class="col-sm-8">
+                    <input name="schoolname" th:readonly="readonly" th:field="*{schoolname}" class="form-control" type="text">
+                </div>
+            </div>
+
+            <div class="form-group">    
+                <label class="col-sm-3 control-label">姓名：</label>
+                <div class="col-sm-8">
+                    <input name="studentName" th:readonly="readonly" th:field="*{studentName}" class="form-control" type="text">
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-sm-3 control-label">培训车型：</label>
+                <div class="col-sm-8">
+                    <input name="traintype" th:readonly="readonly" th:field="*{traintype}" class="form-control" type="text">
+                </div>
+            </div>
+            <div class="form-group" style="height: 34px">
+                <label class="col-sm-3 control-label">业务类型：</label>
+                <div class="col-sm-8">
+                    <select name="transtype" class="form-control m-b" th:field="*{transtype}" disabled th:with="type=${@dict.getType('dt_checkrec_transtype')}">
+                        <option th:each="dict : ${type}" th:text="${dict.dictLabel}" th:value="${dict.dictValue}"></option>
+                    </select>
+                </div>
+            </div>
+            <div id="transfermemo1" style="display: none" class="form-group">
+                <label id="memo1View" class="col-sm-3 control-label">转学类型：</label>
+                <div class="col-sm-8">
+                    <input name="memo1" th:readonly="readonly" th:field="*{memo1}" class="form-control" type="hidden">
+                    <input name="memo1View" th:readonly="readonly" th:field="*{memo1View}" class="form-control" type="text">
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label">申请人名称：</label>
+                <div class="col-sm-8">
+                    <input name="applyUserName" th:readonly="readonly" th:field="*{applyUserName}" class="form-control" type="text">
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label">申请原因描述：</label>
+                <div class="col-sm-8">
+                    <input name="applyDesc" th:readonly="readonly" th:field="*{applyDesc}" class="form-control" type="text">
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-sm-3 control-label">申请时间：</label>
+                <div class="col-sm-8">
+                    <input name="applyDatetime" th:readonly="readonly" th:field="*{applyDatetime}" class="form-control" type="text">
+                </div>
+            </div>
+            <div id="picflag" style="display: none" class="form-group">
+                <label class="col-sm-3 control-label">图片1：</label>
+                <div class="col-sm-8">
+                    <p><img id="pic" onclick="view('pic')" th:src="(${#strings.isEmpty(dtCheckrec.picurl)}) ? '' : @{${dtCheckrec.picurl}}" width="120" height="120"></p>
+                </div>
+            </div>
+            <div id="picflag2" style="display: none" class="form-group">
+                <label class="col-sm-3 control-label">图片2：</label>
+                <div class="col-sm-8">
+                    <p><img id="pic2" onclick="view('pic2')" th:src="(${#strings.isEmpty(dtCheckrec.pic2url)}) ? '' : @{${dtCheckrec.pic2url}}" width="120" height="120"></p>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-sm-3 control-label">状态：</label>
+                <div class="col-sm-8">
+                    <div class="radio-box">
+                        <input type="radio" name="status" value="2" checked>
+                        <label>审核通过</label>
+                    </div>
+                    <div class="radio-box">
+                        <input type="radio" name="status" value="3">
+                        <label>审核不通过</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">    
+                <label class="col-sm-3 control-label">审核意见：</label>
+                <div class="col-sm-8">
+                    <input name="chkDesc" th:field="*{chkDesc}" class="form-control" type="text">
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-sm-3 control-label">备注：</label>
+                <div class="col-sm-8">
+                    <input name="remark" th:field="*{remark}" class="form-control" type="text">
+                </div>
+            </div>
+
+        </form>
+    </div>
+    <th:block th:include="include :: footer" />
+    <th:block th:include="include :: datetimepicker-js" />
+    <script th:inline="javascript">
+        var prefix = ctx + "core/checkrec";
+
+        var transtype = [[${dtCheckrec.transtype}]];
+        $(function () {
+            console.log("类型："+transtype);
+            if(transtype == 4 || transtype == 5 || transtype == 6 || transtype == 7){
+                $("#picflag").find("input").removeAttr("disabled");
+                $("#picflag").show();
+
+                $("#picflag2").find("input").removeAttr("disabled");
+                $("#picflag2").show();
+
+                if(transtype == 5){
+                    $("#transfermemo1").find("input").removeAttr("disabled");
+                    $("#transfermemo1").show();
+                    $("#memo1View").html("转学类型：");
+                }
+
+            }else{
+                $("#picflag").find("input").attr("disabled", true);
+                $("#picflag").hide();
+            }
+        })
+
+        $("#form-checkrec-edit").validate({
+            focusCleanup: true
+        });
+        function getCheckedRadioValue(name) {
+            var radios = document.getElementsByName(name);
+            for(var i = 0; i < radios.length; i++) {
+                if(radios[i].checked) {
+                    return radios[i].value;
+                }
+            }
+            return undefined; // 如果没有选中的radio，则返回undefined
+        }
+        function submitHandler() {
+            var status = getCheckedRadioValue("status");
+            var str = "";
+            if(status == '2'){
+                str = "通过";
+            }else{
+                str = "不通过";
+            }
+            if ($.validate.form()) {
+                $.modal.confirm("确定审核【"+str+"】？", function() {
+                    $.operate.save(prefix + "/checkedit", $('#form-checkrec-edit').serialize());
+                })
+            }
+        }
+
+        function view(id) {
+            var obj = document.getElementById(id);
+            if(obj.src != ""){
+                layer.open({
+                    type: 1,
+                    title: false,
+                    closeBtn: 0,
+                    area: ['600px', '800px'],
+                    //skin: 'layui-layer-nobg', //没有背景色
+                    shadeClose: true,
+                    content: '<img style="width: 100%;height: auto" src="'+obj.src+'"/>'
+                });
+            }
+
+        }
+    </script>
+</body>
+</html>

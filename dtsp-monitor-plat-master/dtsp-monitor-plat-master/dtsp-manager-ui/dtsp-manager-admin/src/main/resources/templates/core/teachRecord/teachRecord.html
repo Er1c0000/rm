@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org" xmlns:shiro="http://www.pollix.at/thymeleaf/shiro">
+<head>
+    <th:block th:include="include :: header('学员电子教学日志列表')"/>
+    <th:block th:include="include :: select2-css"/>
+</head>
+<body class="gray-bg">
+<div class="container-div">
+    <div class="row">
+        <div class="col-sm-12 search-collapse">
+            <form id="formId">
+                <div class="select-list">
+                    <ul>
+                        <li>
+                            <label>管辖机构：</label>
+                            <input id="treeId" name="jurid" type="hidden"/>
+                            <input class="form-control" type="text" onclick="selectJurisdictionTree()" id="treeName" readonly="true">
+                        </li>
+                        <li>
+                            <label>区\县：</label>
+                            <input id="district" name="district" type="hidden"/>
+                            <input class="form-control" type="text" onclick="selectDistrictTree()" id="districtname" readonly="true">
+                        </li>
+                        <li>
+                            <label>机构名称：</label>
+                            <input type="text" name="schoolname" placeholder="驾校机构全称"/>
+                        </li>
+                        <!--<li>
+                            <label>驾培机构名称：</label>
+                            <select id="inscode" name="inscode" class="form-control m-b">
+                                <option value="">-请选择-</option>
+                                <option th:each="school:${schools}" th:value="${school.inscode}"
+                                        th:text="${school.schoolname}"></option>
+                            </select>
+                        </li>-->
+                        <li>
+                            <label>学员姓名：</label>
+                            <input type="text" name="studentName"/>
+                        </li>
+                        <li>
+                            <label>证件号码：</label>
+                            <input type="text" name="idcard"/>
+                        </li>
+                        <li>
+                            <label>培训车型：</label>
+                            <select name="traintype" th:with="type=${@dict.getType('dt_student_traintype')}">
+                                <option value="">所有</option>
+                                <option th:each="dict : ${type}" th:text="${dict.dictLabel}"
+                                        th:value="${dict.dictValue}"></option>
+                            </select>
+                        </li>
+                        <li>
+                            <label>培训部分：</label>
+                            <select name="subjectid" th:with="type=${@dict.getType('dt_teach_record_subjectid')}">
+                                <option value="">所有</option>
+                                <option th:each="dict : ${type}" th:text="${dict.dictLabel}"
+                                        th:value="${dict.dictValue}"></option>
+                            </select>
+                        </li>
+                        <li class="select-time">
+                            <label>培训日期： </label>
+                            <input type="text" class="time-input" id="beginTime" placeholder="开始时间" name="beginTime"/>
+                            <span>-</span>
+                            <input type="text" class="time-input" id="endTime" placeholder="结束时间" name="endTime"/>
+                        </li>
+                        <li>
+                            <a class="btn btn-primary btn-rounded btn-sm" onclick="$.table.search()"><i
+                                    class="fa fa-search"></i>&nbsp;搜索</a>
+                            <a class="btn btn-warning btn-rounded btn-sm" onclick="$.form.reset()"><i
+                                    class="fa fa-refresh"></i>&nbsp;重置</a>
+                        </li>
+                    </ul>
+                </div>
+            </form>
+        </div>
+
+        <div class="btn-group-sm" id="toolbar" role="group">
+            <!--<a class="btn btn-success" onclick="$.operate.add()" shiro:hasPermission="core:teachRecord:add">
+                <i class="fa fa-plus"></i> 添加
+            </a>
+            <a class="btn btn-primary single disabled" onclick="$.operate.edit()" shiro:hasPermission="core:teachRecord:edit">
+                <i class="fa fa-edit"></i> 修改
+            </a>
+            <a class="btn btn-danger multiple disabled" onclick="$.operate.removeAll()" shiro:hasPermission="core:teachRecord:remove">
+                <i class="fa fa-remove"></i> 删除
+            </a>-->
+            <a class="btn btn-warning" onclick="$.table.exportExcel()" shiro:hasPermission="core:teachRecord:export">
+                <i class="fa fa-download"></i> 导出
+            </a>
+        </div>
+        <div class="col-sm-12 select-table table-striped text-nowrap">
+            <table id="bootstrap-table"></table>
+        </div>
+    </div>
+</div>
+<th:block th:include="include :: footer"/>
+<th:block th:include="include :: select2-js"/>
+<script th:inline="javascript">
+    var editFlag = [[${@permission.hasPermi('core:teachRecord:edit')}]];
+    var removeFlag = [[${@permission.hasPermi('core:teachRecord:remove')}]];
+
+    var subjectidDatas = [[${@dict.getType('dt_teach_record_subjectid')}]];
+    var sexs = [[${@dict.getType('dt_common_sex')}]];
+
+    var prefix = ctx + "core/teachRecord";
+
+    $(function () {
+        var options = {
+            url: prefix + "/list",
+            createUrl: prefix + "/add",
+            updateUrl: prefix + "/edit/{id}",
+            removeUrl: prefix + "/remove",
+            exportUrl: prefix + "/export",
+            modalName: "学员电子教学日志",
+            firstLoad: false,
+            columns: [
+                {
+                    field: 'id',
+                    title: '自增id',
+                    visible: false
+                },
+                {
+                    title: '序号',
+                    formatter: function (value, row, index) {
+                        return $.table.serialNumber(index);
+                    }
+                },
+                {
+                    field: 'districtName',
+                    title: '地市'
+                },
+                {
+                    field: 'jurname',
+                    title: '管辖机构'
+                },
+                {
+                    field: 'schoolname',
+                    title: '驾校机构全称'
+                },
+                {
+                    field: 'studentName',
+                    title: '姓名'
+                },
+                {
+                    field: 'sex',
+                    title: '性别',
+                    formatter: function (value, row, index) {
+                        return $.table.selectDictLabel(sexs, value);
+                    }
+                },
+                {
+                    field: 'idcard',
+                    title: '证件号'
+                },
+                {
+                    field: 'traintype',
+                    title: '培训车型'
+                },
+                {
+                    field: 'subjectid',
+                    title: '培训阶段',
+                    formatter: function (value, row, index) {
+                        return $.table.selectDictLabel(subjectidDatas, value);
+                    }
+                },
+                {
+                    field: 'sTotalTime',
+                    title: '累计培训时长(分钟)'
+                },
+                {
+                    field: 'sExamValidtime',
+                    title: '初审有效时长(分钟)'
+                },
+                {
+                    field: 'sReexamValidtime',
+                    title: '复审有效时长(分钟)'
+                },
+                {
+                    field: 'sLastexamValidtime',
+                    title: '终审有效时长(分钟)'
+                },
+                {
+                    field: 'validMileage',
+                    title: '有效里程(km)'
+                },
+                {
+                    field: 'lastTraintime',
+                    title: '最近一次培训时间'
+                },
+                {
+                    title: '操作',
+                    align: 'center',
+                    formatter: function (value, row, index) {
+                        var actions = [];
+                        /*actions.push('<a class="btn btn-success btn-xs ' + editFlag + '" href="javascript:void(0)" onclick="$.operate.edit(\'' + row.id + '\')"><i class="fa fa-edit"></i>编辑</a> ');
+                        actions.push('<a class="btn btn-danger btn-xs ' + removeFlag + '" href="javascript:void(0)" onclick="$.operate.remove(\'' + row.id + '\')"><i class="fa fa-remove"></i>删除</a>');
+                        */
+                        actions.push('<a class="btn btn-primary btn-xs ' + editFlag + '" href="javascript:void(0)" onclick="dtl(\'' + row.id + '\')">详情</a> ');
+
+                        return actions.join('');
+                    }
+                }]
+        };
+        $.table.init(options);
+    });
+
+    function dtl(id) {
+        var url = prefix + '/recorddtl/' + id;
+        $.modal.openTab("日志明细", url, $(window).width(), $(window).height());
+    }
+
+    /*管辖机构*/
+    function selectJurisdictionTree() {
+        var options = {
+            title: '管辖机构',
+            width: "380",
+            url: ctx + "core/jurisdiction/selectJurisdictionTree/" + $("#treeId").val(),
+            callBack: doSubmit
+        };
+        $.modal.openOptions(options);
+    }
+
+    function doSubmit(index, layero){
+        var body = $.modal.getChildFrame(index);
+        $("#treeId").val(body.find('#treeId').val());
+        $("#treeName").val(body.find('#treeName').val());
+        $.modal.close(index);
+    }
+</script>
+</body>
+</html>

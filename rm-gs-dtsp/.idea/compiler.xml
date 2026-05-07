@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <annotationProcessing>
+      <profile default="true" name="Default" enabled="true" />
+      <profile name="Maven default annotation processors profile" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <module name="dtsp-task-core" />
+        <module name="dtsp-base-file" />
+        <module name="dtsp-base-face" />
+        <module name="dtsp-api-face" />
+        <module name="dtsp-base-rabbitmq" />
+        <module name="dtsp-base-common" />
+        <module name="dtsp-manager-framework" />
+        <module name="dtsp-web-tocc" />
+        <module name="dtsp-task-common" />
+        <module name="dtsp-web-common" />
+        <module name="dtsp-data-entity" />
+        <module name="dtsp-web-core" />
+        <module name="dtsp-manager-admin" />
+        <module name="dtsp-manager-generator" />
+        <module name="dtsp-api-manager" />
+        <module name="dtsp-socket-core" />
+        <module name="dtsp-socket-common" />
+        <module name="dtsp-api-file" />
+        <module name="dtsp-data-system" />
+        <module name="dtsp-base-redis" />
+        <module name="dtsp-manager-system" />
+      </profile>
+    </annotationProcessing>
+    <bytecodeTargetLevel>
+      <module name="dtsp-gateway" target="1.8" />
+      <module name="dtsp-gateway-auth" target="1.8" />
+      <module name="dtsp-gateway-core" target="1.8" />
+      <module name="dtsp-manager" target="1.8" />
+      <module name="dtsp-manager-admin (1)" target="1.8" />
+      <module name="dtsp-manager-admin (2)" target="1.8" />
+      <module name="dtsp-manager-framework (1)" target="1.5" />
+      <module name="dtsp-manager-framework (2)" target="1.8" />
+      <module name="dtsp-manager-generator (1)" target="1.8" />
+      <module name="dtsp-manager-generator (2)" target="1.8" />
+      <module name="dtsp-manager-system (1)" target="1.5" />
+      <module name="dtsp-manager-system (2)" target="1.8" />
+      <module name="dtsp-manager-ui" target="1.8" />
+      <module name="dtsp-manager-ui-admin" target="1.8" />
+    </bytecodeTargetLevel>
+  </component>
+  <component name="JavacSettings">
+    <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="dtsp-api-face" options="-verbose -parameters" />
+      <module name="dtsp-api-file" options="-verbose -parameters" />
+      <module name="dtsp-api-manager" options="-verbose -parameters" />
+      <module name="dtsp-base" options="-verbose -parameters" />
+      <module name="dtsp-base-api" options="-verbose -parameters" />
+      <module name="dtsp-base-common" options="-verbose -parameters" />
+      <module name="dtsp-base-face" options="-verbose -parameters" />
+      <module name="dtsp-base-file" options="-verbose -parameters" />
+      <module name="dtsp-base-rabbitmq" options="-verbose -parameters" />
+      <module name="dtsp-base-redis" options="-verbose -parameters" />
+      <module name="dtsp-data" options="-verbose -parameters" />
+      <module name="dtsp-data-entity" options="-verbose -parameters" />
+      <module name="dtsp-data-system" options="-verbose -parameters" />
+      <module name="dtsp-gateway" options="-verbose -parameters" />
+      <module name="dtsp-gateway-auth" options="-verbose -parameters" />
+      <module name="dtsp-gateway-core" options="-verbose -parameters" />
+      <module name="dtsp-manager" options="-verbose -parameters" />
+      <module name="dtsp-manager-admin" options="-verbose -parameters" />
+      <module name="dtsp-manager-admin (1)" options="-verbose -parameters" />
+      <module name="dtsp-manager-admin (2)" options="-verbose -parameters" />
+      <module name="dtsp-manager-framework" options="-verbose -parameters" />
+      <module name="dtsp-manager-framework (1)" options="" />
+      <module name="dtsp-manager-framework (2)" options="-verbose -parameters" />
+      <module name="dtsp-manager-generator" options="-verbose -parameters" />
+      <module name="dtsp-manager-generator (1)" options="-verbose -parameters" />
+      <module name="dtsp-manager-generator (2)" options="-verbose -parameters" />
+      <module name="dtsp-manager-system" options="-verbose -parameters" />
+      <module name="dtsp-manager-system (1)" options="" />
+      <module name="dtsp-manager-system (2)" options="-verbose -parameters" />
+      <module name="dtsp-manager-ui" options="-verbose -parameters" />
+      <module name="dtsp-manager-ui-admin" options="-verbose -parameters" />
+      <module name="dtsp-monitor-plat" options="-verbose -parameters" />
+      <module name="dtsp-server" options="-verbose -parameters" />
+      <module name="dtsp-server-socket" options="-verbose -parameters" />
+      <module name="dtsp-server-task" options="-verbose -parameters" />
+      <module name="dtsp-server-web" options="-verbose -parameters" />
+      <module name="dtsp-socket-common" options="-verbose -parameters" />
+      <module name="dtsp-socket-core" options="-verbose -parameters" />
+      <module name="dtsp-task-common" options="-verbose -parameters" />
+      <module name="dtsp-task-core" options="-verbose -parameters" />
+      <module name="dtsp-web-common" options="-verbose -parameters" />
+      <module name="dtsp-web-core" options="-verbose -parameters" />
+      <module name="dtsp-web-tocc" options="-verbose -parameters" />
+      <module name="rm-gs-dtsp169" options="-verbose -parameters" />
+    </option>
+  </component>
+</project>

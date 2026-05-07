@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="top.rangming.nrv.module.nrv.admin.dal.mysql.ops.JobSchemaMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="top.rangming.nrv.module.nrv.admin.dal.dataobject.ops.JobSchema">
+        <id column="id" property="id" />
+        <result column="job_group" property="jobGroup" />
+        <result column="job_name" property="jobName" />
+        <result column="trigger_group" property="triggerGroup" />
+        <result column="trigger_name" property="triggerName" />
+        <result column="cron" property="cron" />
+        <result column="job_class" property="jobClass" />
+        <result column="parameter_id" property="parameterId" />
+        <result column="parameter_type" property="parameterType" />
+        <result column="area_id" property="areaId" />
+        <result column="create_time" property="createTime" />
+        <result column="update_time" property="updateTime" />
+        <result column="reserved" property="reserved" />
+        <result column="reserved2" property="reserved2" />
+        <result column="reserved3" property="reserved3" />
+    </resultMap>
+
+    <select id="selectAll" resultMap="BaseResultMap">
+        SELECT
+            id,job_group,job_name,trigger_group,trigger_name,job_class,parameter_type,area_id
+        FROM t_ops_job_schema;
+    </select>
+
+    <update id="updateParamId" parameterType="top.rangming.nrv.module.nrv.admin.dal.dataobject.ops.JobSchema">
+        update t_ops_job_schema
+        <set >
+            cron = #{cron,jdbcType=VARCHAR},
+            parameter_id = #{parameterId,jdbcType=BIGINT},
+            <if test="updateTime != null" >
+                update_time = #{updateTime,jdbcType=TIMESTAMP},
+            </if>
+        </set>
+        where id = #{id,jdbcType=BIGINT}
+    </update>
+
+</mapper>

@@ -1,0 +1,27 @@
+.cb-radio-box,.cb-check-box  {
+    display: inline-block;
+    box-sizing: border-box;
+    position: relative;
+    cursor: pointer;
+    vertical-align:middle;
+    padding: 5px 25px 0 0;
+    -moz-user-select:none;/*火狐*/
+    -webkit-user-select:none;/*webkit浏览器*/
+    -ms-user-select:none;/*IE10*/
+    -khtml-user-select:none;/*早期浏览器*/
+    user-select:none;
+}
+
+.cb-check-box input[type='checkbox'],.cb-radio-box input[type='radio']{
+    margin: 0 5px 0 1px;
+    vertical-align: middle;
+    height: 17px;
+    width: 17px;
+    cursor: pointer;
+}
+
+.cb-radio-box label,.cb-check-box label{
+    margin: 0;
+    cursor: pointer;
+
+}

@@ -1,0 +1,438 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dtsp.monitor.data.system.pub.mapper.DtStudentMapper">
+
+    <resultMap type="DtStudent" id="DtStudentResult">
+        <result property="id" column="id"/>
+        <result property="stunum" column="stunum"/>
+        <result property="inscode" column="inscode"/>
+        <result property="schoolName" column="school_name"/>
+        <result property="cardtype" column="cardtype"/>
+        <result property="idcard" column="idcard"/>
+        <result property="nationality" column="nationality"/>
+        <result property="studentName" column="student_name"/>
+        <result property="sex" column="sex"/>
+        <result property="phone" column="phone"/>
+        <result property="address" column="address"/>
+        <result property="photo" column="photo"/>
+        <result property="photo1"    column="photo1"    />
+        <result property="fingerprint" column="fingerprint"/>
+        <result property="busitype" column="busitype"/>
+        <result property="drilicnum" column="drilicnum"/>
+        <result property="fstdrilicdate" column="fstdrilicdate"/>
+        <result property="perdritype" column="perdritype"/>
+        <result property="traintype" column="traintype"/>
+        <result property="applydate" column="applydate"/>
+        <result property="sort" column="sort"/>
+        <result property="totalStudyTime" column="total_study_time"/>
+        <result property="nowStudyTime" column="now_study_time"/>
+        <result property="totalStudyKm" column="total_study_km"/>
+        <result property="nowStudyKm" column="now_study_km"/>
+        <result property="applyFee" column="apply_fee"/>
+        <result property="bankAccount" column="bank_account"/>
+        <result property="balance" column="balance"/>
+        <result property="isComment" column="is_comment"/>
+        <result property="type" column="type"/>
+        <result property="status" column="status"/>
+        <result property="syncStatus" column="sync_status"/>
+        <result property="sourcesType" column="sources_type"/>
+        <result property="createTime" column="create_time"/>
+        <result property="createBy" column="create_by"/>
+        <result property="updateTime" column="update_time"/>
+        <result property="updateBy" column="update_by"/>
+        <result property="deletedAt" column="deleted_at"/>
+        <result property="photourl" column="photourl"/>
+        <result property="syncTime"    column="sync_time"    />
+    </resultMap>
+
+    <sql id="selectDtStudentVo">
+        select a.id, a.stunum, a.inscode, a.school_name, a.cardtype, a.idcard, a.nationality, a.student_name,
+               a.sex, a.phone, a.address, a.photo,a.photo1, a.fingerprint, a.busitype, a.drilicnum, a.fstdrilicdate,
+               a.perdritype, a.traintype, a.applydate, a.sort, a.total_study_time, a.now_study_time,
+               a.total_study_km, a.now_study_km, a.apply_fee, a.bank_account, a.balance, a.is_comment,
+               a.type, a.status, a.sync_status, a.sources_type, a.create_time, a.create_by, a.update_time,
+               a.update_by, a.deleted_at, a.sync_time,
+               b.url as photourl
+        from dt_student a
+        left join dt_file b on a.photo = b.file_id
+        left join dt_school c on a.inscode = c.inscode
+    </sql>
+
+    <select id="selectDtStudentList" parameterType="DtStudent" resultMap="DtStudentResult">
+        <include refid="selectDtStudentVo"/>
+        <where>
+            <if test="stunum != null  and stunum != ''">and a.stunum = #{stunum}</if>
+            <if test="inscode != null  and inscode != ''">and a.inscode = #{inscode}</if>
+            <if test="schoolName != null  and schoolName != ''">and a.school_name like concat(concat('%',
+                #{schoolName}), '%')
+            </if>
+            <if test="cardtype != null ">and a.cardtype = #{cardtype}</if>
+            <if test="idcard != null  and idcard != ''">and a.idcard = #{idcard}</if>
+            <if test="nationality != null  and nationality != ''">and a.nationality = #{nationality}</if>
+            <if test="studentName != null  and studentName != ''">and a.student_name like concat(concat('%',
+                #{studentName}), '%')
+            </if>
+            <if test="sex != null ">and a.sex = #{sex}</if>
+            <if test="phone != null  and phone != ''">and a.phone = #{phone}</if>
+            <if test="address != null  and address != ''">and a.address = #{address}</if>
+            <if test="photo != null  and photo != ''">and a.photo = #{photo}</if>
+            <if test="fingerprint != null  and fingerprint != ''">and a.fingerprint = #{fingerprint}</if>
+            <if test="busitype != null ">and a.busitype = #{busitype}</if>
+            <if test="drilicnum != null  and drilicnum != ''">and a.drilicnum = #{drilicnum}</if>
+            <if test="fstdrilicdate != null ">and a.fstdrilicdate = #{fstdrilicdate}</if>
+            <if test="perdritype != null  and perdritype != ''">and a.perdritype = #{perdritype}</if>
+            <if test="traintype != null  and traintype != ''">and a.traintype = #{traintype}</if>
+            <if test="applydate != null  and applydate != ''">and a.applydate = #{applydate}</if>
+            <if test="sort != null ">and a.sort = #{sort}</if>
+            <if test="totalStudyTime != null ">and a.total_study_time = #{totalStudyTime}</if>
+            <if test="nowStudyTime != null ">and a.now_study_time = #{nowStudyTime}</if>
+            <if test="totalStudyKm != null ">and a.total_study_km = #{totalStudyKm}</if>
+            <if test="nowStudyKm != null ">and a.now_study_km = #{nowStudyKm}</if>
+            <if test="applyFee != null ">and a.apply_fee = #{applyFee}</if>
+            <if test="bankAccount != null  and bankAccount != ''">and a.bank_account = #{bankAccount}</if>
+            <if test="balance != null ">and a.balance = #{balance}</if>
+            <if test="isComment != null ">and a.is_comment = #{isComment}</if>
+            <if test="type != null ">and a.type = #{type}</if>
+            <if test="status != null ">and a.status = #{status}</if>
+            <if test="syncStatus != null ">and a.sync_status = #{syncStatus}</if>
+            <if test="sourcesType != null ">and a.sources_type = #{sourcesType}</if>
+            <if test="deletedAt != null ">and a.deleted_at = #{deletedAt}</if>
+            <if test="ids != null and ids.length > 0 ">and a.id in
+                <foreach item="id" collection="ids" open="(" separator="," close=")">
+                    #{id}
+                </foreach>
+            </if>
+            <if test="jurids != null and jurids.size() > 0 ">and c.jurid in
+                <foreach item="jurid" collection="jurids" open="(" separator="," close=")">
+                    #{jurid}
+                </foreach>
+            </if>
+            <if test="schoolids != null and schoolids.size() > 0 ">and c.id in
+                <foreach item="schoolid" collection="schoolids" open="(" separator="," close=")">
+                    #{schoolid}
+                </foreach>
+            </if>
+        </where>
+    </select>
+
+    <select id="selectDtStudentById" parameterType="Integer" resultMap="DtStudentResult">
+        <include refid="selectDtStudentVo"/>
+        where a.id = #{id} limit 1
+    </select>
+
+    <insert id="insertDtStudent" parameterType="DtStudent">
+        insert into dt_student
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="stunum != null">stunum,</if>
+            <if test="inscode != null and inscode != ''">inscode,</if>
+            <if test="schoolName != null">school_name,</if>
+            <if test="cardtype != null">cardtype,</if>
+            <if test="idcard != null and idcard != ''">idcard,</if>
+            <if test="nationality != null and nationality != ''">nationality,</if>
+            <if test="studentName != null and studentName != ''">student_name,</if>
+            <if test="sex != null">sex,</if>
+            <if test="phone != null and phone != ''">phone,</if>
+            <if test="address != null">address,</if>
+            <if test="photo != null and photo != ''">photo,</if>
+            <if test="photo1 != null">photo1,</if>
+            <if test="fingerprint != null">fingerprint,</if>
+            <if test="busitype != null">busitype,</if>
+            <if test="drilicnum != null">drilicnum,</if>
+            <if test="fstdrilicdate != null">fstdrilicdate,</if>
+            <if test="perdritype != null">perdritype,</if>
+            <if test="traintype != null and traintype != ''">traintype,</if>
+            <if test="applydate != null and applydate != ''">applydate,</if>
+            <if test="sort != null">sort,</if>
+            <if test="totalStudyTime != null">total_study_time,</if>
+            <if test="nowStudyTime != null">now_study_time,</if>
+            <if test="totalStudyKm != null">total_study_km,</if>
+            <if test="nowStudyKm != null">now_study_km,</if>
+            <if test="applyFee != null">apply_fee,</if>
+            <if test="bankAccount != null">bank_account,</if>
+            <if test="balance != null">balance,</if>
+            <if test="isComment != null">is_comment,</if>
+            <if test="type != null">type,</if>
+            <if test="status != null">status,</if>
+            <if test="syncStatus != null">sync_status,</if>
+            <if test="sourcesType != null">sources_type,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="deletedAt != null">deleted_at,</if>
+            <if test="syncTime != null">sync_time,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="stunum != null">#{stunum},</if>
+            <if test="inscode != null and inscode != ''">#{inscode},</if>
+            <if test="schoolName != null">#{schoolName},</if>
+            <if test="cardtype != null">#{cardtype},</if>
+            <if test="idcard != null and idcard != ''">#{idcard},</if>
+            <if test="nationality != null and nationality != ''">#{nationality},</if>
+            <if test="studentName != null and studentName != ''">#{studentName},</if>
+            <if test="sex != null">#{sex},</if>
+            <if test="phone != null and phone != ''">#{phone},</if>
+            <if test="address != null">#{address},</if>
+            <if test="photo != null and photo != ''">#{photo},</if>
+            <if test="photo1 != null">#{photo1},</if>
+            <if test="fingerprint != null">#{fingerprint},</if>
+            <if test="busitype != null">#{busitype},</if>
+            <if test="drilicnum != null">#{drilicnum},</if>
+            <if test="fstdrilicdate != null">#{fstdrilicdate},</if>
+            <if test="perdritype != null">#{perdritype},</if>
+            <if test="traintype != null and traintype != ''">#{traintype},</if>
+            <if test="applydate != null and applydate != ''">#{applydate},</if>
+            <if test="sort != null">#{sort},</if>
+            <if test="totalStudyTime != null">#{totalStudyTime},</if>
+            <if test="nowStudyTime != null">#{nowStudyTime},</if>
+            <if test="totalStudyKm != null">#{totalStudyKm},</if>
+            <if test="nowStudyKm != null">#{nowStudyKm},</if>
+            <if test="applyFee != null">#{applyFee},</if>
+            <if test="bankAccount != null">#{bankAccount},</if>
+            <if test="balance != null">#{balance},</if>
+            <if test="isComment != null">#{isComment},</if>
+            <if test="type != null">#{type},</if>
+            <if test="status != null">#{status},</if>
+            <if test="syncStatus != null">#{syncStatus},</if>
+            <if test="sourcesType != null">#{sourcesType},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="deletedAt != null">#{deletedAt},</if>
+            <if test="syncTime != null">#{syncTime},</if>
+        </trim>
+    </insert>
+
+    <update id="updateDtStudent" parameterType="DtStudent">
+        update dt_student
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="stunum != null">stunum = #{stunum},</if>
+            <if test="inscode != null and inscode != ''">inscode = #{inscode},</if>
+            <if test="schoolName != null">school_name = #{schoolName},</if>
+            <if test="cardtype != null">cardtype = #{cardtype},</if>
+            <if test="idcard != null and idcard != ''">idcard = #{idcard},</if>
+            <if test="nationality != null and nationality != ''">nationality = #{nationality},</if>
+            <if test="studentName != null and studentName != ''">student_name = #{studentName},</if>
+            <if test="sex != null">sex = #{sex},</if>
+            <if test="phone != null and phone != ''">phone = #{phone},</if>
+            <if test="address != null">address = #{address},</if>
+            <if test="photo != null and photo != ''">photo = #{photo},</if>
+            <if test="photo1 != null">photo1 = #{photo1},</if>
+            <if test="fingerprint != null">fingerprint = #{fingerprint},</if>
+            <if test="busitype != null">busitype = #{busitype},</if>
+            <if test="drilicnum != null">drilicnum = #{drilicnum},</if>
+            <if test="fstdrilicdate != null">fstdrilicdate = #{fstdrilicdate},</if>
+            <if test="perdritype != null">perdritype = #{perdritype},</if>
+            <if test="traintype != null and traintype != ''">traintype = #{traintype},</if>
+            <if test="applydate != null and applydate != ''">applydate = #{applydate},</if>
+            <if test="sort != null">sort = #{sort},</if>
+            <if test="totalStudyTime != null">total_study_time = #{totalStudyTime},</if>
+            <if test="nowStudyTime != null">now_study_time = #{nowStudyTime},</if>
+            <if test="totalStudyKm != null">total_study_km = #{totalStudyKm},</if>
+            <if test="nowStudyKm != null">now_study_km = #{nowStudyKm},</if>
+            <if test="applyFee != null">apply_fee = #{applyFee},</if>
+            <if test="bankAccount != null">bank_account = #{bankAccount},</if>
+            <if test="balance != null">balance = #{balance},</if>
+            <if test="isComment != null">is_comment = #{isComment},</if>
+            <if test="type != null">type = #{type},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="syncStatus != null">sync_status = #{syncStatus},</if>
+            <if test="sourcesType != null">sources_type = #{sourcesType},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="deletedAt != null">deleted_at = #{deletedAt},</if>
+            <if test="syncTime != null">sync_time = #{syncTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteDtStudentById" parameterType="Integer">
+        delete from dt_student where id = #{id}
+    </delete>
+
+    <delete id="deleteDtStudentByIds" parameterType="String">
+        delete from dt_student where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <select id="queryByStunum" parameterType="java.lang.String" resultMap="DtStudentResult">
+        <include refid="selectDtStudentVo"/>
+        where stunum = #{stunum} limit 1
+    </select>
+
+    <select id="queryByIdcard" parameterType="java.lang.String" resultMap="DtStudentResult">
+        <include refid="selectDtStudentVo"/>
+        where cardtype = #{cardtype} and idcard = #{idcard} limit 1
+    </select>
+
+    <select id="selectStudentList" parameterType="com.dtsp.monitor.data.system.pub.Vo.student.DtStudentQuery"
+            resultType="com.dtsp.monitor.data.system.pub.Vo.student.DtStudentResponse">
+        SELECT
+        a.id,c.jurname, b.province, b.city,b.district,e.`name` as districtName, b.schoolname,
+        d.url AS avatar,a.student_name AS studentName,a.sex,a.stunum,
+        a.busitype,a.traintype,a.cardtype,a.idcard,a.status,a.applydate,a.sync_status as syncStatus
+        FROM
+        dt_student a
+        LEFT JOIN dt_school b ON a.inscode = b.inscode
+        LEFT JOIN dt_jurisdiction c ON b.jurid = c.jurid
+        LEFT JOIN dt_file d ON a.photo = d.file_id
+        LEFT JOIN dt_city e on b.district=e.`code`
+        <where>
+            <if test="inscode != null  and inscode != ''">and a.inscode = #{inscode}</if>
+            <if test="schoolname != null  and schoolname != ''">and b.schoolname like concat(concat('%', #{schoolname}), '%')</if>
+            <!--    <if test="idcard != null  and idcard != ''"> and a.idcard = #{idcard}</if>-->
+            <if test="studentName != null  and studentName != ''">and a.student_name like concat(concat('%',
+                #{studentName}), '%')
+            </if>
+            <if test="idcard != null  and idcard != ''">and a.idcard like concat(concat('%',
+                #{idcard}), '%')
+            </if>
+            <if test="syncStatus != null ">and a.sync_status = #{syncStatus}</if>
+            <if test="busitype != null ">and a.busitype = #{busitype}</if>
+            <if test="traintype != null  and traintype != ''">and a.traintype = #{traintype}</if>
+            <if test="status != null ">and a.status = #{status}</if>
+            <if test="beginTime != null  and beginTime != ''">and a.applydate <![CDATA[ >= ]]> #{beginTime}</if>
+            <if test="endTime != null  and endTime != ''">and a.applydate <![CDATA[ <= ]]> #{endTime}</if>
+            <if test="jurids != null and jurids.size() > 0 ">and c.jurid in
+                <foreach item="jurid" collection="jurids" open="(" separator="," close=")">
+                    #{jurid}
+                </foreach>
+            </if>
+            <if test="schoolids != null and schoolids.size() > 0 ">and b.id in
+                <foreach item="schoolid" collection="schoolids" open="(" separator="," close=")">
+                    #{schoolid}
+                </foreach>
+            </if>
+        </where>
+        order by a.create_time desc
+    </select>
+
+    <select id="queryDtStudentList" parameterType="com.dtsp.monitor.data.system.pub.Vo.student.DtStudentQuery"
+            resultType="com.dtsp.monitor.data.system.pub.Vo.student.DtStudentResponse">
+        SELECT
+        a.id,a.inscode,a.photo,a.student_name AS studentName,a.sex,a.stunum,
+        a.busitype,a.traintype,a.cardtype,a.idcard,a.status,a.applydate,a.sync_status as syncStatus
+        FROM
+        dt_student a
+        <where>
+            <if test="inscode != null  and inscode != ''">and a.inscode = #{inscode}</if>
+            <!--    <if test="idcard != null  and idcard != ''"> and a.idcard = #{idcard}</if>-->
+            <if test="studentName != null  and studentName != ''">and a.student_name like concat(concat('%',
+                #{studentName}), '%')
+            </if>
+            <if test="idcard != null  and idcard != ''">and a.idcard like concat(concat('%',
+                #{idcard}), '%')
+            </if>
+            <if test="syncStatus != null ">and a.sync_status = #{syncStatus}</if>
+            <if test="busitype != null ">and a.busitype = #{busitype}</if>
+            <if test="traintype != null  and traintype != ''">and a.traintype = #{traintype}</if>
+            <if test="status != null ">and a.status = #{status}</if>
+            <if test="beginTime != null  and beginTime != ''">and a.applydate <![CDATA[ >= ]]> #{beginTime}</if>
+            <if test="endTime != null  and endTime != ''">and a.applydate <![CDATA[ <= ]]> #{endTime}</if>
+            <if test="jurids != null and jurids.size() > 0 ">and a.inscode in(
+                    select inscode from dt_school where jurid in
+                <foreach item="jurid" collection="jurids" open="(" separator="," close=")">
+                    #{jurid}
+                </foreach>
+                )
+            </if>
+            <if test="schoolids != null and schoolids.size() > 0 ">and a.inscode in(
+                select inscode from dt_school where id in
+                <foreach item="schoolid" collection="schoolids" open="(" separator="," close=")">
+                    #{schoolid}
+                </foreach>
+                )
+            </if>
+            <if test="inscodes != null and inscodes.size() > 0 ">and a.inscode in
+                <foreach item="inscode" collection="inscodes" open="(" separator="," close=")">
+                    #{inscode}
+                </foreach>
+            </if>
+        </where>
+        order by a.create_time desc
+    </select>
+
+    <select id="selectStudentVo" parameterType="Integer"
+            resultType="com.dtsp.monitor.data.system.pub.Vo.student.DtStudentVo">
+        SELECT
+        a.id,c.jurname, b.province, b.city,b.district, b.schoolname,
+        a.photo,a.photo1,a.student_name AS studentName,a.sex,a.stunum,
+        a.busitype,a.traintype,a.cardtype,a.idcard,a.status,a.applydate,
+        a.drilicnum,a.fstdrilicdate,a.perdritype,a.create_time as createTime,
+        a.update_time as updateTime,a.sync_time as syncTime, a.address, a.nationality, a.phone
+        FROM
+        dt_student a
+        LEFT JOIN dt_school b ON a.inscode = b.inscode
+        LEFT JOIN dt_jurisdiction c ON b.jurid = c.jurid
+        where a.id = #{id}
+    </select>
+
+    <select id="selectDtStudentVoByStunum" parameterType="String"
+            resultType="com.dtsp.monitor.data.system.pub.Vo.student.DtStudentVo">
+        SELECT
+        a.id,c.jurid, c.jurname, b.province, b.city,b.district,e.`name` as districtName, b.schoolname,
+        d.url AS avatar,a.student_name AS studentName,a.sex,a.stunum,a.phone,a.address,
+        a.busitype,a.traintype,a.cardtype,a.idcard,a.status,a.applydate,
+        a.drilicnum,a.fstdrilicdate,a.perdritype,a.create_time as createTime,a.update_time as updateTime,a.sync_time as syncTime
+        FROM
+        dt_student a
+        LEFT JOIN dt_school b ON a.inscode = b.inscode
+        LEFT JOIN dt_jurisdiction c ON b.jurid = c.jurid
+        LEFT JOIN dt_file d ON a.photo = d.file_id
+        LEFT JOIN dt_city e on b.district=e.`code`
+        where a.stunum = #{stunum}
+    </select>
+
+    <select id="calStudentCntBetweenTime" resultType="java.lang.Integer">
+        SELECT count(1) FROM dt_student a
+        left join dt_school c on a.inscode = c.inscode
+        <where>
+            <if test="startTime != null">and a.create_time <![CDATA[ >= ]]> #{startTime}</if>
+            <if test="endTime != null">and a.create_time <![CDATA[ <= ]]> #{endTime}</if>
+            <if test="jurids != null and jurids.size() > 0 ">and c.jurid in
+                <foreach item="jurid" collection="jurids" open="(" separator="," close=")">
+                    #{jurid}
+                </foreach>
+            </if>
+            <if test="schoolids != null and schoolids.size() > 0 ">and c.id in
+                <foreach item="schoolid" collection="schoolids" open="(" separator="," close=")">
+                    #{schoolid}
+                </foreach>
+            </if>
+        </where>
+    </select>
+
+    <select id="queryStudentByDistrict" resultType="com.dtsp.monitor.data.system.pub.Vo.StudentDistrictVo">
+        SELECT
+        a.stunum,
+        a. STATUS as status,
+        b.district,
+        c.`name` AS districtName
+        FROM
+        dt_student a
+        LEFT JOIN dt_school b ON a.inscode = b.inscode
+        LEFT JOIN dt_city c ON b.district = c.`code`
+        <where>
+            <if test="startTime != null">and a.create_time <![CDATA[ >= ]]> #{startTime}</if>
+            <if test="jurids != null and jurids.size() > 0 ">and b.jurid in
+                <foreach item="jurid" collection="jurids" open="(" separator="," close=")">
+                    #{jurid}
+                </foreach>
+            </if>
+            <if test="schoolids != null and schoolids.size() > 0 ">and b.id in
+                <foreach item="schoolid" collection="schoolids" open="(" separator="," close=")">
+                    #{schoolid}
+                </foreach>
+            </if>
+        </where>
+    </select>
+</mapper>

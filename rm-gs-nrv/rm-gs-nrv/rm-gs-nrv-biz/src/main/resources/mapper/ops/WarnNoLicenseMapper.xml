@@ -1,0 +1,300 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="top.rangming.nrv.module.nrv.admin.dal.mysql.ops.WarnNoLicenseMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="top.rangming.nrv.module.nrv.admin.dal.dataobject.ops.WarnNoLicense">
+        <id column="id" property="id" />
+        <result column="type" property="type" />
+        <result column="warn_time" property="warnTime" />
+        <result column="company_id" property="companyId" />
+        <result column="order_id" property="orderId" />
+        <result column="vehicle_no" property="vehicleNo" />
+        <result column="license_id" property="licenseId" />
+        <result column="create_time" property="createTime" />
+        <result column="reserved" property="reserved" />
+        <result column="reserved2" property="reserved2" />
+        <result column="reserved3" property="reserved3" />
+    </resultMap>
+
+    <insert id="batchInsert">
+        insert into t_ops_warn_no_license (type, warn_time,
+        company_id, order_id, vehicle_no,
+        license_id, create_time, reserved,
+        reserved2, reserved3)
+        values
+        <foreach collection="records" item="item" index="index" separator="," >
+            (#{item.type,jdbcType=INTEGER}, #{item.warnTime,jdbcType=BIGINT},
+            #{item.companyId,jdbcType=VARCHAR}, #{item.orderId,jdbcType=VARCHAR}, #{item.vehicleNo,jdbcType=VARCHAR},
+            #{item.licenseId,jdbcType=VARCHAR}, #{item.createTime,jdbcType=TIMESTAMP}, #{item.reserved,jdbcType=VARCHAR},
+            #{item.reserved2,jdbcType=VARCHAR}, #{item.reserved3,jdbcType=VARCHAR})
+        </foreach>
+    </insert>
+
+    <select id="selectWarnCount" resultType="int">
+        SELECT
+        COUNT(temp.order_id)
+        FROM
+        (
+        SELECT
+        order_id,company_id,vehicle_no,license_id
+        FROM
+        t_ops_warn_no_license
+        WHERE 1=1
+        <if test="item.type != null and item.type != ''">
+            AND type = #{item.type}
+        </if>
+        <if test="item.companyId != null and item.companyId != ''">
+            AND company_id = #{item.companyId}
+        </if>
+        <if test="item.startTime != null and item.startTime != ''">
+            AND warn_time &gt;= #{item.startTime}
+        </if>
+        <if test="item.endTime != null and item.endTime != ''">
+            AND warn_time &lt;= #{item.endTime}
+        </if>
+        ) temp
+        <if test="item.type == 1">
+            LEFT JOIN base_info_vehicle base ON temp.vehicle_no = base.vehicle_no and temp.company_id = base.company_id
+        </if>
+        <if test="item.type == 2">
+            LEFT JOIN base_info_driver base ON temp.license_id = base.license_id and temp.company_id = base.company_id
+        </if>
+        <!--<if test="item.address != null">
+            WHERE base.address = #{item.address}
+        </if>-->
+        <if test="item.distractCodes != null and item.distractCodes != ''">
+            WHERE base.address in (${item.distractCodes})
+        </if>
+
+    </select>
+
+    <select id="selectWarnPage" resultType="java.util.Map">
+        SELECT
+        temp.*
+        <if test="item.type == 1">
+            ,base.address,base.id/*,base.owner_name*/
+        </if>
+        <if test="item.type == 2">
+            ,base.address,base.id/*,base.driver_phone*/
+        </if>
+        FROM
+        (
+        SELECT
+        type,warn_time,order_id,company_id,vehicle_no,license_id,create_time,reserved
+        FROM
+        t_ops_warn_no_license
+        WHERE 1=1
+        <if test="item.type != null and item.type != ''">
+            AND type = #{item.type}
+        </if>
+        <if test="item.companyId != null and item.companyId != ''">
+            AND company_id = #{item.companyId}
+        </if>
+        <if test="item.startTime != null and item.startTime != ''">
+            AND warn_time &gt;= #{item.startTime}
+        </if>
+        <if test="item.endTime != null and item.endTime != ''">
+            AND warn_time &lt;= #{item.endTime}
+        </if>
+        ) temp
+        <if test="item.type == 1">
+            LEFT JOIN base_info_vehicle base ON temp.vehicle_no = base.vehicle_no and temp.company_id = base.company_id
+        </if>
+        <if test="item.type == 2">
+            LEFT JOIN base_info_driver base ON temp.license_id = base.license_id and temp.company_id = base.company_id
+        </if>
+        <!--<if test="item.address != null">
+            WHERE base.address = #{item.address}
+        </if>-->
+        <if test="item.distractCodes != null and item.distractCodes != ''">
+            WHERE base.address in (${item.distractCodes})
+        </if>
+        ORDER BY temp.warn_time DESC
+        <if test="from != null and size != null">
+            LIMIT #{from},#{size}
+        </if>
+
+    </select>
+
+    <select id="selectDistinctWarnObj" resultType="string">
+        SELECT DISTINCT
+        <if test="item.type == 1">
+            nl.vehicle_no
+        </if>
+        <if test="item.type == 2">
+            nl.license_id
+        </if>
+        FROM t_ops_warn_no_license nl
+        <if test="item.type == 1">
+            LEFT JOIN base_info_vehicle base ON nl.vehicle_no = base.vehicle_no
+        </if>
+        <if test="item.type == 2">
+            LEFT JOIN base_info_driver base ON  nl.license_id = base.license_id
+        </if>
+        WHERE 1=1
+        <if test="item.type != null and item.type != ''">
+            AND nl.type = #{item.type}
+        </if>
+        <if test="item.companyId != null and item.companyId != ''">
+            AND nl.company_id = #{item.companyId}
+        </if>
+        <if test="item.startTime != null and item.startTime != ''">
+            AND nl.warn_time &gt;= #{item.startTime}
+        </if>
+        <if test="item.endTime != null and item.endTime != ''">
+            AND nl.warn_time &lt;= #{item.endTime}
+        </if>
+        <if test="item.distractCodes != null and item.distractCodes != ''">
+            and base.address in (${item.distractCodes})
+        </if>
+    </select>
+
+    <!-- 无证营运 -->
+    <select id="selectUndocumentedByItem" resultType="map">
+        select count(id) count,max(twnl.create_time) create_time
+        from t_ops_warn_no_license twnl
+        <if test="_databaseId == 'mysql'">
+            where to_days(create_time) = to_days(now())
+        </if>
+        <if test="_databaseId == 'gauss'">
+            where to_char(create_time,'YYYY-MM-DD') = current_date
+        </if>
+    </select>
+
+    <!-- 营运监管-无证营运列表查询 -->
+    <select id="selectWarnPageNew" resultType="java.util.Map">
+        SELECT
+        type,warn_time,order_id,company_id,vehicle_no,license_id,create_time,reserved,reserved2,reserved3
+        FROM ${item.tableName}
+        <include refid="queryWarn"/>
+    </select>
+
+    <!-- 营运监管-无证营运数量查询 -->
+    <select id="selectWarnCounts" resultType="java.lang.Integer">
+        SELECT COUNT(order_id) FROM ${item.tableName}
+        <include refid="queryWarn"/>
+    </select>
+
+    <!-- 营运监管-无证营运查询条件 -->
+    <sql id="queryWarn">
+        <where>
+            <if test="item.type != null and item.type != ''">
+                AND type = #{item.type}
+            </if>
+            <if test="item.companyId != null and item.companyId != ''">
+                AND company_id = #{item.companyId}
+            </if>
+            <if test="item.startTime != null and item.startTime != ''">
+                AND warn_time &gt;= #{item.startTime}
+            </if>
+            <if test="item.endTime != null and item.endTime != ''">
+                AND warn_time &lt;= #{item.endTime}
+            </if>
+            <if test="item.vehicleNo != null and item.vehicleNo != ''">
+                AND vehicle_no like '%${item.vehicleNo}%'
+            </if>
+            <if test="item.licenseId != null and item.licenseId != ''">
+                AND license_id like '%${item.licenseId}%'
+            </if>
+            <if test="item.distractCodes != null and item.distractCodes != '' ">
+                AND reserved2 in (${item.distractCodes})
+            </if>
+        </where>
+    </sql>
+
+
+
+
+    <select id="getHomeWarnTime" resultType="java.lang.Long">
+        SELECT
+        warn_time
+        FROM
+        t_ops_warn_no_license
+        WHERE
+        <if test="_databaseId == 'mysql'">
+            DATE_FORMAT(create_time,'%Y%m%d') = DATE_FORMAT(CURDATE(), '%Y%m%d')
+        </if>
+        <if test="_databaseId == 'gauss'">
+            to_char(create_time,'yyyymmdd') = to_char(CURRENT_DATE,'yyyymmdd')
+        </if>
+        <if test="item.distractCodes != null and item.distractCodes != ''">
+            AND reserved2 in (${item.distractCodes})
+        </if>
+        ORDER BY warn_time DESC
+        LIMIT 1
+    </select>
+
+    <select id="findWarnNoLicenseCount" resultType="java.util.Map">
+        SELECT vehicleCount_last + vehicleCount_now AS vehicleCount,driverCount_last +driverCount_now AS driverCount  FROM
+                                                                                                                          (SELECT IFNULL(COUNT(id),0) as vehicleCount_last FROM t_ops_warn_no_license_#{monthDate} WHERE type = 1) as a,
+                                                                                                                          (SELECT IFNULL(COUNT(id),0) as driverCount_last FROM t_ops_warn_no_license_#{monthDate} WHERE type = 2) as b,
+                                                                                                                          (SELECT IFNULL(COUNT(id),0) as vehicleCount_now FROM t_ops_warn_no_license WHERE type = 1 AND LEFT(warn_time,6) = #{monthDate}) as c,
+                                                                                                                          (SELECT IFNULL(COUNT(id),0) as driverCount_now FROM t_ops_warn_no_license WHERE type = 2 AND LEFT(warn_time,6) = #{monthDate}) as d
+    </select>
+
+    <select id="getNoLicenseRank" resultType="java.util.Map">
+        SELECT
+        <if test="item.address != null and item.address != ''">
+            CONCAT(LEFT(reserved2,4),"00") code,
+        </if>
+        <if test="item.address == null or item.address == ''">
+            reserved2 code,
+        </if>
+        COUNT(1) num
+        FROM
+        t_ops_warn_no_license
+        WHERE
+        1=1
+        <if test="item.type != null and item.type != ''">
+            AND type = #{item.type}
+        </if>
+        <if test="item.warnTimeStart != null and item.warnTimeStart != ''">
+            AND warn_time &gt;= #{item.warnTimeStart}
+        </if>
+        <if test="item.distractCodes != null and item.distractCodes != '' ">
+            AND reserved2 in (${item.distractCodes})
+        </if>
+        GROUP BY code
+        ORDER BY num DESC
+        <if test="item.limit != null and item.limit != ''">
+            LIMIT #{item.limit}
+        </if>
+    </select>
+
+    <select id="listWarning" resultType="top.rangming.nrv.module.nrv.admin.dal.dataobject.ops.WarnNoLicense">
+        select * from t_ops_warn_no_license where type = 1
+        <if test="item.distractCodes != null and item.distractCodes != ''">
+            and reserved2 in (${item.distractCodes})
+        </if>
+        order by warn_time desc limit 20;
+    </select>
+
+    <!-- 查询月度无证营运人车报警数量 -->
+    <select id="getWarnNoLicenseVecDirCount" parameterType="top.rangming.nrv.module.nrv.admin.bean.ops.StadBean"
+            resultType="top.rangming.nrv.module.nrv.admin.bean.ops.MonthResultBean">
+        SELECT
+        <if test="dataLevel == 1">#{address} AS address,</if>
+        <if test="dataLevel == 3">reserved2 AS address,</if>
+        SUM(CASE WHEN type = 1 THEN 1 ELSE 0 END) AS data1,
+        SUM(CASE WHEN type = 2 THEN 1 ELSE 0 END) AS data2
+        FROM ${tableName}
+        <where>
+            <if test="monthDate != null and monthDate != ''">
+                AND LEFT(warn_time,6) = #{monthDate}
+            </if>
+            <if test="dataCodes != null">
+                AND reserved2 IN
+                <foreach collection="dataCodes" item="data" open="(" separator="," close=")">
+                    #{data}
+                </foreach>
+            </if>
+            <if test="excludeCompany != null and excludeCompany != ''">
+                AND company_id NOT IN (${excludeCompany})
+            </if>
+        </where>
+        <if test="dataLevel == 1">GROUP BY LEFT(warn_time,6)</if>
+        <if test="dataLevel == 3">GROUP BY reserved2</if>
+    </select>
+
+</mapper>

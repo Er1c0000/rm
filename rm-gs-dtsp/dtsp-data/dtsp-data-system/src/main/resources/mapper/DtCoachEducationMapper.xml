@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dtsp.monitor.data.system.pub.mapper.DtCoachEducationMapper">
+    
+    <resultMap type="DtCoachEducation" id="DtCoachEducationResult">
+        <result property="eduid"    column="eduid"    />
+        <result property="idtype"    column="idtype"    />
+        <result property="idcard"    column="idcard"    />
+        <result property="name"    column="name"    />
+        <result property="driveId"    column="drive_id"    />
+        <result property="eduyear"    column="eduyear"    />
+        <result property="tbCode"    column="tb_code"    />
+        <result property="tbName"    column="tb_name"    />
+        <result property="businessType"    column="business_type"    />
+        <result property="tbDuration"    column="tb_duration"    />
+        <result property="studyDuration"    column="study_duration"    />
+        <result property="offlineDuration"    column="offline_duration"    />
+        <result property="isFinish"    column="is_finish"    />
+        <result property="startTime"    column="start_time"    />
+        <result property="endTime"    column="end_time"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="createTime"    column="create_time"    />
+    </resultMap>
+
+    <sql id="selectDtCoachEducationVo">
+        select eduid, idtype, idcard, name, drive_id, eduyear, tb_code, tb_name, business_type, tb_duration, study_duration, offline_duration, is_finish, start_time, end_time, update_time, create_time from dt_coach_education
+    </sql>
+
+    <select id="selectDtCoachEducationList" parameterType="DtCoachEducation" resultMap="DtCoachEducationResult">
+        <include refid="selectDtCoachEducationVo"/>
+        <where>  
+            <if test="idtype != null "> and idtype = #{idtype}</if>
+            <if test="idcard != null  and idcard != ''"> and idcard = #{idcard}</if>
+            <if test="name != null  and name != ''"> and name like concat(concat('%', #{name}), '%')</if>
+            <if test="driveId != null "> and drive_id = #{driveId}</if>
+            <if test="eduyear != null  and eduyear != ''"> and eduyear = #{eduyear}</if>
+            <if test="tbCode != null  and tbCode != ''"> and tb_code = #{tbCode}</if>
+            <if test="tbName != null  and tbName != ''"> and tb_name like concat(concat('%', #{tbName}), '%')</if>
+            <if test="businessType != null "> and business_type = #{businessType}</if>
+            <if test="tbDuration != null "> and tb_duration = #{tbDuration}</if>
+            <if test="studyDuration != null "> and study_duration = #{studyDuration}</if>
+            <if test="offlineDuration != null "> and offline_duration = #{offlineDuration}</if>
+            <if test="isFinish != null "> and is_finish = #{isFinish}</if>
+            <if test="startTime != null "> and start_time = #{startTime}</if>
+            <if test="endTime != null "> and end_time = #{endTime}</if>
+        </where>
+    </select>
+    
+    <select id="selectDtCoachEducationByEduid" parameterType="Long" resultMap="DtCoachEducationResult">
+        <include refid="selectDtCoachEducationVo"/>
+        where eduid = #{eduid}
+    </select>
+        
+    <insert id="insertDtCoachEducation" parameterType="DtCoachEducation">
+        insert into dt_coach_education
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="eduid != null">eduid,</if>
+            <if test="idtype != null">idtype,</if>
+            <if test="idcard != null">idcard,</if>
+            <if test="name != null">name,</if>
+            <if test="driveId != null">drive_id,</if>
+            <if test="eduyear != null">eduyear,</if>
+            <if test="tbCode != null">tb_code,</if>
+            <if test="tbName != null">tb_name,</if>
+            <if test="businessType != null">business_type,</if>
+            <if test="tbDuration != null">tb_duration,</if>
+            <if test="studyDuration != null">study_duration,</if>
+            <if test="offlineDuration != null">offline_duration,</if>
+            <if test="isFinish != null">is_finish,</if>
+            <if test="startTime != null">start_time,</if>
+            <if test="endTime != null">end_time,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="createTime != null">create_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="eduid != null">#{eduid},</if>
+            <if test="idtype != null">#{idtype},</if>
+            <if test="idcard != null">#{idcard},</if>
+            <if test="name != null">#{name},</if>
+            <if test="driveId != null">#{driveId},</if>
+            <if test="eduyear != null">#{eduyear},</if>
+            <if test="tbCode != null">#{tbCode},</if>
+            <if test="tbName != null">#{tbName},</if>
+            <if test="businessType != null">#{businessType},</if>
+            <if test="tbDuration != null">#{tbDuration},</if>
+            <if test="studyDuration != null">#{studyDuration},</if>
+            <if test="offlineDuration != null">#{offlineDuration},</if>
+            <if test="isFinish != null">#{isFinish},</if>
+            <if test="startTime != null">#{startTime},</if>
+            <if test="endTime != null">#{endTime},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="createTime != null">#{createTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateDtCoachEducation" parameterType="DtCoachEducation">
+        update dt_coach_education
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="idtype != null">idtype = #{idtype},</if>
+            <if test="idcard != null">idcard = #{idcard},</if>
+            <if test="name != null">name = #{name},</if>
+            <if test="driveId != null">drive_id = #{driveId},</if>
+            <if test="eduyear != null">eduyear = #{eduyear},</if>
+            <if test="tbCode != null">tb_code = #{tbCode},</if>
+            <if test="tbName != null">tb_name = #{tbName},</if>
+            <if test="businessType != null">business_type = #{businessType},</if>
+            <if test="tbDuration != null">tb_duration = #{tbDuration},</if>
+            <if test="studyDuration != null">study_duration = #{studyDuration},</if>
+            <if test="offlineDuration != null">offline_duration = #{offlineDuration},</if>
+            <if test="isFinish != null">is_finish = #{isFinish},</if>
+            <if test="startTime != null">start_time = #{startTime},</if>
+            <if test="endTime != null">end_time = #{endTime},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+        </trim>
+        where eduid = #{eduid}
+    </update>
+
+    <delete id="deleteDtCoachEducationByEduid" parameterType="Long">
+        delete from dt_coach_education where eduid = #{eduid}
+    </delete>
+
+    <delete id="deleteDtCoachEducationByEduids" parameterType="String">
+        delete from dt_coach_education where eduid in 
+        <foreach item="eduid" collection="array" open="(" separator="," close=")">
+            #{eduid}
+        </foreach>
+    </delete>
+</mapper>

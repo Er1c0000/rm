@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org" xmlns:shiro="http://www.pollix.at/thymeleaf/shiro">
+<head>
+    <th:block th:include="include :: header('车辆信息列表')" />
+</head>
+<body class="gray-bg">
+<div class="container-div">
+    <div class="row">
+        <div class="col-sm-12 search-collapse">
+            <form id="formId">
+                <div class="select-list">
+                    <ul>
+                        <li>
+                            <label>管辖机构：</label>
+                            <input id="treeId" name="jurid" type="hidden"/>
+                            <input class="form-control" type="text" onclick="selectJurisdictionTree()" id="treeName" readonly="true">
+                        </li>
+                        <li>
+                            <label>区\县：</label>
+                            <input id="district" name="district" type="hidden"/>
+                            <input class="form-control" type="text" onclick="selectDistrictTree()" id="districtname" readonly="true">
+                        </li>
+                        <li>
+                            <label>机构名称：</label>
+                            <input type="text" name="schoolName"/>
+                        </li>
+
+                        <li>
+                            <label>车辆牌号：</label>
+                            <input type="text" name="licnum"/>
+                        </li>
+                        <!--<li>
+                            <label>审核状态：</label>
+                            <select name="checkStatus" th:with="type=${@dict.getType('dt_common_checkstatus')}">
+                                <option value="">所有</option>
+                                <option th:each="dict : ${type}" th:text="${dict.dictLabel}" th:value="${dict.dictValue}"></option>
+                            </select>
+                        </li>-->
+                        <li>
+                            <label>备案状态：</label>
+                            <select name="syncStatus" th:with="type=${@dict.getType('dt_common_syncstatus')}">
+                                <option value="">所有</option>
+                                <option th:each="dict : ${type}" th:text="${dict.dictLabel}" th:value="${dict.dictValue}"></option>
+                            </select>
+                        </li>
+                        <li>
+                            <label>车辆状态：</label>
+                            <select name="carStatus">
+                                <option value="1">教学车辆</option>
+                                <option value="0">异常车辆</option>
+                            </select>
+                        </li>
+                        <li>
+                            <label>拉黑状态：</label>
+                            <select name="blackStatus" th:with="type=${@dict.getType('dt_common_blackstatus')}">
+                                <option value="">所有</option>
+                                <option th:each="dict : ${type}" th:text="${dict.dictLabel}" th:value="${dict.dictValue}" th:selected="${dict.default}"></option>
+                            </select>
+                        </li>
+                        <li>
+                            <a class="btn btn-primary btn-rounded btn-sm" onclick="$.table.search()"><i class="fa fa-search"></i>&nbsp;搜索</a>
+                            <a class="btn btn-warning btn-rounded btn-sm" onclick="$.form.reset()"><i class="fa fa-refresh"></i>&nbsp;重置</a>
+                        </li>
+                    </ul>
+                </div>
+            </form>
+        </div>
+
+        <div class="btn-group-sm" id="toolbar" role="group">
+            <a class="btn btn-primary multiple disabled" onclick="passAll()" shiro:hasPermission="core:car:changeBlackStatus">
+                <i class="fa fa-edit"></i> 批量拉黑
+            </a>
+            <a class="btn btn-danger multiple disabled" onclick="turnDownAll()" shiro:hasPermission="core:car:changeBlackStatus">
+                <i class="fa fa-remove"></i> 批量解除
+            </a>
+        </div>
+        <div class="col-sm-12 select-table table-striped text-nowrap">
+            <table id="bootstrap-table"></table>
+        </div>
+    </div>
+</div>
+<th:block th:include="include :: footer" />
+<script th:inline="javascript">
+    var editFlag = [[${@permission.hasPermi('core:car:edit')}]];
+    var removeFlag = [[${@permission.hasPermi('core:car:remove')}]];
+
+    var blackFlag = [[${@permission.hasPermi('core:car:black')}]];
+    var syncFlag = [[${@permission.hasPermi('core:car:sync')}]];
+    //var checkFlag = [[${@permission.hasPermi('core:car:check')}]];
+    var dtlFlag = [[${@permission.hasPermi('core:car:dtl')}]];
+
+    var platecolors = [[${@dict.getType('dt_car_platecolor')}]];
+    var isbehinds = [[${@dict.getType('dt_car_isbehind')}]];
+    var isouts = [[${@dict.getType('dt_car_isout')}]];
+    var syncstatuss = [[${@dict.getType('dt_common_syncstatus')}]];
+    var checkstatuss = [[${@dict.getType('dt_common_checkstatus')}]];
+    var sourcestypes = [[${@dict.getType('dt_common_sourcetype')}]];
+    var blackstatuss = [[${@dict.getType('dt_common_blackstatus')}]];
+    var busistatuss = [[${@dict.getType('dt_common_busistatus')}]];
+    var cartypes = [[${@dict.getType('dt_car_cartype')}]];
+
+    var prefix = ctx + "core/car";
+
+    $(function() {
+        var options = {
+            url: prefix + "/list",
+            createUrl: prefix + "/add",
+            updateUrl: prefix + "/edit/{id}",
+            removeUrl: prefix + "/remove",
+            exportUrl: prefix + "/export",
+            modalName: "车辆信息",
+            onDblClickRow: function(row) {
+                dtl(row.id);
+            },
+            columns: [
+                {
+                    checkbox: true
+                },
+                {
+                    field: 'id',
+                    title: '自增id',
+                    visible: false
+                },
+                {
+                    title: '序号',
+                    align: 'center',
+                    formatter: function(value, row, index) {
+                        return index+1;
+                    }
+                },
+                {
+                    field: 'photourl',
+                    title: '照片文件',
+                    visible: true,
+                    //定义点击之后放大图片的事件
+                    events: 'operateEvents',
+                    formatter: function (value, row, index) {
+                        if(value == "" || value == null){
+                            return "";
+                        }
+                        var s = '<a class="view"  href="javascript:void(0)">' +
+                            '<img style="width:21px;height:21px;"  src="' + value + '" />' +
+                            '</a>';
+                        return s;
+                    }
+                },
+                {
+                    field: 'licnum',
+                    title: '车辆牌号'
+                },
+                {
+                    field: 'platecolor',
+                    title: '车牌颜色',
+                    formatter: function(value, row, index) {
+                        return $.table.selectDictLabel(platecolors, value);
+                    }
+                },
+                {
+                    field: 'inscode',
+                    title: '机构编号',
+                    visible: false
+                },
+                {
+                    field: 'schoolName',
+                    title: '机构名称'
+                },
+                {
+                    field: 'busistatus',
+                    title: '培训状态',
+                    formatter: function(value, row, index) {
+                        return $.table.selectDictLabel(busistatuss, value);
+                        //return statusTools(row);
+                    }
+                },
+                {
+                    field: 'syncStatus',
+                    title: '备案状态',
+                    formatter: function(value, row, index) {
+                        return $.table.selectDictLabel(syncstatuss, value);
+                    }
+                },
+                /*{
+                    field: 'checkStatus',
+                    title: '审核状态',
+                    formatter: function(value, row, index) {
+                        return $.table.selectDictLabel(checkstatuss, value);
+                    }
+                },*/
+                {
+                    field: 'cartype',
+                    title: '车辆类型',
+                    formatter: function(value, row, index) {
+                        return $.table.selectDictLabel(cartypes, value);
+                    }
+                },
+
+                {
+                    field: 'carnum',
+                    title: '教练车编号'
+                },
+                {
+                    field: 'perdritype',
+                    title: '培训车型'
+                },
+
+
+                {
+                    field: 'franum',
+                    title: '车架号',
+                    visible: false
+                },
+                {
+                    field: 'engnum',
+                    title: '发动机号',
+                    visible: false
+                },
+
+
+                {
+                    field: 'manufacture',
+                    title: '生产厂家',
+                    visible: false
+                },
+                {
+                    field: 'brand',
+                    title: '车辆品牌',
+                    visible: false
+                },
+                {
+                    field: 'model',
+                    title: '车辆型号',
+                    visible: false
+                },
+
+                {
+                    field: 'buydate',
+                    title: '购买日期',
+                    visible: false
+                },
+                /*{
+                    field: 'regionIds',
+                    title: '车辆所属场地id'
+                },*/
+
+                {
+                    field: 'sourceType',
+                    title: '信息来源',
+                    formatter: function(value, row, index) {
+                        return $.table.selectDictLabel(sourcestypes, value);
+                    },
+                    visible: false
+                },
+                {
+                    field: 'isOut',
+                    title: '进出状态',
+                    formatter: function(value, row, index) {
+                        return $.table.selectDictLabel(isouts, value);
+                    },
+                    visible: false
+                },
+                {
+                    field: 'location',
+                    title: '位置信息',
+                    visible: false
+                },
+                {
+                    field: 'isBehind',
+                    title: '留守状态',
+                    formatter: function(value, row, index) {
+                        return $.table.selectDictLabel(isbehinds, value);
+                    },
+                    visible: false
+                },
+                {
+                    field: 'commentScore',
+                    title: '综合评分',
+                    visible: false
+                },
+                {
+                    field: 'commentNum',
+                    title: '评论数量',
+                    visible: false
+                },
+                {
+                    field: 'deletedAt',
+                    title: '删除时间',
+                    visible: false
+                },
+                {
+                    field: 'blackStatus',
+                    title: '拉黑状态',
+                    formatter: function(value, row, index) {
+                        return $.table.selectDictLabel(blackstatuss, value);
+                    },
+                    visible: true
+                }
+            ]
+        };
+        $.table.init(options);
+    });
+
+    //点击之后放大图片
+    window.operateEvents = {
+        'click .view': function (e, value, row, index) {
+            var url = value;
+            layer.open({
+                type: 1,
+                title: false,
+                closeBtn: 0,
+                area: ['450px', '300px'],
+                skin: 'layui-layer-nobg', //没有背景色
+                shadeClose: true,
+                content: '<img style="width: 100%;height: auto" src="'+url+'"/>'
+            });
+        },
+    };
+
+    function dtl(id) {
+        var url = prefix + '/detail/' + id;
+        $.modal.openTab("车辆信息详情", url, $(window).width(), $(window).height());
+    }
+
+    /*管辖机构*/
+    function selectJurisdictionTree() {
+        var options = {
+            title: '管辖机构',
+            width: "380",
+            url: ctx + "core/jurisdiction/selectJurisdictionTree/" + $("#treeId").val(),
+            callBack: doSubmitTree
+        };
+        $.modal.openOptions(options);
+    }
+
+    function doSubmitTree(index, layero){
+        var body = $.modal.getChildFrame(index);
+        $("#treeId").val(body.find('#treeId').val());
+        $("#treeName").val(body.find('#treeName').val());
+        $.modal.close(index);
+    }
+    function passAll() {
+        var rows = $.common.isEmpty(table.options.uniqueId) ? $.table
+            .selectFirstColumns() : $.table
+            .selectColumns(table.options.uniqueId);
+        if (rows.length == 0) {
+            $.modal.alertWarning("请至少选择一条记录");
+            return;
+        }
+        var options = {
+            title: '拉入黑名单',
+            width: "800",
+            height:"400",
+            url: ctx + "/common/reason/" + rows.join() + "/1",
+            callBack: doSubmit
+        };
+        $.modal.openOptions(options);
+
+
+    }
+    function turnDownAll() {
+        var rows = $.common.isEmpty(table.options.uniqueId) ? $.table
+            .selectFirstColumns() : $.table
+            .selectColumns(table.options.uniqueId);
+        if (rows.length == 0) {
+            $.modal.alertWarning("请至少选择一条记录");
+            return;
+        }
+        var options = {
+            title: '移出黑名单',
+            width: "800",
+            height:"400",
+            url: ctx + "/common/reason/" + rows.join() + "/0",
+            callBack: doSubmit
+        };
+        $.modal.openOptions(options);
+    }
+
+    function doSubmit(index, layero){
+        var body = $.modal.getChildFrame(index);
+        var ids = body.find('#ids').val();
+        var status = body.find('#status').val();
+        var reason = body.find('#reason').val();
+        var str = "";
+        if(status == "1"){
+            str = "拉入";
+        }else{
+            str = "移出";
+        }
+        $.modal.confirm("确认要"+str+"黑名单吗?", function() {
+            var url = prefix+"/changeBlackStatus";
+            var data = {
+                "ids" : ids,
+                "blackStatus" : status,
+                "reason" : reason
+            };
+            $.operate.submit(url, "post", "json", data);
+            $.modal.close(index);
+        });
+    }
+</script>
+</body>
+</html>

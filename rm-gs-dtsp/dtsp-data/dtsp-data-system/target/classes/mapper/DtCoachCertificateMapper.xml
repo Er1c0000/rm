@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dtsp.monitor.data.system.pub.mapper.DtCoachCertificateMapper">
+    
+    <resultMap type="DtCoachCertificate" id="DtCoachCertificateResult">
+        <result property="id"    column="id"    />
+        <result property="idtype"    column="idtype"    />
+        <result property="idcard"    column="idcard"    />
+        <result property="certificateCode"    column="certificate_code"    />
+        <result property="certificateQrCode"    column="certificate_qr_code"    />
+        <result property="orgName"    column="org_name"    />
+        <result property="applyType"    column="apply_type"    />
+        <result property="statusCt"    column="status_ct"    />
+        <result property="statusAr"    column="status_ar"    />
+        <result property="statusAll"    column="status_all"    />
+        <result property="totalScore"    column="total_score"    />
+        <result property="startTime"    column="start_time"    />
+        <result property="endTime"    column="end_time"    />
+        <result property="makeTime"    column="make_time"    />
+    </resultMap>
+
+    <sql id="selectDtCoachCertificateVo">
+        select id, idtype, idcard, certificate_code, certificate_qr_code, org_name, apply_type, status_ct, status_ar, status_all, total_score, start_time, end_time, make_time from dt_coach_certificate
+    </sql>
+
+    <select id="selectDtCoachCertificateList" parameterType="DtCoachCertificate" resultMap="DtCoachCertificateResult">
+        <include refid="selectDtCoachCertificateVo"/>
+        <where>  
+            <if test="idtype != null "> and idtype = #{idtype}</if>
+            <if test="idcard != null  and idcard != ''"> and idcard = #{idcard}</if>
+            <if test="certificateCode != null  and certificateCode != ''"> and certificate_code = #{certificateCode}</if>
+            <if test="certificateQrCode != null  and certificateQrCode != ''"> and certificate_qr_code = #{certificateQrCode}</if>
+            <if test="orgName != null  and orgName != ''"> and org_name like concat(concat('%', #{orgName}), '%')</if>
+            <if test="applyType != null  and applyType != ''"> and apply_type = #{applyType}</if>
+            <if test="statusCt != null  and statusCt != ''"> and status_ct = #{statusCt}</if>
+            <if test="statusAr != null  and statusAr != ''"> and status_ar = #{statusAr}</if>
+            <if test="statusAll != null  and statusAll != ''"> and status_all = #{statusAll}</if>
+            <if test="totalScore != null  and totalScore != ''"> and total_score = #{totalScore}</if>
+            <if test="startTime != null "> and start_time = #{startTime}</if>
+            <if test="endTime != null "> and end_time = #{endTime}</if>
+            <if test="makeTime != null "> and make_time = #{makeTime}</if>
+        </where>
+    </select>
+    
+    <select id="selectDtCoachCertificateById" parameterType="Long" resultMap="DtCoachCertificateResult">
+        <include refid="selectDtCoachCertificateVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertDtCoachCertificate" parameterType="DtCoachCertificate">
+        insert into dt_coach_certificate
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="idtype != null">idtype,</if>
+            <if test="idcard != null">idcard,</if>
+            <if test="certificateCode != null">certificate_code,</if>
+            <if test="certificateQrCode != null">certificate_qr_code,</if>
+            <if test="orgName != null">org_name,</if>
+            <if test="applyType != null">apply_type,</if>
+            <if test="statusCt != null">status_ct,</if>
+            <if test="statusAr != null">status_ar,</if>
+            <if test="statusAll != null">status_all,</if>
+            <if test="totalScore != null">total_score,</if>
+            <if test="startTime != null">start_time,</if>
+            <if test="endTime != null">end_time,</if>
+            <if test="makeTime != null">make_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="idtype != null">#{idtype},</if>
+            <if test="idcard != null">#{idcard},</if>
+            <if test="certificateCode != null">#{certificateCode},</if>
+            <if test="certificateQrCode != null">#{certificateQrCode},</if>
+            <if test="orgName != null">#{orgName},</if>
+            <if test="applyType != null">#{applyType},</if>
+            <if test="statusCt != null">#{statusCt},</if>
+            <if test="statusAr != null">#{statusAr},</if>
+            <if test="statusAll != null">#{statusAll},</if>
+            <if test="totalScore != null">#{totalScore},</if>
+            <if test="startTime != null">#{startTime},</if>
+            <if test="endTime != null">#{endTime},</if>
+            <if test="makeTime != null">#{makeTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateDtCoachCertificate" parameterType="DtCoachCertificate">
+        update dt_coach_certificate
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="idtype != null">idtype = #{idtype},</if>
+            <if test="idcard != null">idcard = #{idcard},</if>
+            <if test="certificateCode != null">certificate_code = #{certificateCode},</if>
+            <if test="certificateQrCode != null">certificate_qr_code = #{certificateQrCode},</if>
+            <if test="orgName != null">org_name = #{orgName},</if>
+            <if test="applyType != null">apply_type = #{applyType},</if>
+            <if test="statusCt != null">status_ct = #{statusCt},</if>
+            <if test="statusAr != null">status_ar = #{statusAr},</if>
+            <if test="statusAll != null">status_all = #{statusAll},</if>
+            <if test="totalScore != null">total_score = #{totalScore},</if>
+            <if test="startTime != null">start_time = #{startTime},</if>
+            <if test="endTime != null">end_time = #{endTime},</if>
+            <if test="makeTime != null">make_time = #{makeTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteDtCoachCertificateById" parameterType="Long">
+        delete from dt_coach_certificate where id = #{id}
+    </delete>
+
+    <delete id="deleteDtCoachCertificateByIds" parameterType="String">
+        delete from dt_coach_certificate where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

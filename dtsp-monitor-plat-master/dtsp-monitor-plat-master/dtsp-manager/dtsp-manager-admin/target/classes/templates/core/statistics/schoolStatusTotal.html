@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org" xmlns:shiro="http://www.pollix.at/thymeleaf/shiro">
+<head>
+    <th:block th:include="include :: header('培训机构统计')" />
+</head>
+<body class="gray-bg">
+     <div class="container-div">
+            <div class="col-sm-12 select-table table-striped text-nowrap">
+                <table id="bootstrap-table"></table>
+            </div>
+        </div>
+    </div>
+    <th:block th:include="include :: footer" />
+    <script th:inline="javascript">
+        var editFlag = [[${@permission.hasPermi('core:school:edit')}]];
+        var removeFlag = [[${@permission.hasPermi('core:school:remove')}]];
+
+        var busistatuss = [[${@dict.getType('dt_school_busistatus')}]];
+
+        var prefix = ctx + "core/statistics";
+        $(function() {
+            var options = {
+                url: prefix + "/schoolStatusTotalList",
+                showSearch: false,
+                showRefresh: false,
+                showColumns: false,
+                showToggle: false,
+                modalName: "机构统计",
+                columns: [
+                {
+                    field: '',
+                    title: '序号',
+                    formatter: function(value, row, index) {
+                        return index+1;
+                    }
+                },
+                {
+                    field: 'busistatus',
+                    title: '经营状态',
+                        formatter: function (value, row, index) {
+                        return $.table.selectDictLabel(busistatuss, value);
+                    }
+                },
+                {
+                    field: 'count',
+                    title: '驾校数量'
+                }]
+            };
+            $.table.init(options);
+
+        });
+        //点击之后放大图片
+        window.operateEvents = {
+            'click .view': function (e, value, row, index) {
+                var url = value;
+                layer.open({
+                    type: 1,
+                    title: false,
+                    closeBtn: 0,
+                    area: ['300px', '300px'],
+                    skin: 'layui-layer-nobg', //没有背景色
+                    shadeClose: true,
+                    content: '<img style="width: 100%;height: auto" src="' + url + '"/>'
+                });
+            },
+        };
+
+    </script>
+</body>
+</html>

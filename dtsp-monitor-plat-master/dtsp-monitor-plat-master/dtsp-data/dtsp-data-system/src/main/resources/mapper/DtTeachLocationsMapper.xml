@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dtsp.monitor.data.system.pub.mapper.DtTeachLocationsMapper">
+    
+    <resultMap type="DtTeachLocations" id="DtTeachLocationsResult">
+        <result property="id"    column="id"    />
+        <result property="type"    column="type"    />
+        <result property="devnum"    column="devnum"    />
+        <result property="markId"    column="mark_id"    />
+        <result property="deviceTime"    column="device_time"    />
+        <result property="mobileNo"    column="mobile_no"    />
+        <result property="plateNo"    column="plate_no"    />
+        <result property="warningMark"    column="warning_mark"    />
+        <result property="status"    column="status"    />
+        <result property="latitude"    column="latitude"    />
+        <result property="longitude"    column="longitude"    />
+        <result property="driveSpeed"    column="drive_speed"    />
+        <result property="starSpeed"    column="star_speed"    />
+        <result property="engineSpeed"    column="engine_speed"    />
+        <result property="direction"    column="direction"    />
+        <result property="mapFenceId"    column="map_fence_id"    />
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+        <result property="deletedAt"    column="deleted_at"    />
+    </resultMap>
+
+    <sql id="selectDtTeachLocationsVo">
+        select id, type, devnum, mark_id, device_time, mobile_no, plate_no, warning_mark, status, latitude, longitude, drive_speed, star_speed, engine_speed, direction, map_fence_id, create_time, update_time, deleted_at from dt_teach_locations
+    </sql>
+
+    <select id="selectDtTeachLocationsList" parameterType="DtTeachLocations" resultMap="DtTeachLocationsResult">
+        <include refid="selectDtTeachLocationsVo"/>
+        <where>  
+            <if test="type != null "> and type = #{type}</if>
+            <if test="devnum != null  and devnum != ''"> and devnum = #{devnum}</if>
+            <if test="markId != null  and markId != ''"> and mark_id = #{markId}</if>
+            <if test="deviceTime != null "> and device_time = #{deviceTime}</if>
+            <if test="mobileNo != null  and mobileNo != ''"> and mobile_no = #{mobileNo}</if>
+            <if test="plateNo != null  and plateNo != ''"> and plate_no = #{plateNo}</if>
+            <if test="warningMark != null "> and warning_mark = #{warningMark}</if>
+            <if test="status != null "> and status = #{status}</if>
+            <if test="latitude != null "> and latitude = #{latitude}</if>
+            <if test="longitude != null "> and longitude = #{longitude}</if>
+            <if test="driveSpeed != null "> and drive_speed = #{driveSpeed}</if>
+            <if test="starSpeed != null "> and star_speed = #{starSpeed}</if>
+            <if test="engineSpeed != null "> and engine_speed = #{engineSpeed}</if>
+            <if test="direction != null "> and direction = #{direction}</if>
+            <if test="mapFenceId != null "> and map_fence_id = #{mapFenceId}</if>
+            <if test="createTime != null "> and create_time = #{createTime}</if>
+            <if test="updateTime != null "> and update_time = #{updateTime}</if>
+            <if test="deletedAt != null "> and deleted_at = #{deletedAt}</if>
+        </where>
+    </select>
+    
+    <select id="selectDtTeachLocationsById" parameterType="Long" resultMap="DtTeachLocationsResult">
+    </select>
+        
+    <insert id="insertDtTeachLocations" parameterType="DtTeachLocations">
+        insert into dt_teach_locations
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="type != null">type,</if>
+            <if test="devnum != null">devnum,</if>
+            <if test="markId != null">mark_id,</if>
+            <if test="deviceTime != null">device_time,</if>
+            <if test="mobileNo != null and mobileNo != ''">mobile_no,</if>
+            <if test="plateNo != null and plateNo != ''">plate_no,</if>
+            <if test="warningMark != null">warning_mark,</if>
+            <if test="status != null">status,</if>
+            <if test="latitude != null">latitude,</if>
+            <if test="longitude != null">longitude,</if>
+            <if test="driveSpeed != null">drive_speed,</if>
+            <if test="starSpeed != null">star_speed,</if>
+            <if test="engineSpeed != null">engine_speed,</if>
+            <if test="direction != null">direction,</if>
+            <if test="mapFenceId != null">map_fence_id,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="deletedAt != null">deleted_at,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="type != null">#{type},</if>
+            <if test="devnum != null">#{devnum},</if>
+            <if test="markId != null">#{markId},</if>
+            <if test="deviceTime != null">#{deviceTime},</if>
+            <if test="mobileNo != null and mobileNo != ''">#{mobileNo},</if>
+            <if test="plateNo != null and plateNo != ''">#{plateNo},</if>
+            <if test="warningMark != null">#{warningMark},</if>
+            <if test="status != null">#{status},</if>
+            <if test="latitude != null">#{latitude},</if>
+            <if test="longitude != null">#{longitude},</if>
+            <if test="driveSpeed != null">#{driveSpeed},</if>
+            <if test="starSpeed != null">#{starSpeed},</if>
+            <if test="engineSpeed != null">#{engineSpeed},</if>
+            <if test="direction != null">#{direction},</if>
+            <if test="mapFenceId != null">#{mapFenceId},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="deletedAt != null">#{deletedAt},</if>
+         </trim>
+    </insert>
+
+    <update id="updateDtTeachLocations" parameterType="DtTeachLocations">
+        update dt_teach_locations
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="type != null">type = #{type},</if>
+            <if test="devnum != null">devnum = #{devnum},</if>
+            <if test="markId != null">mark_id = #{markId},</if>
+            <if test="deviceTime != null">device_time = #{deviceTime},</if>
+            <if test="mobileNo != null and mobileNo != ''">mobile_no = #{mobileNo},</if>
+            <if test="plateNo != null and plateNo != ''">plate_no = #{plateNo},</if>
+            <if test="warningMark != null">warning_mark = #{warningMark},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="latitude != null">latitude = #{latitude},</if>
+            <if test="longitude != null">longitude = #{longitude},</if>
+            <if test="driveSpeed != null">drive_speed = #{driveSpeed},</if>
+            <if test="starSpeed != null">star_speed = #{starSpeed},</if>
+            <if test="engineSpeed != null">engine_speed = #{engineSpeed},</if>
+            <if test="direction != null">direction = #{direction},</if>
+            <if test="mapFenceId != null">map_fence_id = #{mapFenceId},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="deletedAt != null">deleted_at = #{deletedAt},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteDtTeachLocationsById" parameterType="Long">
+        delete from dt_teach_locations where id = #{id}
+    </delete>
+
+    <delete id="deleteDtTeachLocationsByIds" parameterType="String">
+        delete from dt_teach_locations where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="top.rangming.nrv.module.nrv.admin.dal.mysql.ops.DistrictMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="top.rangming.nrv.module.nrv.admin.dal.dataobject.ops.District">
+        <id column="id" property="id" />
+        <result column="code" property="code" />
+        <result column="name" property="name" />
+        <result column="supid" property="supid" />
+        <result column="type" property="type" />
+    </resultMap>
+
+    <!--
+        DROP FUNCTION IF EXISTS queryChildrenDistract;
+        CREATE FUNCTION queryChildrenDistract(areaId INT)
+        RETURNS VARCHAR(10000)
+        BEGIN
+        DECLARE sTemp VARCHAR(10000);
+        DECLARE sTempChd VARCHAR(4000);
+
+        SET sTemp='$';
+        SET sTempChd = CAST(areaId AS CHAR);
+
+        WHILE sTempChd IS NOT NULL DO
+        SET sTemp= CONCAT(sTemp,',',sTempChd);
+        SELECT GROUP_CONCAT(id) INTO sTempChd FROM t_sys_district WHERE FIND_IN_SET(supid,sTempChd)>0;
+        END WHILE;
+        RETURN sTemp;
+        END;
+    -->
+
+    <select id="getPortalSiteResult1ByAddress"  resultMap="BaseResultMap">
+        select * from  t_sys_district WHERE (type =2 and supid = #{address}) or (type =1 and code = #{address}) order by code
+    </select>
+
+    <select id="selectChildrenIds" resultType="string">
+        <if test="_databaseId == 'mysql'">
+            SELECT queryChildrenDistract(#{address})
+        </if>
+        <if test="_databaseId == 'gauss'">
+            select group_concat(t.id) FROM t_sys_district t start with t.id = #{address} CONNECT BY PRIOR t.id = t.supid
+        </if>
+        <if test="_databaseId == 'dm'">
+            select LISTAGG(t.id,',') FROM t_sys_district t start with t.id = #{address} CONNECT BY PRIOR t.id = t.supid
+        </if>
+    </select>
+
+    <!--查询超长子节点（包含父级id）-->
+    <select id="selectAllChildList" resultType="string">
+        <if test="_databaseId == 'mysql'">
+            SELECT td.id
+            FROM (SELECT * FROM t_sys_district WHERE supid IS NOT NULL) td,
+            (SELECT @pid := #{ids}) pd
+            WHERE FIND_IN_SET(supid, @pid) > 0
+            AND @pid := concat(@pid, ',', id)
+            UNION SELECT id FROM t_sys_district WHERE id = @pid;
+        </if>
+        <if test="_databaseId == 'gauss' || _databaseId == 'dm'">
+            select t.id FROM t_sys_district t start with t.id = #{ids} CONNECT BY PRIOR t.id = t.supid
+        </if>
+    </select>
+
+    <select id="selectChildren" resultType="map">
+        SELECT code,name,supid FROM t_sys_district WHERE FIND_IN_SET(code,#{ids})
+    </select>
+
+    <select id="getChildCodes" resultType="java.lang.String">
+        SELECT SUBSTR(queryChildrenDistract(#{address}),3)
+    </select>
+
+    <select id="queryPageList" resultType="map">
+        SELECT a.*,(SELECT b.name FROM t_sys_district b WHERE b.id = a.supid) sname FROM t_sys_district a
+        WHERE 1 = 1
+        <if test="item.code != null and item.code != ''">
+            and a.code like '${item.code}%'
+        </if>
+        <if test="item.name != null and item.name != ''">
+            and a.name like '%${item.name}%'
+        </if>
+        <if test="item.type != null">
+            and a.type = #{item.type}
+        </if>
+        <if test="item.supid != null">
+            and a.supid = #{item.supid}
+        </if>
+        <if test="item.address != null and item.address != ''">
+            and find_in_set (id,#{item.address})
+        </if>
+    </select>
+
+    <select id="selectChildByParenCode" resultType="top.rangming.nrv.module.nrv.admin.dal.dataobject.ops.District">
+        SELECT t2.id,t2.name,t2.code,t2.supid, t2.type
+        FROM t_sys_district t2
+                 LEFT JOIN t_sys_district t1 ON t1.id = t2.supid
+        where t1.code=#{code}
+    </select>
+
+    <select id="getDistractMap" resultType="java.util.Map">
+        SELECT
+        code,name FROM t_sys_district
+        <where>
+            <if test="type != null ">
+                and type = #{type}
+            </if>
+
+            <if test="address != null and address != ''">
+                AND code in (${address})
+            </if>
+        </where>
+        ORDER BY code
+    </select>
+
+    <select id="getStadAddressList" resultType="string">
+        select code from t_sys_district where supid = #{address}
+    </select>
+
+    <!--获取不同层级地区码-->
+    <select id="getDifferentLevelsCodes" resultType="java.lang.String">
+        SELECT code FROM t_sys_district WHERE 1= 1
+        <if test="levels != null and levels != '' and levels == 1">
+            AND supid = #{address}
+        </if>
+        <if test="levels != null and levels != '' and levels == 2">
+            AND (code = #{address} OR supid = #{address})
+        </if>
+    </select>
+
+
+</mapper>

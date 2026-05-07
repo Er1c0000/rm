@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="top.rangming.nrv.module.nrv.admin.dal.mysql.operate.OperateDepartMapper">
+
+    <select id="getLicenseIdByPlateNo" resultType="java.lang.String">
+        SELECT
+            license_id
+        FROM
+            operate_depart
+        WHERE
+            vehicle_no = #{plateNo}
+        GROUP BY
+            license_id
+        ORDER BY
+            dep_time DESC
+        LIMIT 1
+    </select>
+</mapper>

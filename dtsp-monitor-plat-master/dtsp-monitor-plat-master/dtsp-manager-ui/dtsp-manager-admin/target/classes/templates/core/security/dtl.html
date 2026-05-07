@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org" >
+<head>
+    <th:block th:include="include :: header('安全员详情')" />
+    <th:block th:include="include :: datetimepicker-css" />
+    <th:block th:include="include :: select2-css" />
+    <th:block th:include="include :: layui-css" />
+</head>
+<style>
+    /* 防止下拉框的下拉列表被隐藏---必须设置--- */
+    .layui-table-cell {
+        overflow: visible;
+    }
+    .layui-table-box {
+        overflow: visible;
+    }
+    .layui-table-body {
+        overflow: visible;
+    }
+    /* 设置下拉框的高度与表格单元相同 */
+    td .layui-form-select {
+        margin-top: -10px;
+        margin-left: -15px;
+        margin-right: -15px;
+    }
+    .bordered-div {
+        border: 1px solid #000; /* 黑色边框 */
+        padding: 10px; /* 内边距 */
+        margin: 10px; /* 外边距 */
+    }
+    .ibox-content {
+        padding: 7px 0px 0px 0px;
+    }
+    .td-bg{
+        background-color: #ebf6fe;
+    }
+    .layui-elem-quote {
+        margin-bottom: -5px;
+        padding: 5px;
+        line-height: 30px;
+        border-left: 5px solid #33A4F3;
+        border-radius: 0 2px 2px 0;
+        background-color: #f2f2f2;
+        font-size: 15px;
+        margin-top: 15px;
+    }
+    .tab-pane{
+        margin-left: -13px;
+    }
+    .img-title{
+        margin: 10px 0 0 20px;
+        line-height: 30px;
+        border-bottom: 1px solid #33a4f0;
+    }
+    .img-title span{
+        display:inline-block;
+        width:24%;
+        text-align:center;
+        line-height:30px;
+    }
+    .show-img-list{
+        width:100%;
+        margin-left:0;
+        margin-right:0;
+        margin-bottom:5px;
+        float:none;
+    }
+    .show-img-list img{
+        width:20%;
+        margin-top:1.5%;
+        margin-left:2.5%;
+        margin-right:2%;
+    }
+</style>
+<body class="gray-bg">
+<div class="wrapper wrapper-content animated fadeIn">
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="tabs-container">
+                <ul class="nav nav-tabs">
+                    <li class="active"><a data-toggle="tab" href="#tab-1" aria-expanded="true"> 基础资料信息</a>
+                    </li>
+
+                    <li class=""><a data-toggle="tab" href="#tab-2" aria-expanded="false">变更记录</a>
+                    </li>
+                </ul>
+                <div class="tab-content">
+                    <!-- 基础资料信息 -->
+                    <div id="tab-1" class="tab-pane active">
+                        <form class="form-horizontal m" id="form-student-edit" th:object="${dtSecurity}">
+                            <input name="id" th:field="*{id}" type="hidden">
+                            <input id="secunum" name="secunum" th:field="*{secunum}" type="hidden">
+                            <div class="panel-body">
+                                <blockquote class="layui-elem-quote">基础资料信息</blockquote>
+                                <div class="wrapper wrapper-content animated fadeInRight ibox-content ">
+                                    <table class="table table-bordered">
+                                        <tr class="row">
+                                            <td class="col-md-3 td-bg">安全员编号</td>
+                                            <td class="col-md-3" th:text="*{secunum}"></td>
+                                            <td class="col-md-3 td-bg">机构名称</td>
+                                            <td class="col-md-3" th:text="*{schoolName}"></td>
+                                            <td rowspan="6"><img class="img-lg" th:src="(${#strings.isEmpty(dtSecurity.photourl)}) ? @{/img/profile.jpg} : @{${dtSecurity.photourl}}"></td>
+
+                                        </tr>
+                                        <tr class="row">
+                                            <td class="col-md-3 td-bg">姓名</td>
+                                            <td class="col-md-3" th:text="*{securityName}"></td>
+                                            <td class="col-md-3 td-bg">性别</td>
+                                            <td class="col-md-3">
+                                                <div th:text="${@dict.getLabel('dt_common_sex', dtSecurity.sex)}">
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr class="row">
+                                            <td class="col-md-3 td-bg">身份证号</td>
+                                            <td class="col-md-3" th:text="*{idcard}"></td>
+                                            <td class="col-md-3 td-bg">手机号码</td>
+                                            <td class="col-md-3" th:text="*{mobile}"></td>
+                                        </tr>
+                                        <tr class="row">
+                                            <td class="col-md-3 td-bg">联系地址</td>
+                                            <td class="col-md-3" th:text="*{address}"></td>
+                                            <td class="col-md-3 td-bg">备案时间</td>
+                                            <td class="col-md-3" th:text="*{syncTime}"></td>
+                                        </tr>
+
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="panel-body">
+                                <blockquote class="layui-elem-quote">从业资格信息</blockquote>
+                                <div class="wrapper wrapper-content animated fadeInRight ibox-content ">
+                                    <table class="table table-bordered">
+                                        <tr class="row">
+                                            <td class="col-md-3 td-bg">考核员驾驶证号</td>
+                                            <td class="col-md-3" th:text="*{drilicence}"></td>
+                                            <td class="col-md-3 td-bg">供职状态</td>
+                                            <td class="col-md-3">
+                                                <div th:text="${@dict.getLabel('dt_common_employstatus', dtSecurity.employstatus)}">
+                                                </div>
+                                            </td>
+                                        </tr>
+
+                                        <tr class="row">
+                                            <td class="col-md-3 td-bg">入职日期</td>
+                                            <td class="col-md-3" th:text="*{hiredate}"></td>
+                                            <td class="col-md-3 td-bg">准驾车型</td>
+                                            <td class="col-md-3" th:text="*{dripermitted}"></td>
+                                        </tr>
+                                        <tr class="row">
+                                            <td class="col-md-3 td-bg">离职时间</td>
+                                            <td class="col-md-3" th:text="*{leavedate}"></td>
+                                            <td class="col-md-3 td-bg">准教车型</td>
+                                            <td class="col-md-3" th:text="*{teachpermitted}"></td>
+                                        </tr>
+                                        <tr class="row">
+                                            <td class="col-md-3 td-bg">驾驶证初领日期</td>
+                                            <td class="col-md-3" th:text="*{fstdrilicdate}"></td>
+                                            <td class="col-md-3 td-bg">创建日期</td>
+                                            <td class="col-md-3" th:text="*{createTime}"></td>
+                                        </tr>
+                                        <tr class="row">
+                                            <td class="col-md-3 td-bg">更新时间</td>
+                                            <td class="col-md-3" th:text="*{updateTime}"></td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                    <div id="tab-2" class="tab-pane">
+                        <div class="panel-body">
+                            <blockquote class="layui-elem-quote">变更记录</blockquote>
+                            <div class="col-xs-12 select-table table-striped text-nowrap">
+                                <table id="bootstrap-table1"></table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<th:block th:include="include :: footer" />
+<th:block th:include="include :: datetimepicker-js" />
+<th:block th:include="include :: select2-js" />
+<script th:inline="javascript">
+    var prefix = ctx + "core/school";
+    var basecode = document.getElementById("secunum").value;
+
+    var sourcestypes = [[${@dict.getType('dt_common_sourcetype')}]];
+
+    var options1 = {
+        id: "bootstrap-table1",
+        formId: "form1",
+        toolbar: "toolbar1",
+        search: false,                         // 是否显示搜索框功能
+        showSearch: false,
+        showRefresh: false,
+        showColumns: false,
+        showToggle: false,
+        url: ctx + "core/schoolChgbasedata/changeRecord/" + basecode +"/sec",
+        modalName: "机构数据变更记录",
+        columns: [
+            {
+                field: 'id',
+                title: '序号'
+            },
+            {
+                field: 'inscode',
+                title: '培训机构编号'
+            },
+            /*{
+                field: 'schoolname',
+                title: '培训机构名称'
+            },
+            {
+                field: 'shortname',
+                title: '培训机构简称'
+            },*/
+            {
+                field: 'data',
+                title: '数据变更',
+                formatter: function(value, row, index) {
+                    var oldData = row.oldData;
+                    var newData = row.newData;
+                    let oldDataArray;
+                    let newDataArray;
+                    if(oldData != null && oldData != undefined){
+                        oldDataArray = JSON.parse(oldData);
+                    }
+                    if(newData != null && newData != undefined){
+                        newDataArray = JSON.parse(newData);
+                    }
+
+                    var _html = "";
+                    _html += '<select style="overflow:visible">';
+                    if(newDataArray != undefined && newDataArray.length > 0){
+                        for (let i = 0; i < newDataArray.length; i++) {
+                            _html += '<option>'+datamap[newDataArray[i].field]+' : '+oldDataArray[i].value+' ==> '+newDataArray[i].value+'</option>';
+                        }
+                    }else{
+                        _html += '<option>数据没有变化</option>';
+                    }
+                    _html += '</select>';
+                    return _html;
+                }
+            },
+            /*{
+                field: 'oldData',
+                title: '原数据'
+            },
+            {
+                field: 'newData',
+                title: '新数据'
+            },*/
+            {
+                field: 'chgTime',
+                title: '变更时间'
+            },
+            {
+                field: 'updateBy',
+                title: '变更人'
+            },
+            {
+                field: 'sourcesType',
+                title: '信息来源',
+                formatter: function(value, row, index) {
+                    return $.table.selectDictLabel(sourcestypes, value);
+                }
+            }]
+    };
+    function submitHandler() {
+
+    }
+    const  datamap = {
+        secunum:"安全员编号",
+        inscode:"培训机构编号",
+        schoolName:"驾校名称",
+        securityName:"姓名",
+        sex:"性别",
+        idcard:"身份证号",
+        mobile:"手机号码",
+        address:"联系地址",
+        photo:"照片文件ID",
+        fingerprint:"指纹图片ID",
+        drilicence:"驾驶证号",
+        fstdrilicdate:"驾驶证初领日期",
+        dripermitted:"准驾车型",
+        teachpermitted:"准教车型",
+        employstatus:"供职状态",
+        hiredate:"入职日期",
+        leavedate:"离职日期",
+        sort:"排序",
+        syncStatus:"备案状态",
+        checkStatus:"审核状态",
+        sourceType:"信息来源",
+        delstatus:"删除状态",
+
+    };
+    $(function () {
+        $.table.init(options1);
+    });
+</script>
+</body>
+</html>

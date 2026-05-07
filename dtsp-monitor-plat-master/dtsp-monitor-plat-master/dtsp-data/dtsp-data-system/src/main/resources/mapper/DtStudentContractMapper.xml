@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dtsp.monitor.data.system.pub.mapper.DtStudentContractMapper">
+    
+    <resultMap type="DtStudentContract" id="DtStudentContractResult">
+        <result property="id"    column="id"    />
+        <result property="inscode"    column="inscode"    />
+        <result property="stunum"    column="stunum"    />
+        <result property="fileId"    column="file_id"    />
+        <result property="fileUrl"    column="file_url"    />
+        <result property="effectiveDate"    column="effective_date"    />
+        <result property="expDate"    column="exp_date"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="deletedAt"    column="deleted_at"    />
+    </resultMap>
+
+    <sql id="selectDtStudentContractVo">
+        select id, inscode, stunum, file_id, file_url, effective_date, exp_date, create_time, create_by, update_time, update_by, deleted_at from dt_student_contract
+    </sql>
+
+    <select id="selectDtStudentContractList" parameterType="com.dtsp.monitor.data.system.pub.Vo.student.DtStudentContractQuery"
+            resultType="com.dtsp.monitor.data.system.pub.Vo.student.DtStudentContractResponse">
+        SELECT
+        a.id,a.file_url as fileUrl,c.jurname, b.province, b.city,b.district,e.`name` as districtName, b.schoolname,
+        d.url AS avatar,s.student_name AS studentName,s.sex,a.stunum,
+        s.busitype,s.traintype,s.cardtype,s.idcard,s.status,s.applydate
+        FROM
+        dt_student_contract a
+        LEFT JOIN dt_student s ON a.stunum = s.stunum
+        LEFT JOIN dt_school b ON a.inscode = b.inscode
+        LEFT JOIN dt_jurisdiction c ON b.jurid = c.jurid
+        LEFT JOIN dt_file d ON a.file_id = d.file_id
+        LEFT JOIN dt_city e on b.district=e.`code`
+        <where>  
+            <if test="inscode != null  and inscode != ''"> and s.inscode = #{inscode}</if>
+            <if test="stunum != null  and stunum != ''"> and a.stunum = #{stunum}</if>
+            <if test="studentName != null  and studentName != ''">
+                and s.student_name like concat(concat('%', #{studentName}), '%')
+            </if>
+            <if test="idcard != null  and idcard != ''">
+                and s.idcard like concat(concat('%', #{idcard}), '%')
+            </if>
+            <if test="fileId != null  and fileId != ''"> and file_id = #{fileId}</if>
+            <if test="fileUrl != null  and fileUrl != ''"> and file_url = #{fileUrl}</if>
+            <if test="effectiveDate != null  and effectiveDate != ''"> and effective_date = #{effectiveDate}</if>
+            <if test="expDate != null  and expDate != ''"> and exp_date = #{expDate}</if>
+            <if test="deletedAt != null "> and deleted_at = #{deletedAt}</if>
+            <if test="jurids != null and jurids.size() > 0 ">and c.jurid in
+                <foreach item="jurid" collection="jurids" open="(" separator="," close=")">
+                    #{jurid}
+                </foreach>
+            </if>
+            <if test="schoolids != null and schoolids.size() > 0 ">and b.id in
+                <foreach item="schoolid" collection="schoolids" open="(" separator="," close=")">
+                    #{schoolid}
+                </foreach>
+            </if>
+            <if test="district != null  and district != ''"> and b.district = #{district}</if>
+        </where>
+    </select>
+    
+    <select id="selectDtStudentContractById" parameterType="Long" resultMap="DtStudentContractResult">
+    </select>
+        
+    <insert id="insertDtStudentContract" parameterType="DtStudentContract">
+        insert into dt_student_contract
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="inscode != null and inscode != ''">inscode,</if>
+            <if test="stunum != null and stunum != ''">stunum,</if>
+            <if test="fileId != null and fileId != ''">file_id,</if>
+            <if test="fileUrl != null">file_url,</if>
+            <if test="effectiveDate != null">effective_date,</if>
+            <if test="expDate != null">exp_date,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="deletedAt != null">deleted_at,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="inscode != null and inscode != ''">#{inscode},</if>
+            <if test="stunum != null and stunum != ''">#{stunum},</if>
+            <if test="fileId != null and fileId != ''">#{fileId},</if>
+            <if test="fileUrl != null">#{fileUrl},</if>
+            <if test="effectiveDate != null">#{effectiveDate},</if>
+            <if test="expDate != null">#{expDate},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="deletedAt != null">#{deletedAt},</if>
+         </trim>
+    </insert>
+
+    <update id="updateDtStudentContract" parameterType="DtStudentContract">
+        update dt_student_contract
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="inscode != null and inscode != ''">inscode = #{inscode},</if>
+            <if test="stunum != null and stunum != ''">stunum = #{stunum},</if>
+            <if test="fileId != null and fileId != ''">file_id = #{fileId},</if>
+            <if test="fileUrl != null">file_url = #{fileUrl},</if>
+            <if test="effectiveDate != null">effective_date = #{effectiveDate},</if>
+            <if test="expDate != null">exp_date = #{expDate},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="deletedAt != null">deleted_at = #{deletedAt},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteDtStudentContractById" parameterType="Long">
+        delete from dt_student_contract where id = #{id}
+    </delete>
+
+    <delete id="deleteDtStudentContractByIds" parameterType="String">
+        delete from dt_student_contract where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

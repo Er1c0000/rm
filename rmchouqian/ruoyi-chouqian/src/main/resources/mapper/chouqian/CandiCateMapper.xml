@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.chouqian.mapper.CandiCateMapper">
+    
+    <resultMap type="CandiCate" id="CandiCateResult">
+        <result property="id"    column="id"    />
+        <result property="cate"    column="cate"    />
+        <result property="remarks"    column="remarks"    />
+        <result property="count"    column="count"    />
+    </resultMap>
+
+    <sql id="selectCandiCateVo">
+        select id, cate, remarks, count from candi_cate
+    </sql>
+
+    <select id="selectCandiCateList" parameterType="CandiCate" resultMap="CandiCateResult">
+        <include refid="selectCandiCateVo"/>
+        <where>  
+            <if test="cate != null  and cate != ''"> and cate like concat('%', #{cate}, '%')</if>
+            <if test="remarks != null  and remarks != ''"> and remarks like concat('%', #{remarks}, '%')</if>
+            <if test="count != null "> and count = #{count}</if>
+        </where>
+    </select>
+    
+    <select id="selectCandiCateById" parameterType="Long" resultMap="CandiCateResult">
+        <include refid="selectCandiCateVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertCandiCate" parameterType="CandiCate" useGeneratedKeys="true" keyProperty="id">
+        insert into candi_cate
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="cate != null and cate != ''">cate,</if>
+            <if test="remarks != null">remarks,</if>
+            <if test="count != null">count,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="cate != null and cate != ''">#{cate},</if>
+            <if test="remarks != null">#{remarks},</if>
+            <if test="count != null">#{count},</if>
+         </trim>
+    </insert>
+
+    <update id="updateCandiCate" parameterType="CandiCate">
+        update candi_cate
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="cate != null and cate != ''">cate = #{cate},</if>
+            <if test="remarks != null">remarks = #{remarks},</if>
+            <if test="count != null">count = #{count},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteCandiCateById" parameterType="Long">
+        delete from candi_cate where id = #{id}
+    </delete>
+
+    <delete id="deleteCandiCateByIds" parameterType="String">
+        delete from candi_cate where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>
